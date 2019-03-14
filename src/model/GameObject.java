@@ -9,27 +9,27 @@ import utilities.Position;
  */
 public interface GameObject {
 
-	/**
-	 * Getter for the position of the object.
-	 * @return object's position
-	 */
-	Position getPosition();
-	
-	/**
-	 * Check if the object is solid.
-	 * @return true if the object is solid, otherwise false
-	 */
-	boolean isSolid();
-	
-	/**
-	 * Check if the object is breakable.
-	 * @return true if the object is breakable, otherwise false
-	 */
-	boolean isBreakable();
-	
-	/**
-	 * Sprite object rendering.
-	 * @param g : component that draw the sprite
-	 */
-	void render(Graphics2D g);
+    /**
+     * Getter for the position of the object.
+     * @return object's position
+     */
+    Position getPosition();
+
+    /**
+     * Check if the object is solid.
+     * @return true if the object is solid, otherwise false
+     */
+    boolean isSolid();
+
+    /**
+     * Check if the object is breakable.
+     * @return true if the object is breakable, otherwise false
+     */
+    boolean isBreakable();
+
+    /**
+     * Sprite object rendering.
+     * @param g : component that draw the sprite
+     */
+    void render(Graphics2D g);
 }
