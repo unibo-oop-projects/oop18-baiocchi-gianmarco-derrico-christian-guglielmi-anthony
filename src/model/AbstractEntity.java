@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -40,6 +41,15 @@ public abstract class AbstractEntity implements DynamicObject {
     @Override
     public Position getPosition() {
         return new Position(this.entityPosition.getX(), this.entityPosition.getY());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Rectangle getBounds() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
     /**

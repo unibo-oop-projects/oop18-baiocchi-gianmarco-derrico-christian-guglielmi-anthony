@@ -60,5 +60,4 @@ public class BalloomEnemy extends AbstractEntity {
     private boolean enemyTimerClock(final long time) {
         return System.currentTimeMillis() - time >= MILLISECONDS_BETWEEN_COMMAND;
     }
-
 }
