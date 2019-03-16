@@ -9,7 +9,7 @@ import utilities.Position;
 
 /**
  * This class is an abstract implementation of {@link DynamicObject}.
- * It defines a generic dynamic game entities.
+ * It defines a generic dynamic game entity.
  */
 public abstract class AbstractEntity implements DynamicObject {
 
@@ -17,12 +17,12 @@ public abstract class AbstractEntity implements DynamicObject {
     private Position entityPosition;
     private final boolean solid;
     private final boolean breakable;
-    /*private Direction direction;
+    /*private Direction direction;*/
     private double spaceX;
-    private double spaceY;*/
+    private double spaceY;
 
     /**
-     * Constructor.
+     * Creates AbstractEntity.
      * @param position : initial entity position.
      * @param solid : a boolean value that says if entity is solid or not.
      * @param breakable : a boolean value that says if entity is breakable or not.
@@ -59,6 +59,38 @@ public abstract class AbstractEntity implements DynamicObject {
     }
 
     /**
+     * to be added Dynamic Obj.
+     * @param nValue : new value for spaceX.
+     */
+    public void setSpaceX(final double nValue) {
+        this.spaceX = nValue;
+    }
+
+    /**
+     * to be added Dynamic Obj.
+     * @param spaceY : new value for spaceY.
+     */
+    public void setSpaceY(final double spaceY) {
+        this.spaceY = spaceY;
+    }
+
+    /**
+     * to be added DynamicObj interface.
+     * @return spaceX.
+     */
+    public double getSpaceX() {
+        return this.spaceX;
+    }
+
+    /**
+     * to be added DynamicObj interface.
+     * @return spaceX.
+     */
+    public double getSpaceY() {
+        return this.spaceY;
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -68,8 +100,7 @@ public abstract class AbstractEntity implements DynamicObject {
 
     /**
      * Gets the command queue.
-     * @return
-     * entity's command queue.
+     * @return entity's command queue.
      */
     public List<Command> getCommandQueue() {
         return Collections.unmodifiableList(this.commandQueue);
