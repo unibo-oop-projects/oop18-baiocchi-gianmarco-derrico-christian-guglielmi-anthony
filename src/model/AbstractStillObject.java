@@ -6,7 +6,7 @@ import java.awt.Rectangle;
 import utilities.Position;
 
 /**
- * 
+ *  It defines an object with no movement.
  */
 public abstract class AbstractStillObject implements GameObject {
 
@@ -62,7 +62,6 @@ public abstract class AbstractStillObject implements GameObject {
     @Override
     public void render(final Graphics2D g) {
         // TODO Auto-generated method stub
-
     }
 
 }
