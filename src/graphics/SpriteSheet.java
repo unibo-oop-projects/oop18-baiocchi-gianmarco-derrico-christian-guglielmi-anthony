@@ -5,7 +5,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import utilities.Position;
+import utilities.FrameSizeUtils;
 
 /**
  * Class that loads a sprite sheet from path.
@@ -13,7 +13,10 @@ import utilities.Position;
 public class SpriteSheet {
 
     private static final int REAL_SPRITE_SIZE = 50;
-    private static final int SPRITE_SIZE_IN_GAME = 0; //to calculate
+    /**
+     * It sets the sprite size used in game.
+     */
+    public static final int SPRITE_SIZE_IN_GAME = FrameSizeUtils.getEdgeLength() / FrameSizeUtils.NUM_TILES;
 
     private final BufferedImage sheet;
 
@@ -28,11 +31,14 @@ public class SpriteSheet {
 
     /**
      * Get a single sprite from sheet.
-     * @param p : it indicates which sprite to take from sheet
+     * @param x : coordinate to select the sprite
+     * @param y : coordinate to select the sprite
      * @return a buffered image of the sprite
      */
-    public BufferedImage getSingleSprite(final Position p) {
-        return this.sheet.getSubimage(p.getX(), p.getY(), REAL_SPRITE_SIZE, REAL_SPRITE_SIZE);
+    public BufferedImage getSingleSprite(final int x, final int y) {
+        return this.sheet.getSubimage(x * REAL_SPRITE_SIZE - REAL_SPRITE_SIZE,
+                                      y * REAL_SPRITE_SIZE - REAL_SPRITE_SIZE,
+                                      REAL_SPRITE_SIZE, REAL_SPRITE_SIZE);
     }
 
     /**

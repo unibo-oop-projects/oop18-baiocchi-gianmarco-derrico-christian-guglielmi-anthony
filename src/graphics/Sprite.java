@@ -2,8 +2,6 @@ package graphics;
 
 import java.awt.image.BufferedImage;
 
-import utilities.Position;
-
 /**
  * Class that represents a single sprite.
  */
@@ -14,10 +12,11 @@ public class Sprite {
     /**
      * Constructor.
      * @param sheet : where to take the single sprite
-     * @param p : to select the sprite
+     * @param x : coordinate to select the sprite
+     * @param y : coordinate to select the sprite
      */
-    public Sprite(final SpriteSheet sheet, final Position p) {
-        this.image = sheet.getSingleSprite(p);
+    public Sprite(final SpriteSheet sheet, final int x, final int y) {
+        this.image = sheet.getSingleSprite(x, y);
     }
 
     /**
