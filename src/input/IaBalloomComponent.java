@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+import graphics.SpriteSheet;
 import model.BalloomEnemy;
 import physics.Direction;
 
@@ -19,8 +20,7 @@ public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
     private final int directionsNumber;
     private final List<Direction> directions;
     private int difficultyLvl = 1;
-    //private static final double PIXEL_TO_SECONDS = (SpriteSheet.SPRITE_IN_GAME * difficultyLvl);
-    private static final double PIXEL_TO_SECONDS = 50; //Tile walked in a second.
+    private final double pixelToSeconds;
 
     /**
      * Creates IaBalloomComponent.
@@ -31,6 +31,7 @@ public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
         this.randomizer = new Random();
         this.directions = Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT);
         this.directionsNumber = this.directions.size();
+        this.pixelToSeconds = SpriteSheet.SPRITE_SIZE_IN_GAME * difficultyLvl;
     }
 
     /**
@@ -44,21 +45,21 @@ public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
         case UP:
             this.addCommand(() -> {
                 this.balloom.setSpaceX(0);
-                this.balloom.setSpaceY(-PIXEL_TO_SECONDS);
+                this.balloom.setSpaceY(-pixelToSeconds);
             });
         case DOWN:
             this.addCommand(() -> {
                 this.balloom.setSpaceX(0);
-                this.balloom.setSpaceY(+PIXEL_TO_SECONDS);
+                this.balloom.setSpaceY(+pixelToSeconds);
             });
         case LEFT:
             this.addCommand(() -> {
-                this.balloom.setSpaceX(-PIXEL_TO_SECONDS);
+                this.balloom.setSpaceX(-pixelToSeconds);
                 this.balloom.setSpaceY(0);
             });
         case RIGHT:
             this.addCommand(() -> {
-                this.balloom.setSpaceX(+PIXEL_TO_SECONDS);
+                this.balloom.setSpaceX(+pixelToSeconds);
                 this.balloom.setSpaceY(0);
             });
         default:
