@@ -42,7 +42,7 @@ public class BalloomEnemy extends AbstractEntity {
      */
     @Override
     public void processInput() {
-        long time = System.currentTimeMillis();
+        final long time = System.currentTimeMillis();
         if (this.enemyTimerClock(time)) {
             this.iaInputComponent.generateCommand();
         }

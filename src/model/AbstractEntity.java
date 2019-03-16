@@ -14,7 +14,7 @@ import utilities.Position;
 public abstract class AbstractEntity implements DynamicObject {
 
     private final List<Command> commandQueue;
-    private Position entityPosition;
+    private final Position entityPosition;
     private final boolean solid;
     private final boolean breakable;
     /*private Direction direction;*/

@@ -38,8 +38,8 @@ public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
      */
     @Override
     public void generateCommand() {
-        int dirIndex = this.randomizer.nextInt(this.directionsNumber);
-        Direction nextDirection = this.directions.get(dirIndex);
+        final int dirIndex = this.randomizer.nextInt(this.directionsNumber);
+        final Direction nextDirection = this.directions.get(dirIndex);
         switch (nextDirection) {
         case UP:
             this.addCommand(() -> {
