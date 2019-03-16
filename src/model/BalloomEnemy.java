@@ -14,8 +14,9 @@ import utilities.Position;
 
 public class BalloomEnemy extends AbstractEntity {
 
-    private static final int MILLISECONDS_BETWEEN_COMMAND = 3000;
+    private static final int MILLISECONDS_BETWEEN_COMMAND = 1000;
     private final EnemyInputComponent iaInputComponent;
+    private long timer;
 
     /**
     * Creates Balloom enemy.
@@ -26,6 +27,7 @@ public class BalloomEnemy extends AbstractEntity {
     public BalloomEnemy(final Position position, final boolean solid, final boolean breakable) {
         super(position, solid, breakable);
         this.iaInputComponent = new IaBalloomComponent(this);
+        this.timer = System.currentTimeMillis();
     }
 
     /**
@@ -33,7 +35,6 @@ public class BalloomEnemy extends AbstractEntity {
     **/
     @Override
     public void update(final long elapsedTime) {
-        // TODO Auto-generated method stub
 
     }
 
@@ -42,9 +43,16 @@ public class BalloomEnemy extends AbstractEntity {
      */
     @Override
     public void processInput() {
-        final long time = System.currentTimeMillis();
-        if (this.enemyTimerClock(time)) {
+        this.clockCommand();
+        if (!super.getCommandQueue().isEmpty()) {
+            super.getCommandQueue().stream().findFirst().get().execute();
+        }
+    }
+
+    private void clockCommand() {
+        if (this.enemyTimerClock(this.timer)) {
             this.iaInputComponent.generateCommand();
+            this.timer = System.currentTimeMillis();
         }
     }
 
