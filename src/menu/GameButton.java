@@ -20,7 +20,7 @@ public abstract class GameButton extends JButton {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final String URL_FONT = "/VIDEOPHREAK.ttf";
+    private static final String URL_FONT = "/Videophreak.ttf";
     private static final int FONT_SIZE = 40;
     private static final Color GREY = new Color(81, 81, 81);
     private static final Color MY_MAGENTA = new Color(241, 80, 158);
@@ -58,7 +58,6 @@ public abstract class GameButton extends JButton {
     }
 
     private Font loadExternalFont(final String filePath) {
-
         InputStream is = this.getClass().getResourceAsStream(filePath);
         try {
             return Font.createFont(Font.TRUETYPE_FONT, is);
@@ -69,5 +68,4 @@ public abstract class GameButton extends JButton {
         }
         return new Font("Arial", Font.BOLD, FONT_SIZE);
     }
-
 }
