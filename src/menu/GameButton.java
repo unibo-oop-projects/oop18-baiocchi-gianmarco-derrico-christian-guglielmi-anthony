@@ -31,7 +31,7 @@ public abstract class GameButton extends JButton {
      */
     public GameButton() {
         super();
-        font = loadExternalFont(URL_FONT);
+        loadExternalFont(URL_FONT);
         this.setFont(font.deriveFont(Font.BOLD, FONT_SIZE));
         this.setForeground(MY_MAGENTA);
         this.setBackground(GREY);
@@ -59,15 +59,14 @@ public abstract class GameButton extends JButton {
         this.setIcon(icon);
     }
 
-    private Font loadExternalFont(final String filePath) {
-        InputStream is = this.getClass().getResourceAsStream(filePath);
+    private void loadExternalFont(final String filePath) {
+        final InputStream is = this.getClass().getResourceAsStream(filePath);
         try {
-            return Font.createFont(Font.TRUETYPE_FONT, is);
+            this.font = Font.createFont(Font.TRUETYPE_FONT, is);
         } catch (FontFormatException e) {
             e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return new Font("Arial", Font.BOLD, FONT_SIZE);
     }
 }
