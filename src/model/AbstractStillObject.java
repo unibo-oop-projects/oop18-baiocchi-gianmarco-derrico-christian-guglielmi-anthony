@@ -1,8 +1,5 @@
 package model;
 
-import java.awt.Graphics2D;
-import java.awt.Rectangle;
-
 import utilities.Position;
 
 /**
@@ -12,32 +9,25 @@ public abstract class AbstractStillObject implements GameObject {
 
     private final boolean solidity;
     private final boolean breakable;
+    private final Position position;
 
     /**
      * Constructor.
      * @param solidity : the solidity of object's body
      * @param breakable : the possibility to break the object
+     * @param position : object's position
      */
-    public AbstractStillObject(final boolean solidity, final boolean breakable) {
+    public AbstractStillObject(final boolean solidity, final boolean breakable, final Position position) {
         this.solidity = solidity;
         this.breakable = breakable;
+        this.position = position;
     }
     /**
      * {@inheritDoc}
      */
     @Override
     public Position getPosition() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Rectangle getBounds() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.position;
     }
 
     /**
@@ -54,14 +44,6 @@ public abstract class AbstractStillObject implements GameObject {
     @Override
     public boolean isBreakable() {
         return this.breakable;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void render(final Graphics2D g) {
-        // TODO Auto-generated method stub
     }
 
 }
