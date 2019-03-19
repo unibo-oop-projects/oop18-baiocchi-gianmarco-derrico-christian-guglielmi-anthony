@@ -8,7 +8,7 @@ import javax.swing.ImageIcon;
 /**
  * An extension of the {@link ImageIcon} class that paints Icons from Images
  * scaled by an real scalar. Images that are created from a URL or filename. For
- * further information and examples see {@link ImageIcon} super class.
+ * further information see {@link ImageIcon} super class.
  *
  */
 public class GameImgIcon extends ImageIcon {
@@ -21,8 +21,8 @@ public class GameImgIcon extends ImageIcon {
     /**
      * Creates a scaled ImageIcon from the specified URL and using a specified real scalar.
      * 
-     * @param imgURL A URL pointer to get image "resource".
-     * @param scale  Real scalar value to resize the image
+     * @param imgURL a URL pointer to get image "resource".
+     * @param scale  real scalar value to resize the image
      */
     public GameImgIcon(final URL imgURL, final double scale) {
         super(imgURL);
