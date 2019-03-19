@@ -40,8 +40,9 @@ public abstract class GameButton extends JButton {
     }
 
     /**
+     * Creates a button with initial text.
      * 
-     * @param textButton : button with text.
+     * @param textButton button with text.
      */
     public GameButton(final String textButton) {
         this();
@@ -49,8 +50,9 @@ public abstract class GameButton extends JButton {
     }
 
     /**
+     * Creates a button with an icon.
      * 
-     * @param icon : Creates a button with an icon.
+     * @param icon the Icon image to display on the button.
      */
     public GameButton(final Icon icon) {
         this();
