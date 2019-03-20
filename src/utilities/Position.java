@@ -1,5 +1,7 @@
 package utilities;
 
+import graphics.SpriteSheet;
+
 /**
  * Utility class that represents a position.
  */
@@ -57,5 +59,20 @@ public class Position {
      */
     public boolean compareTo(final Position p) {
         return p.getX() == this.x && p.getY() == this.y;
+    }
+
+    /**
+     * Set position correctly inside game tile. This function sets properly the
+     * taken position from the input related to the minimum distance between two
+     * game tile.
+     * 
+     * @param position to be centered
+     * @return a new centered position
+     */
+    public Position correctPosition(final Position position) {
+        final int dimSprite = SpriteSheet.SPRITE_SIZE_IN_GAME;
+        final double centreSprite = dimSprite / 2;
+        return new Position((int) Math.round((position.getX() + centreSprite) / dimSprite * dimSprite),
+                (int) Math.round((position.getY() + centreSprite) / dimSprite) * dimSprite);
     }
 }
