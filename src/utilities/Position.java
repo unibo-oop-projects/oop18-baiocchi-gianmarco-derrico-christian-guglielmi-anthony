@@ -21,6 +21,15 @@ public class Position {
     }
 
     /**
+     * Contructor for a new position.
+     * @param p : new position
+     */
+    public Position(final Position p) {
+        this.x = p.getX();
+        this.y = p.getY();
+    }
+
+    /**
      * Getter for coordinate x.
      * @return coordinate x
      */
@@ -65,7 +74,7 @@ public class Position {
      * Set position correctly inside game tile. This function sets properly the
      * taken position from the input related to the minimum distance between two
      * game tile.
-     * 
+     *
      * @param position to be centered
      * @return a new centered position
      */
