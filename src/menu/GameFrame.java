@@ -17,7 +17,7 @@ import javax.swing.JFrame;
 /**
  * This abstract class extends {@link JFrame}, and must be implemented to
  * standardize the game design. This class allows easy management of the common
- * basic settings of the game frame.
+ * basic settings of the game frame. For further information see {@link JFrame} super class.
  */
 public abstract class GameFrame extends JFrame {
 

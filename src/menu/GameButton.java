@@ -11,8 +11,8 @@ import javax.swing.JButton;
 
 /**
  * This abstract class extends {@link JButton}, and must be implemented to
- * standardize the game design . This class allows easy management of the common
- * basic settings of the game button.
+ * standardize the game design. This class allows easy management of the common
+ * basic settings of the game button. For further information see {@link JButton} super class.
  */
 public abstract class GameButton extends JButton {
 
