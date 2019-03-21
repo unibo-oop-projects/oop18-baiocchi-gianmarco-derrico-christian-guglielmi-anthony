@@ -1,8 +1,10 @@
 package menu;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
+import java.awt.Toolkit;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -21,9 +23,12 @@ public abstract class GameButton extends JButton {
      */
     private static final long serialVersionUID = 1L;
     private static final String URL_FONT = "/Videophreak.ttf";
-    private static final int FONT_SIZE = 40;
+    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final int FONT_SCALE = 27; 
+    private static final int FONT_SIZE = (int) (SCREEN_SIZE.getHeight() / FONT_SCALE);
     private static final Color GREY = new Color(81, 81, 81);
     private static final Color MY_MAGENTA = new Color(241, 80, 158);
+
     private Font font;
 
     /**
