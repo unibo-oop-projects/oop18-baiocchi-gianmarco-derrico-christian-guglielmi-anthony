@@ -1,0 +1,64 @@
+package model;
+
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+
+import utilities.Position;
+
+/**
+ * This class manage a simple door.
+ */
+public class Door extends AbstractStillObject {
+
+    private boolean unlocked;
+
+    /**
+     * Constructor.
+     * @param position : door's position
+     */
+    public Door(final Position position) {
+        super(true, false, position);
+        this.unlocked = false;
+    }
+
+    /**
+     * The door will be opened.
+     */
+    public void open() {
+        this.unlocked = true;
+    }
+
+    /**
+     * The door will be closed.
+     */
+    public void close() {
+        this.unlocked = false;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Rectangle getBounds() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    /**
+     * Getter for the field open.
+     * @return true if the door is open, otherwise false
+     */
+    public boolean isOpen() {
+        return this.unlocked;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void render(final Graphics2D g) {
+        // TODO Auto-generated method stub
+
+    }
+
+}
