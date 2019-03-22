@@ -4,12 +4,12 @@ import java.awt.LayoutManager;
 import java.net.URL;
 
 /**
- * This class extends {@link GamePanel}, and must be implemented to
+ * This class extends {@link AbstractGamePanel}, and must be implemented to
  * standardize the game design. This class allows easy management of the common
  * basic settings of the game panel. For further information see {@link JPanel} super class.
  *
  */
-public class GamePanelImpl extends GamePanel {
+public class GamePanelImpl extends AbstractGamePanel {
 
     /**
      * 

@@ -53,9 +53,9 @@ public class GameMenuStart extends GameFrameImpl {
 
     private void drawButtonInPanel(final JPanel internalJpanel) {
         final GridBagConstraints cnst = new GridBagConstraints();
-        final GameButton startGame = new GameButtonImpl(START);
-        final GameButton optionGame = new GameButtonImpl(OPTIONS);
-        final GameButton exitGame = new GameButtonImpl(EXIT);
+        final AbstractGameButton startGame = new GameButtonImpl(START);
+        final AbstractGameButton optionGame = new GameButtonImpl(OPTIONS);
+        final AbstractGameButton exitGame = new GameButtonImpl(EXIT);
 
         exitGame.addActionListener(l -> System.exit(0));
 //        AGGIUNGERE ACTIONLISTENER A OPTIONGAME

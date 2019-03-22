@@ -12,7 +12,7 @@ import javax.swing.JPanel;
  * basic settings of the game panel. For further information see {@link JPanel} super class.
  *
  */
-public abstract class GamePanel extends JPanel {
+public abstract class AbstractGamePanel extends JPanel {
 
     /**
      * 
@@ -23,7 +23,7 @@ public abstract class GamePanel extends JPanel {
     /**
      * Creates a new GamePanel with a double buffer, a flow layout and a default background color.
      */
-    public GamePanel() {
+    public AbstractGamePanel() {
         super();
         this.setBackground(GREY);
     }
@@ -33,7 +33,7 @@ public abstract class GamePanel extends JPanel {
      * 
      * @param layoutManager the LayoutManager to use
      */
-    public GamePanel(final LayoutManager layoutManager) {
+    public AbstractGamePanel(final LayoutManager layoutManager) {
         this();
         super.setLayout(layoutManager);
     }
@@ -43,7 +43,7 @@ public abstract class GamePanel extends JPanel {
      * 
      * @param imgURL a URL pointer to get image "resource"
      */
-    public GamePanel(final URL imgURL) {
+    public AbstractGamePanel(final URL imgURL) {
         this();
         super.add(new GameLabelImpl(imgURL));
     }
@@ -54,7 +54,7 @@ public abstract class GamePanel extends JPanel {
      * @param layoutManager the LayoutManager to use
      * @param imgURL a URL pointer to get image "resource"
      */
-    public GamePanel(final LayoutManager layoutManager, final URL imgURL) {
+    public AbstractGamePanel(final LayoutManager layoutManager, final URL imgURL) {
         this(layoutManager);
         super.add(new GameLabelImpl(imgURL));
     }

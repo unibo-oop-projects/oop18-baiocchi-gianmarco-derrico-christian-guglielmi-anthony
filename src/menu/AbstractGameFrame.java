@@ -15,7 +15,7 @@ import javax.swing.JFrame;
  * standardize the game design. This class allows easy management of the common
  * basic settings of the game frame. For further information see {@link JFrame} super class.
  */
-public abstract class GameFrame extends JFrame {
+public abstract class AbstractGameFrame extends JFrame {
 
     /**
      * 
@@ -30,7 +30,7 @@ public abstract class GameFrame extends JFrame {
     /**
      * Constructs a new game frame with default settings.
      */
-    public GameFrame() {
+    public AbstractGameFrame() {
         super();
         this.screenWidth = (int) (SCREEN_SIZE.getWidth() / SCALE);
         this.screenHeight = (int) (SCREEN_SIZE.getHeight() / SCALE);
