@@ -9,7 +9,7 @@ import javax.swing.JLabel;
  * the game design. In this specified case, it's a display area for a externally
  * loaded image. For further information see {@link JLabel} super class.
  */
-public abstract class GameLabel extends JLabel {
+public abstract class AbstractGameLabel extends JLabel {
 
     /**
      * 
@@ -21,7 +21,7 @@ public abstract class GameLabel extends JLabel {
      * Creates a GameLabel with no image and with an empty string for the
      * title.
      */
-    public GameLabel() {
+    public AbstractGameLabel() {
         super();
     }
 
@@ -31,7 +31,7 @@ public abstract class GameLabel extends JLabel {
      * 
      * @param imgURL a URL pointer to get image "resource".
      */
-    public GameLabel(final URL imgURL) {
+    public AbstractGameLabel(final URL imgURL) {
         this();
         this.setIcon(new GameImgIcon(imgURL, GAME_SCALE_IMG));
     }
@@ -43,7 +43,7 @@ public abstract class GameLabel extends JLabel {
      * @param imgURL a URL pointer to get image "resource".
      * @param scale  real scalar value to resize the image
      */
-    public GameLabel(final URL imgURL, final double scale) {
+    public AbstractGameLabel(final URL imgURL, final double scale) {
         this();
         this.setIcon(new GameImgIcon(imgURL, scale));
     }
