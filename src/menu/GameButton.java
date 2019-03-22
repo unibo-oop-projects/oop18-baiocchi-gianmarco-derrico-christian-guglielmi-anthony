@@ -3,10 +3,7 @@ package menu;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.FontFormatException;
 import java.awt.Toolkit;
-import java.io.IOException;
-import java.io.InputStream;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
@@ -22,7 +19,6 @@ public abstract class GameButton extends JButton {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final String URL_FONT = "/Videophreak.ttf";
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final int FONT_SCALE = 27; 
     private static final int FONT_SIZE = (int) (SCREEN_SIZE.getHeight() / FONT_SCALE);
@@ -36,7 +32,7 @@ public abstract class GameButton extends JButton {
      */
     public GameButton() {
         super();
-        loadExternalFont(URL_FONT);
+        this.font = new GameFont().getFont();
         this.setFont(font.deriveFont(Font.BOLD, FONT_SIZE));
         this.setForeground(MY_MAGENTA);
         this.setBackground(GREY);
@@ -62,16 +58,5 @@ public abstract class GameButton extends JButton {
     public GameButton(final Icon icon) {
         this();
         this.setIcon(icon);
-    }
-
-    private void loadExternalFont(final String filePath) {
-        final InputStream is = this.getClass().getResourceAsStream(filePath);
-        try {
-            this.font = Font.createFont(Font.TRUETYPE_FONT, is);
-        } catch (FontFormatException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 }
