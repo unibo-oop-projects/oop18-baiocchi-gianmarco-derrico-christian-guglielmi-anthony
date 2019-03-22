@@ -13,7 +13,7 @@ import javax.swing.JButton;
  * standardize the game design. This class allows easy management of the common
  * basic settings of the game button. For further information see {@link JButton} super class.
  */
-public abstract class GameButton extends JButton {
+public abstract class AbstractGameButton extends JButton {
 
     /**
      * 
@@ -25,15 +25,12 @@ public abstract class GameButton extends JButton {
     private static final Color GREY = new Color(81, 81, 81);
     private static final Color MY_MAGENTA = new Color(241, 80, 158);
 
-    private Font font;
-
     /**
      * Creates a button with no set text or icon.
      */
-    public GameButton() {
+    public AbstractGameButton() {
         super();
-        this.font = new GameFont().getFont();
-        this.setFont(font.deriveFont(Font.BOLD, FONT_SIZE));
+        this.setFont(new GameFont().getFont().deriveFont(Font.BOLD, FONT_SIZE));
         this.setForeground(MY_MAGENTA);
         this.setBackground(GREY);
         this.setBorder(null);
@@ -45,7 +42,7 @@ public abstract class GameButton extends JButton {
      * 
      * @param textButton button with text.
      */
-    public GameButton(final String textButton) {
+    public AbstractGameButton(final String textButton) {
         this();
         this.setText(textButton);
     }
@@ -55,7 +52,7 @@ public abstract class GameButton extends JButton {
      * 
      * @param icon the Icon image to display on the button.
      */
-    public GameButton(final Icon icon) {
+    public AbstractGameButton(final Icon icon) {
         this();
         this.setIcon(icon);
     }

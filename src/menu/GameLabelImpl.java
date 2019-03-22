@@ -3,11 +3,11 @@ package menu;
 import java.net.URL;
 
 /**
- * This abstract class extends {@link GameLabel} and should be implemented to standardize
+ * This abstract class extends {@link AbstractGameLabel} and should be implemented to standardize
  * the game design. In this specified case, it's a display area for a externally
  * loaded image. For further information see {@link JLabel} super class.
  */
-public class GameLabelImpl extends GameLabel {
+public class GameLabelImpl extends AbstractGameLabel {
 
     /**
      * 

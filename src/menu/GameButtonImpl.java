@@ -3,12 +3,12 @@ package menu;
 import javax.swing.Icon;
 
 /**
- * This class extends {@link GameButton}, and must be implemented to standardize
+ * This class extends {@link AbstractGameButton}, and must be implemented to standardize
  * the game design. This class allows easy management of the common basic
  * settings of the game button. For further information see {@link JButton}
  * super class.
  */
-public class GameButtonImpl extends GameButton {
+public class GameButtonImpl extends AbstractGameButton {
     /**
     * 
     */
