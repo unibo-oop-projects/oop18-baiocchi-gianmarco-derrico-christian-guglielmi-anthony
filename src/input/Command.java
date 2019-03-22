@@ -6,7 +6,7 @@ package input;
 public interface Command {
 
     /**
-     * It executes the command operation.
+     * Executes the command operation.
      */
     void execute();
 }
