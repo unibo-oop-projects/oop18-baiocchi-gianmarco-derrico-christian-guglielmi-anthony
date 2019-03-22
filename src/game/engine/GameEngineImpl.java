@@ -73,10 +73,10 @@ public class GameEngineImpl extends Thread implements GameEngine {
         //to be implemented
     }
 
-    private void waitNextFrame(final long dT) {
+    private void waitNextFrame(final long deltaTime) {
         long sleepTime;
         long remainingTime;
-        remainingTime = PERIOD - dT;
+        remainingTime = PERIOD - deltaTime;
         if (remainingTime < 0) {
             sleepTime = PERIOD;
         } else {
