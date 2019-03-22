@@ -3,6 +3,8 @@ package model;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
+import graphics.DoorGraphicComponent;
+import graphics.GraphicsComponent;
 import utilities.Position;
 
 /**
@@ -11,6 +13,7 @@ import utilities.Position;
 public class Door extends AbstractStillObject {
 
     private boolean unlocked;
+    private final GraphicsComponent graphicComponent;
 
     /**
      * Constructor.
@@ -19,6 +22,7 @@ public class Door extends AbstractStillObject {
     public Door(final Position position) {
         super(true, false, position);
         this.unlocked = false;
+        this.graphicComponent = new DoorGraphicComponent(this);
     }
 
     /**
@@ -57,8 +61,7 @@ public class Door extends AbstractStillObject {
      */
     @Override
     public void render(final Graphics2D g) {
-        // TODO Auto-generated method stub
-
+        this.graphicComponent.render(g, super.getPosition());
     }
 
 }
