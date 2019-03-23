@@ -21,8 +21,9 @@ import menu.components.GamePanelImpl;
  * including new game, options and exits. This class is designed to
  * automatically scale down based of the main screen size. It implements
  * specific game components that make standard the overall design. For further
- * information see {@link GameFrameImpl}, {@link GamePanelImpl}, {@link GameLabelImpl} and
- * {@link GameButtonImpl} classes.
+ * information see {@link GameFrameImpl}, {@link GamePanelImpl},
+ * {@link GameLabelImpl}, {@link NewGameButton}, {@link InfoButton} and
+ * {@link ExitButton} classes.
  *
  */
 public class GameMenuStart extends GameFrameImpl {
@@ -41,7 +42,7 @@ public class GameMenuStart extends GameFrameImpl {
     public GameMenuStart() {
         super();
         final JPanel eastPanel = new GamePanelImpl(new BorderLayout());
-        final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST, 0.6);
+        final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST);
         final JPanel internalJpanel = new GamePanelImpl(new GridBagLayout());
 
         drawButtonInPanel(internalJpanel);
