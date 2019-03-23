@@ -21,8 +21,8 @@ public class GameImgIcon extends ImageIcon {
     /**
      * Creates a scaled ImageIcon from the specified URL and using a specified real scalar.
      * 
-     * @param imgURL a URL pointer to get image "resource".
-     * @param scale  real scalar value to resize the image
+     * @param imgURL the URL pointer to get image "resource".
+     * @param scale  the real scalar value to resize the image
      */
     public GameImgIcon(final URL imgURL, final double scale) {
         super(imgURL);
@@ -32,8 +32,8 @@ public class GameImgIcon extends ImageIcon {
     /**
      * Creates a scaled ImageIcon from the specified file and using a specified real scalar.
      * 
-     * @param filename image file name to be load.
-     * @param scale    real scalar value to resize the image
+     * @param filename the image file name to be load.
+     * @param scale    the real scalar value to resize the image
      */
     public GameImgIcon(final String filename, final double scale) {
         super(filename);

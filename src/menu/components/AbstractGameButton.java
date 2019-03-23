@@ -20,10 +20,11 @@ public abstract class AbstractGameButton extends JButton {
      */
     private static final long serialVersionUID = 1L;
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final int FONT_SCALE = 27; 
+    private static final int FONT_SCALE = 30; 
     private static final int FONT_SIZE = (int) (SCREEN_SIZE.getHeight() / FONT_SCALE);
-    private static final Color GREY = new Color(81, 81, 81);
-    private static final Color MY_MAGENTA = new Color(241, 80, 158);
+    private static final Color BACKGROUND = new Color(81, 81, 81);
+//    private static final Color MY_MAGENTA = new Color(241, 80, 158);
+    private static final Color TEXT_BUTTON_COLOR = new Color(255, 255, 0);
 
     /**
      * Creates a button with no set text or icon.
@@ -31,8 +32,8 @@ public abstract class AbstractGameButton extends JButton {
     public AbstractGameButton() {
         super();
         this.setFont(new GameFont().getFont().deriveFont(Font.BOLD, FONT_SIZE));
-        this.setForeground(MY_MAGENTA);
-        this.setBackground(GREY);
+        this.setForeground(TEXT_BUTTON_COLOR);
+        this.setBackground(BACKGROUND);
         this.setBorder(null);
         this.setBorderPainted(false);
     }

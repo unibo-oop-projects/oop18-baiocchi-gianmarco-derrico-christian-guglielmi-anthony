@@ -54,8 +54,8 @@ public abstract class AbstractGameFrame extends JFrame {
     /**
      * Sets the location of the window at the center of main monitor.
      * 
-     * @param frameWidth width of frame
-     * @param frameHeight height of frame
+     * @param frameWidth the width of frame
+     * @param frameHeight the height of frame
      */
     protected void setFrameInCenter(final int frameWidth, final int frameHeight) {
         this.setLocation(this.screenWidth - (int) (frameWidth / SCALE),

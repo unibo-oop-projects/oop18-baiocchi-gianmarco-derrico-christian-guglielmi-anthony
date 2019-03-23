@@ -15,7 +15,7 @@ public abstract class AbstractGameLabel extends JLabel {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final double GAME_SCALE_IMG = 0.25;
+    private static final double GAME_SCALE_IMG = 0.30;
 
     /**
      * Creates a GameLabel with no image and with an empty string for the
@@ -26,10 +26,10 @@ public abstract class AbstractGameLabel extends JLabel {
     }
 
     /**
-     * Create a GameLabel with ImageIcon loaded from the specified URL and
+     * Creates a GameLabel with ImageIcon loaded from the specified URL and
      * resized by the default game parameter.
      * 
-     * @param imgURL a URL pointer to get image "resource".
+     * @param imgURL the URL pointer to get image "resource".
      */
     public AbstractGameLabel(final URL imgURL) {
         this();
@@ -37,11 +37,11 @@ public abstract class AbstractGameLabel extends JLabel {
     }
 
     /**
-     * Create a GameLabel with ImageIcon loaded from the specified URL and
+     * Creates a GameLabel with ImageIcon loaded from the specified URL and
      * resized using a specified real scalar.
      * 
-     * @param imgURL a URL pointer to get image "resource".
-     * @param scale  real scalar value to resize the image
+     * @param imgURL the URL pointer to get image "resource".
+     * @param scale  the real scalar value to resize the image
      */
     public AbstractGameLabel(final URL imgURL, final double scale) {
         this();
