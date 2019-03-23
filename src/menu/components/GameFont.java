@@ -1,4 +1,4 @@
-package menu;
+package menu.components;
 
 import java.awt.Font;
 import java.awt.FontFormatException;

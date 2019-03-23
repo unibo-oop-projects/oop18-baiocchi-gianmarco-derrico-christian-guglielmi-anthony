@@ -1,4 +1,4 @@
-package menu;
+package menu.components;
 
 import java.net.URL;
 

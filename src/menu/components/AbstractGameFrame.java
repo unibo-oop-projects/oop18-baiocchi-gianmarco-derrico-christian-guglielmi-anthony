@@ -1,9 +1,10 @@
 /**
  * 
  */
-package menu;
+package menu.components;
 
 import java.awt.Dimension;
+import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.net.URL;
 
@@ -28,7 +29,7 @@ public abstract class AbstractGameFrame extends JFrame {
     private final int screenHeight;
 
     /**
-     * Constructs a new game frame with default settings.
+     * Creates a new game frame with default settings.
      */
     public AbstractGameFrame() {
         super();
@@ -37,8 +38,17 @@ public abstract class AbstractGameFrame extends JFrame {
         this.setIconImage(new ImageIcon(IMG_URL_ICON).getImage());
         this.setSize(this.screenWidth, this.screenHeight);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setResizable(false);
         this.setLocationByPlatform(true);
+    }
+
+    /**
+     * Creates a new game frame with default settings and layout manager.
+     * 
+     * @param manager the LayoutManager
+     */
+    public AbstractGameFrame(final LayoutManager manager) {
+        this();
+        this.setLayout(manager);
     }
 
     /**

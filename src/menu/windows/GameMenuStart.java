@@ -1,4 +1,4 @@
-package menu;
+package menu.windows;
 
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
@@ -7,6 +7,12 @@ import java.awt.Insets;
 import java.net.URL;
 
 import javax.swing.JPanel;
+
+import menu.components.AbstractGameButton;
+import menu.components.GameButtonImpl;
+import menu.components.GameFrameImpl;
+import menu.components.GameLabelImpl;
+import menu.components.GamePanelImpl;
 
 /**
  * This is the initial game menu where you can choose different choices
