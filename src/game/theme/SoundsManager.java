@@ -16,6 +16,7 @@ public class SoundsManager {
     private final Sound walking;
     private final Sound music;
     private final Sound door;
+    private final Sound explosion;
 
     /**
      * Constructor and initializer of all sounds.
@@ -28,6 +29,7 @@ public class SoundsManager {
         this.walking = new SoundImpl("/walking.wav");
         this.music = new SoundImpl(folder + "/music.wav");
         this.door = new SoundImpl("/door.wav");
+        this.explosion = new SoundImpl("/explosion.wav");
     }
 
     /**
@@ -52,5 +54,13 @@ public class SoundsManager {
      */
     public Sound getDoor() {
         return this.door;
+    }
+
+    /**
+     * Getter for explosion sound.
+     * @return explosion sound
+     */
+    public Sound getExplosion() {
+        return this.explosion;
     }
 }
