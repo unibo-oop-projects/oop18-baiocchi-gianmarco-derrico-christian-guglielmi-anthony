@@ -17,6 +17,7 @@ public class SoundsManager {
     private final Sound music;
     private final Sound door;
     private final Sound explosion;
+    private final Sound select;
 
     /**
      * Constructor and initializer of all sounds.
@@ -30,13 +31,14 @@ public class SoundsManager {
         this.music = new SoundImpl(folder + "/music.wav");
         this.door = new SoundImpl("/door.wav");
         this.explosion = new SoundImpl("/explosion.wav");
+        this.select = new SoundImpl("/select.wav");
     }
 
     /**
      * Getter for walking sound.
      * @return walking sound
      */
-    public Sound getWalking() {
+    public Sound getWalkingSound() {
         return this.walking;
     }
 
@@ -44,7 +46,7 @@ public class SoundsManager {
      * Getter for music in game.
      * @return music sound
      */
-    public Sound getMusic() {
+    public Sound getMusicSound() {
         return this.music;
     }
 
@@ -52,7 +54,7 @@ public class SoundsManager {
      * Getter for opening door sound.
      * @return opening door sound
      */
-    public Sound getDoor() {
+    public Sound getDoorSound() {
         return this.door;
     }
 
@@ -60,7 +62,15 @@ public class SoundsManager {
      * Getter for explosion sound.
      * @return explosion sound
      */
-    public Sound getExplosion() {
+    public Sound getExplosionSound() {
         return this.explosion;
+    }
+
+    /**
+     * Getter for selection sound.
+     * @return selection sound
+     */
+    public Sound getSelectSound() {
+        return this.select;
     }
 }
