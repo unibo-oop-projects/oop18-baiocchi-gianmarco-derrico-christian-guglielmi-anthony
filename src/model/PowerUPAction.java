@@ -7,6 +7,7 @@ public interface PowerUPAction {
 
     /**
      * execute the object's propriety.
+     * @param p : player that takes the power up
      */
-    void execute(/*Player p*/);
+    void execute(Player p);
 }
