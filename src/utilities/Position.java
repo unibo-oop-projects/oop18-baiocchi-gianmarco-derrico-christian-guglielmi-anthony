@@ -7,21 +7,21 @@ import graphics.SpriteSheet;
  */
 public class Position {
 
-    private int x;
-    private int y;
+    private double x;
+    private double y;
 
     /**
      * Constructor for a new position.
      * @param x : coordinate x for position
      * @param y : coordinate y for position
      */
-    public Position(final int x, final int y) {
+    public Position(final double x, final double y) {
         this.y = y;
         this.x = x;
     }
 
     /**
-     * Contructor for a new position.
+     * Constructor for a new position.
      * @param p : new position
      */
     public Position(final Position p) {
@@ -33,7 +33,7 @@ public class Position {
      * Getter for coordinate x.
      * @return coordinate x
      */
-    public int getX() {
+    public double getX() {
         return this.x;
     }
 
@@ -41,7 +41,7 @@ public class Position {
      * Setter for coordinate x.
      * @param x : new x coordinate to set
      */
-    public void setX(final int x) {
+    public void setX(final double x) {
         this.x = x;
     }
 
@@ -49,7 +49,7 @@ public class Position {
      * Getter for coordinate y.
      * @return coordinate y
      */
-    public int getY() {
+    public double getY() {
         return this.y;
     }
 
@@ -57,7 +57,7 @@ public class Position {
      * Setter for coordinate y.
      * @param y : new y coordinate to set
      */
-    public void setY(final int y) {
+    public void setY(final double y) {
         this.y = y;
     }
 

@@ -1,6 +1,7 @@
 package graphics;
 
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 
 import model.Door;
 import utilities.Position;
@@ -32,13 +33,13 @@ public class DoorGraphicComponent implements GraphicsComponent {
     @Override
     public void render(final Graphics2D g, final Position position) {
         if (this.door.isOpen()) {
-            g.drawImage(this.spriteOpenedDoor.getBufferedImage(), this.door.getPosition().getX(), 
-                    this.door.getPosition().getY(), SpriteSheet.SPRITE_SIZE_IN_GAME, 
-                    SpriteSheet.SPRITE_SIZE_IN_GAME, null);
+            g.drawImage(this.spriteOpenedDoor.getBufferedImage(),
+                    AffineTransform.getTranslateInstance(this.door.getPosition().getX(), this.door.getPosition().getY()),
+                    null);
         } else {
-            g.drawImage(this.spriteClosedDoor.getBufferedImage(), this.door.getPosition().getX(), 
-                    this.door.getPosition().getY(), SpriteSheet.SPRITE_SIZE_IN_GAME, 
-                    SpriteSheet.SPRITE_SIZE_IN_GAME, null);
+            g.drawImage(this.spriteClosedDoor.getBufferedImage(),
+                    AffineTransform.getTranslateInstance(this.door.getPosition().getX(), this.door.getPosition().getY()),
+                    null);
         }
     }
 
