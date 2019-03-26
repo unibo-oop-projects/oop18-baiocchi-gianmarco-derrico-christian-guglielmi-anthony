@@ -33,15 +33,6 @@ public class GamePanelImpl extends AbstractGamePanel {
     }
 
     /**
-     * Creates a new buffered GamePanel with the specified background image.
-     * 
-     * @param imgURL the URL pointer to get image "resource"
-     */
-    public GamePanelImpl(final URL imgURL) {
-        super(imgURL);
-    }
-
-    /**
      * Creates a new buffered GamePanel with the specified background image resized using a specified real scalar.
      * 
      * @param imgURL the URL pointer to get image "resource"
@@ -49,16 +40,6 @@ public class GamePanelImpl extends AbstractGamePanel {
      */
     public GamePanelImpl(final URL imgURL, final double scale) {
         super(imgURL, scale);
-    }
-
-    /**
-     * Creates a new buffered GamePanel with the specified layout manager and the specified background image.
-     * 
-     * @param manager the LayoutManager to use
-     * @param imgURL the URL pointer to get image "resource"
-     */
-    public GamePanelImpl(final LayoutManager manager, final URL imgURL) {
-        super(manager, imgURL);
     }
 
     /**
