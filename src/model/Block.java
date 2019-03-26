@@ -3,8 +3,9 @@ package model;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
-import graphics.BlockGraphicComponent;
 import graphics.GraphicsComponent;
+import graphics.Sprite;
+import graphics.StillObjectGraphicComponent;
 import utilities.Position;
 
 /**
@@ -17,10 +18,11 @@ public class Block extends AbstractStillObject {
      * Constructor.
      * @param breakable : the possibility to break the block
      * @param position : block's position
+     * @param sprite : block's sprite
      */
-    public Block(final boolean breakable, final Position position) {
+    public Block(final boolean breakable, final Position position, final Sprite sprite) {
         super(true, breakable, position);
-        this.graphicComponent = new BlockGraphicComponent(breakable);
+        this.graphicComponent = new StillObjectGraphicComponent(sprite);
     }
 
     /**

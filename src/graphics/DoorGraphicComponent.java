@@ -13,14 +13,16 @@ import utilities.Position;
 public class DoorGraphicComponent implements GraphicsComponent {
 
     private final Door door;
-    private DoorSprite doorSprite;
+    private final DoorSprite doorSprite;
 
     /**
      * Constructor.
      * @param door : the logic of the door
+     * @param doorSprite : door's sprites
      */
-    public DoorGraphicComponent(final Door door) {
+    public DoorGraphicComponent(final Door door, final DoorSprite doorSprite) {
         this.door = door;
+        this.doorSprite = doorSprite;
     }
 
     /**
@@ -44,7 +46,7 @@ public class DoorGraphicComponent implements GraphicsComponent {
      */
     @Override
     public void loadSprites(final SpriteSheet sheet) {
-        this.doorSprite = new DoorSprite(sheet);
+        //TODO
     }
 
 }

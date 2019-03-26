@@ -3,6 +3,7 @@ package model;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
+import game.theme.DoorSprite;
 import graphics.DoorGraphicComponent;
 import graphics.GraphicsComponent;
 import utilities.Position;
@@ -18,11 +19,12 @@ public class Door extends AbstractStillObject {
     /**
      * Constructor.
      * @param position : door's position
+     * @param doorSprite : door's sprites
      */
-    public Door(final Position position) {
+    public Door(final Position position, final DoorSprite doorSprite) {
         super(true, false, position);
         this.unlocked = false;
-        this.graphicComponent = new DoorGraphicComponent(this);
+        this.graphicComponent = new DoorGraphicComponent(this, doorSprite);
     }
 
     /**
