@@ -23,16 +23,6 @@ public class GameLabelImpl extends AbstractGameLabel {
     }
 
     /**
-     * Creates a GameLabelImpl with ImageIcon loaded from the specified URL and
-     * resized by the default game parameter.
-     * 
-     * @param imgURL the URL pointer to get image "resource".
-     */
-    public GameLabelImpl(final URL imgURL) {
-        super(imgURL);
-    }
-
-    /**
      * Creates a GameLabel with ImageIcon loaded from the specified URL and
      * resized using a specified real scalar.
      * 

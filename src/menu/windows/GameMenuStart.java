@@ -7,6 +7,7 @@ import java.awt.Insets;
 import java.net.URL;
 
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import menu.buttons.ExitButton;
@@ -35,6 +36,8 @@ public class GameMenuStart extends GameFrameImpl {
     private static final int DISTANCE_BUTTON = 20;
     private static final URL IMG_URL_WEST = ClassLoader.getSystemResource("Bomberman_Background_West.png");
     private static final URL IMG_URL_EAST = ClassLoader.getSystemResource("Bomberman_Background_East.png");
+    private static final double SCALE_IMG_WEST = 0.7;
+    private static final double SCALE_IMG_EAST = 0.3;
 
     /**
      * Creates a new GameMenuStart frame with default settings.
@@ -42,11 +45,11 @@ public class GameMenuStart extends GameFrameImpl {
     public GameMenuStart() {
         super();
         final JPanel eastPanel = new GamePanelImpl(new BorderLayout());
-        final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST);
+        final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST, SCALE_IMG_WEST);
         final JPanel internalJpanel = new GamePanelImpl(new GridBagLayout());
 
         drawButtonInPanel(internalJpanel);
-        eastPanel.add(new GameLabelImpl(IMG_URL_EAST), BorderLayout.NORTH);
+        eastPanel.add(new GameLabelImpl(IMG_URL_EAST, SCALE_IMG_EAST), BorderLayout.NORTH);
         eastPanel.add(internalJpanel, BorderLayout.CENTER);
 
         this.setLayout(new BorderLayout());
@@ -54,13 +57,18 @@ public class GameMenuStart extends GameFrameImpl {
         this.add(eastPanel, BorderLayout.EAST);
         this.pack();
         this.setFrameInCenter(this.getWidth(), this.getHeight());
+        this.dispose();
         this.setVisible(true);
+    }
+
+    private JFrame getFrame() {
+        return this;
     }
 
     private void drawButtonInPanel(final JPanel panel) {
         final GridBagConstraints cnst = new GridBagConstraints();
-        final JButton startGame = new NewGameButton();
-        final JButton optionGame = new InfoButton();
+        final JButton startGame = new NewGameButton(getFrame());
+        final JButton optionGame = new InfoButton(getFrame());
         final JButton exitGame = new ExitButton();
 
         cnst.insets = new Insets(DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON);

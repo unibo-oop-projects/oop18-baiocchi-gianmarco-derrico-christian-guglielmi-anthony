@@ -18,7 +18,8 @@ public abstract class AbstractGamePanel extends JPanel {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final Color BACKGROUND = new Color(81, 81, 81);
+//    private static final Color BACKGROUND = new Color(81, 81, 81);
+    private static final Color BACKGROUND = Color.BLACK;
 
     /**
      * Creates a new GamePanel with a double buffer, a flow layout and a default background color.
@@ -39,16 +40,6 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Creates a new buffered GamePanel with the specified background image.
-     * 
-     * @param imgURL the URL pointer to get image "resource"
-     */
-    public AbstractGamePanel(final URL imgURL) {
-        this();
-        super.add(new GameLabelImpl(imgURL));
-    }
-
-    /**
      * Creates a new buffered GamePanel with the specified background image resized using a specified real scalar.
      * 
      * @param imgURL the URL pointer to get image "resource"
@@ -57,17 +48,6 @@ public abstract class AbstractGamePanel extends JPanel {
     public AbstractGamePanel(final URL imgURL, final double scale) {
         this();
         super.add(new GameLabelImpl(imgURL, scale));
-    }
-
-    /**
-     * Creates a new buffered GamePanel with the specified layout manager and the specified background image.
-     * 
-     * @param manager the LayoutManager to use
-     * @param imgURL the URL pointer to get image "resource"
-     */
-    public AbstractGamePanel(final LayoutManager manager, final URL imgURL) {
-        this(manager);
-        super.add(new GameLabelImpl(imgURL));
     }
 
     /**
