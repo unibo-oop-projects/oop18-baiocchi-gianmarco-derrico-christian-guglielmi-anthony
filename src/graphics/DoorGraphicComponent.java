@@ -3,6 +3,7 @@ package graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 
+import game.theme.DoorSprite;
 import model.Door;
 import utilities.Position;
 
@@ -11,13 +12,8 @@ import utilities.Position;
  */
 public class DoorGraphicComponent implements GraphicsComponent {
 
-    private static final int OPENED_DOOR_X = 6;
-    private static final int OPENED_DOOR_Y = 1;
-    private static final int CLOSED_DOOR_X = 5;
-    private static final int CLOSED_DOOR_Y = 1;
     private final Door door;
-    private Sprite spriteOpenedDoor;
-    private Sprite spriteClosedDoor;
+    private DoorSprite doorSprite;
 
     /**
      * Constructor.
@@ -33,11 +29,11 @@ public class DoorGraphicComponent implements GraphicsComponent {
     @Override
     public void render(final Graphics2D g, final Position position) {
         if (this.door.isOpen()) {
-            g.drawImage(this.spriteOpenedDoor.getBufferedImage(),
+            g.drawImage(this.doorSprite.getOpenDoor().getBufferedImage(),
                     AffineTransform.getTranslateInstance(this.door.getPosition().getX(), this.door.getPosition().getY()),
                     null);
         } else {
-            g.drawImage(this.spriteClosedDoor.getBufferedImage(),
+            g.drawImage(this.doorSprite.getClosedDoor().getBufferedImage(),
                     AffineTransform.getTranslateInstance(this.door.getPosition().getX(), this.door.getPosition().getY()),
                     null);
         }
@@ -48,8 +44,7 @@ public class DoorGraphicComponent implements GraphicsComponent {
      */
     @Override
     public void loadSprites(final SpriteSheet sheet) {
-        this.spriteOpenedDoor = new Sprite(sheet, OPENED_DOOR_X, OPENED_DOOR_Y);
-        this.spriteClosedDoor = new Sprite(sheet, CLOSED_DOOR_X, CLOSED_DOOR_Y);
+        this.doorSprite = new DoorSprite(sheet);
     }
 
 }
