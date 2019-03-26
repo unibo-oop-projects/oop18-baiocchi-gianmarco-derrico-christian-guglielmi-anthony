@@ -78,10 +78,10 @@ public class Position {
      * @param position to be centered
      * @return a new centered position
      */
-    public Position correctPosition(final Position position) {
+    public Position setInTile(final Position position) {
         final int dimSprite = SpriteSheet.SPRITE_SIZE_IN_GAME;
         final double centreSprite = dimSprite / 2;
-        return new Position((int) Math.round((position.getX() + centreSprite) / dimSprite * dimSprite),
+        return new Position((int) Math.round((position.getX() + centreSprite) / dimSprite) * dimSprite,
                 (int) Math.round((position.getY() + centreSprite) / dimSprite) * dimSprite);
     }
 }
