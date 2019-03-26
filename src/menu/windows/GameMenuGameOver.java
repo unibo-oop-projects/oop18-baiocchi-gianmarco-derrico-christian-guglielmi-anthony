@@ -8,6 +8,7 @@ import java.awt.Insets;
 import java.net.URL;
 
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import menu.buttons.ExitButton;
@@ -29,9 +30,9 @@ public class GameMenuGameOver extends GameFrameImpl {
      * 
      */
     private static final long serialVersionUID = 1L;
+    private static final int DISTANCE_BUTTON = 20;
     private static final URL IMG_URL_GAME_OVER = ClassLoader.getSystemResource("Game_Over_3.gif");
     private static final double SCALE = 0.6;
-    private static final int DISTANCE_BUTTON = 20;
 
     /**
      * Creates a new GameMenuGameOver frame with default settings.
@@ -49,12 +50,17 @@ public class GameMenuGameOver extends GameFrameImpl {
         this.add(southPanel, BorderLayout.SOUTH);
         this.pack();
         this.setFrameInCenter(this.getWidth(), this.getHeight());
+        this.dispose();
         this.setVisible(true);
+    }
+
+    private JFrame getFrame() {
+        return this;
     }
 
     private void drawButtonInPanel(final JPanel panel) {
         final GridBagConstraints cnst = new GridBagConstraints();
-        final JButton mainMenuButton = new MainMenuButton();
+        final JButton mainMenuButton = new MainMenuButton(getFrame());
         final JButton exitGameButton = new ExitButton();
 
         mainMenuButton.setBackground(Color.BLACK);
@@ -66,9 +72,4 @@ public class GameMenuGameOver extends GameFrameImpl {
         cnst.gridx++;
         panel.add(exitGameButton, cnst);
     }
-
-//    public static void main(String[] args) {
-////        new GameMenuGameOver();
-//        new GameMenuStart();
-//    }
 }
