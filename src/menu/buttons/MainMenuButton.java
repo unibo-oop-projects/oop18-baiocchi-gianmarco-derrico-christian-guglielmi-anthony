@@ -1,5 +1,8 @@
 package menu.buttons;
 
+import javax.swing.JFrame;
+
+import game.state.MainMenuState;
 import menu.components.GameButtonImpl;
 
 /**
@@ -21,5 +24,18 @@ public class MainMenuButton extends GameButtonImpl {
      */
     public MainMenuButton() {
         super(MAIN_MENU);
+    }
+
+    /**
+//     * Creates a "main menu" button with his frame reference.
+     * 
+     * @param frame the where the button is used.
+     */
+    public MainMenuButton(final JFrame frame) {
+        this();
+        this.addActionListener(l -> {
+            game.state.StateController.getGameContext().setNewState(new MainMenuState());
+            frame.dispose();
+        });
     }
 }
