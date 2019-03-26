@@ -48,6 +48,14 @@ public class GameTimer {
     }
 
     /**
+     * Getter for the elapsed time in milliseconds format.
+     * @return elapsed milliseconds
+     */
+    public long getTimeMillis() {
+        return this.finalTime - this.initTime - this.delay;
+    }
+
+    /**
      * Getter for elapsed minutes. 
      * @return elapsed minutes
      */
@@ -55,7 +63,7 @@ public class GameTimer {
         if (!this.stopped) {
             this.finalTime = System.currentTimeMillis();
         }
-        return ((this.finalTime - this.initTime - this.delay) / 1000) / SECONDS_IN_MINUTE;
+        return (this.getTimeMillis() / 1000) / SECONDS_IN_MINUTE;
     }
 
     /**
@@ -66,6 +74,14 @@ public class GameTimer {
         if (!this.stopped) {
             this.finalTime = System.currentTimeMillis();
         }
-        return ((this.finalTime - this.initTime - this.delay) / 1000) % SECONDS_IN_MINUTE;
+        return (this.getTimeMillis() / 1000) % SECONDS_IN_MINUTE;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String toString() {
+        return String.format("%02d", this.getMinutes()) + ":" + String.format("%02d", this.getSeconds());
     }
 }
