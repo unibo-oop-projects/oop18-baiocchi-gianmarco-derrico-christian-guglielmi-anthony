@@ -1,13 +1,13 @@
 package graphics;
 
-import java.awt.image.BufferedImage;
+import java.awt.Image;
 
 /**
  * Class that represents a single sprite.
  */
 public class Sprite {
 
-    private final BufferedImage image;
+    private final Image image;
 
     /**
      * Constructor.
@@ -16,14 +16,16 @@ public class Sprite {
      * @param y : coordinate to select the sprite
      */
     public Sprite(final SpriteSheet sheet, final int x, final int y) {
-        this.image = sheet.getSingleSprite(x, y);
+        this.image = sheet.getSingleSprite(x, y).getScaledInstance(SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                   SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                   Image.SCALE_SMOOTH);
     }
 
     /**
-     * Getter for the sprite buffered image.
-     * @return a buffered image of the sprite
+     * Getter for the sprite image.
+     * @return the sprite image
      */
-    public BufferedImage getBufferedImage() {
+    public Image getBufferedImage() {
         return this.image;
     }
 }
