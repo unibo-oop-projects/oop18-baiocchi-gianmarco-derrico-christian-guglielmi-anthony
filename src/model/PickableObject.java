@@ -1,7 +1,6 @@
 package model;
 
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 
 import graphics.GraphicsComponent;
 import utilities.Position;
@@ -25,15 +24,6 @@ public class PickableObject extends AbstractStillObject {
         super(true, false, position);
         this.action = action;
         this.graphicComponent = graphicsComponent;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Rectangle getBounds() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     /**

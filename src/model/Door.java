@@ -1,7 +1,6 @@
 package model;
 
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 
 import game.theme.DoorSprite;
 import graphics.DoorGraphicComponent;
@@ -39,15 +38,6 @@ public class Door extends AbstractStillObject {
      */
     public void close() {
         this.unlocked = false;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Rectangle getBounds() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     /**

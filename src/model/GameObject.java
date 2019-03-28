@@ -1,7 +1,7 @@
 package model;
 
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
+import java.awt.geom.Rectangle2D;
 
 import utilities.Position;
 
@@ -20,7 +20,7 @@ public interface GameObject {
      * Getter for the rectangle of the body.
      * @return body's rectangle
      */
-    Rectangle getBounds();
+    Rectangle2D getBounds();
 
     /**
      * Check if the object is solid.
