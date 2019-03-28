@@ -1,5 +1,9 @@
 package model;
 
+import java.awt.geom.Rectangle2D;
+
+import physics.PhysicComponent;
+import physics.PhysicComponentImpl;
 import utilities.Position;
 
 /**
@@ -10,6 +14,7 @@ public abstract class AbstractStillObject implements GameObject {
     private final boolean solidity;
     private final boolean breakable;
     private final Position position;
+    private final PhysicComponent physicComponent;
 
     /**
      * Constructor.
@@ -21,6 +26,7 @@ public abstract class AbstractStillObject implements GameObject {
         this.solidity = solidity;
         this.breakable = breakable;
         this.position = position;
+        this.physicComponent = new PhysicComponentImpl(this);
     }
     /**
      * {@inheritDoc}
@@ -46,4 +52,11 @@ public abstract class AbstractStillObject implements GameObject {
         return this.breakable;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Rectangle2D getBounds() {
+        return this.physicComponent.getBounds();
+    }
 }

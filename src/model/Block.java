@@ -1,7 +1,6 @@
 package model;
 
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 
 import graphics.GraphicsComponent;
 import graphics.Sprite;
@@ -23,15 +22,6 @@ public class Block extends AbstractStillObject {
     public Block(final boolean breakable, final Position position, final Sprite sprite) {
         super(true, breakable, position);
         this.graphicComponent = new StillObjectGraphicComponent(sprite);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Rectangle getBounds() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     /**
