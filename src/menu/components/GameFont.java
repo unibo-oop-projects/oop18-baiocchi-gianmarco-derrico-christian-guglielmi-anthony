@@ -35,6 +35,6 @@ public class GameFont {
      * @return a font
      */
     public Font getFont() {
-        return font;
+        return this.font;
     }
 }
