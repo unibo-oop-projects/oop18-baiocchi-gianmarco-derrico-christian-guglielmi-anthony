@@ -21,20 +21,13 @@ public class InfoButton extends GameButtonImpl {
     private static final String INFO = "INFO";
 
     /**
-     * Creates a info button.
-     */
-    public InfoButton() {
-        super(INFO);
-    }
-
-    /**
      * Creates a "info" button with his frame reference.
      * 
      * @param frame the where the button is used.
      */
     public InfoButton(final JFrame frame) {
-        this();
-        this.addActionListener(l -> {
+        super(INFO);
+        super.addActionListener(l -> {
             //metodo da correggere con lo stato al menù info, implementato così per rimuovere segnalazioni pmd
             StateController.getGameContext().setNewState(new GameOverState());
             frame.dispose();

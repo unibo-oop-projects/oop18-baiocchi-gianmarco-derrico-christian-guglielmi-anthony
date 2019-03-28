@@ -22,20 +22,13 @@ public class NewGameButton extends GameButtonImpl {
     private static final String START = "NEW GAME";
 
     /**
-     * Creates a new game button.
-     */
-    public NewGameButton() {
-        super(START);
-    }
-
-    /**
      * Creates a "new game" button with his frame reference.
      * 
      * @param frame 
      */
     public NewGameButton(final JFrame frame) {
-        this();
-        this.addActionListener(l -> {
+        super(START);
+        super.addActionListener(l -> {
             //metodo da correggere con lo stato al new game, implementato così per rimuovere segnalazioni pmd
             StateController.getGameContext().setNewState(new GameOverState());
             frame.dispose();

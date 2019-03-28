@@ -21,6 +21,6 @@ public class ExitButton extends GameButtonImpl {
      */
     public ExitButton() {
         super(EXIT);
-        this.addActionListener(l -> System.exit(0));
+        super.addActionListener(l -> System.exit(0));
     }
 }
