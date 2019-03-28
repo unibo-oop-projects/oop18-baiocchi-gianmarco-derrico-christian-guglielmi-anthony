@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Image;
 import java.awt.Insets;
 import java.net.URL;
 
@@ -39,19 +40,18 @@ public class GameMenuGameOver extends GameFrameImpl {
      */
     public GameMenuGameOver() {
         super(new BorderLayout());
-        final JPanel northPanel = new GamePanelImpl(IMG_URL_GAME_OVER, SCALE);
+        final JPanel northPanel = new GamePanelImpl(IMG_URL_GAME_OVER, SCALE, Image.SCALE_DEFAULT);
         final JPanel southPanel = new GamePanelImpl(new GridBagLayout());
 
         southPanel.setBackground(Color.BLACK);
         northPanel.setBackground(Color.BLACK);
         drawButtonInPanel(southPanel);
 
-        this.add(northPanel, BorderLayout.NORTH);
-        this.add(southPanel, BorderLayout.SOUTH);
-        this.pack();
-        this.setFrameInCenter(this.getWidth(), this.getHeight());
-        this.dispose();
-        this.setVisible(true);
+        super.add(northPanel, BorderLayout.NORTH);
+        super.add(southPanel, BorderLayout.SOUTH);
+        super.pack();
+        super.setFrameInCenter(this.getWidth(), this.getHeight());
+        super.setVisible(true);
     }
 
     private JFrame getFrame() {

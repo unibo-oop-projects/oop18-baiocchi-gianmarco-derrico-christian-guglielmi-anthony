@@ -34,7 +34,7 @@ public class GameMenuStart extends GameFrameImpl {
      */
     private static final long serialVersionUID = 1L;
     private static final int DISTANCE_BUTTON = 20;
-    private static final URL IMG_URL_WEST = ClassLoader.getSystemResource("Bomberman_Background_West.png");
+    private static final URL IMG_URL_WEST = ClassLoader.getSystemResource("Logo iniziale.png");
     private static final URL IMG_URL_EAST = ClassLoader.getSystemResource("Bomberman_Background_East.png");
     private static final double SCALE_IMG_WEST = 0.7;
     private static final double SCALE_IMG_EAST = 0.3;
@@ -52,13 +52,12 @@ public class GameMenuStart extends GameFrameImpl {
         eastPanel.add(new GameLabelImpl(IMG_URL_EAST, SCALE_IMG_EAST), BorderLayout.NORTH);
         eastPanel.add(internalJpanel, BorderLayout.CENTER);
 
-        this.setLayout(new BorderLayout());
-        this.add(westPanel, BorderLayout.WEST);
-        this.add(eastPanel, BorderLayout.EAST);
-        this.pack();
-        this.setFrameInCenter(this.getWidth(), this.getHeight());
-        this.dispose();
-        this.setVisible(true);
+        super.setLayout(new BorderLayout());
+        super.add(westPanel, BorderLayout.WEST);
+        super.add(eastPanel, BorderLayout.EAST);
+        super.pack();
+        super.setFrameInCenter(this.getWidth(), this.getHeight());
+        super.setVisible(true);
     }
 
     private JFrame getFrame() {
