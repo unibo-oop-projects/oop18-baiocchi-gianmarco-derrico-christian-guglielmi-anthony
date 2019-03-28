@@ -23,7 +23,7 @@ public abstract class AbstractGameButton extends JButton {
     private static final int FONT_SCALE = 30; 
     private static final int FONT_SIZE = (int) (SCREEN_SIZE.getHeight() / FONT_SCALE);
 //    private static final Color BACKGROUND = new Color(81, 81, 81);
-    private static final Color BACKGROUND = Color.BLACK;
+    private static final Color BACKGROUND_COLOR = Color.BLACK;
 //    private static final Color MY_MAGENTA = new Color(241, 80, 158);
     private static final Color TEXT_BUTTON_COLOR = new Color(255, 255, 0);
 
@@ -32,11 +32,11 @@ public abstract class AbstractGameButton extends JButton {
      */
     public AbstractGameButton() {
         super();
-        this.setFont(new GameFont().getFont().deriveFont(Font.BOLD, FONT_SIZE));
-        this.setForeground(TEXT_BUTTON_COLOR);
-        this.setBackground(BACKGROUND);
-        this.setBorder(null);
-        this.setBorderPainted(false);
+        super.setFont(new GameFont().getFont().deriveFont(Font.BOLD, FONT_SIZE));
+        super.setForeground(TEXT_BUTTON_COLOR);
+        super.setBackground(BACKGROUND_COLOR);
+        super.setBorder(null);
+        super.setBorderPainted(false);
     }
 
     /**
@@ -46,7 +46,7 @@ public abstract class AbstractGameButton extends JButton {
      */
     public AbstractGameButton(final String textButton) {
         this();
-        this.setText(textButton);
+        super.setText(textButton);
     }
 
     /**
@@ -56,6 +56,6 @@ public abstract class AbstractGameButton extends JButton {
      */
     public AbstractGameButton(final Icon icon) {
         this();
-        this.setIcon(icon);
+        super.setIcon(icon);
     }
 }
