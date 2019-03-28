@@ -1,5 +1,6 @@
 package input;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -15,6 +16,7 @@ import physics.Direction;
  */
 public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
 
+    private static final int TILES_PER_SECONDS = 3;
     private final BalloomEnemy balloom;
     private final Random randomizer;
     private final int directionsNumber;
@@ -29,9 +31,9 @@ public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
     public IaBalloomComponent(final BalloomEnemy en) {
         this.balloom = en;
         this.randomizer = new Random();
-        this.directions = Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT);
+        this.directions = new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT));
         this.directionsNumber = this.directions.size();
-        this.pixelToSeconds = SpriteSheet.SPRITE_SIZE_IN_GAME * difficultyLvl;
+        this.pixelToSeconds = (TILES_PER_SECONDS * SpriteSheet.SPRITE_SIZE_IN_GAME) * difficultyLvl;
     }
 
     /**
@@ -87,7 +89,7 @@ public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
      */
     @Override
     public void incrementDifficultyLevel() {
-        this.difficultyLvl++;
+        this.difficultyLvl += 1;
     }
 
 }
