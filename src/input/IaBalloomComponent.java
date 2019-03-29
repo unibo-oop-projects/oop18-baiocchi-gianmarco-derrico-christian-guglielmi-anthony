@@ -14,66 +14,23 @@ import physics.Direction;
  * It generates a new random move to be performed by A BalloomEnemy,
  * every three second passed by last move.
  */
-public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
+public class IaBalloomComponent extends AbstractInputComponent implements EnemyInputComponent {
 
     private static final int TILES_PER_SECONDS = 3;
-    private final BalloomEnemy balloom;
-    private final Random randomizer;
-    private final int directionsNumber;
     private final List<Direction> directions;
     private int difficultyLvl = 1;
     private final double pixelToSeconds;
+    private final Random randomizer;
 
     /**
      * Creates IaBalloomComponent.
      * @param en : BalloomEnemy new command is referred to.
      */
     public IaBalloomComponent(final BalloomEnemy en) {
-        this.balloom = en;
-        this.randomizer = new Random();
+        super(en);
         this.directions = new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT));
-        this.directionsNumber = this.directions.size();
         this.pixelToSeconds = (TILES_PER_SECONDS * SpriteSheet.SPRITE_SIZE_IN_GAME) * difficultyLvl;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void generateCommand() {
-        final int dirIndex = this.randomizer.nextInt(this.directionsNumber);
-        final Direction nextDirection = this.directions.get(dirIndex);
-        switch (nextDirection) {
-        case UP:
-            this.addCommand(() -> {
-                this.balloom.setSpaceX(0);
-                this.balloom.setSpaceY(-pixelToSeconds);
-            });
-        case DOWN:
-            this.addCommand(() -> {
-                this.balloom.setSpaceX(0);
-                this.balloom.setSpaceY(+pixelToSeconds);
-            });
-        case LEFT:
-            this.addCommand(() -> {
-                this.balloom.setSpaceX(-pixelToSeconds);
-                this.balloom.setSpaceY(0);
-            });
-        case RIGHT:
-            this.addCommand(() -> {
-                this.balloom.setSpaceX(+pixelToSeconds);
-                this.balloom.setSpaceY(0);
-            });
-        default:
-        }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void addCommand(final Command newCommand) {
-       this.balloom.getCommandQueue().add(newCommand);
+        this.randomizer = new Random();
     }
 
     /**
@@ -90,6 +47,16 @@ public class IaBalloomComponent implements InputComponent, EnemyInputComponent {
     @Override
     public void incrementDifficultyLevel() {
         this.difficultyLvl += 1;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void generateCommand() {
+        final int directionsNumber = this.directions.size();
+        final Direction dir = this.directions.get(this.randomizer.nextInt(directionsNumber));
+        super.createCommand(dir, pixelToSeconds);
     }
 
 }
