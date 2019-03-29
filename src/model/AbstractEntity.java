@@ -126,20 +126,6 @@ public abstract class AbstractEntity implements DynamicObject {
         return new Pair<>(deltaX, deltaY);
     }
 
-    private void setDirection(final Pair<Double, Double> deltas) {
-        if (this.previousPos.getX() < (this.getPosition().getX() + deltas.getFirst())) {
-            this.direction = Direction.RIGHT;
-        } else if (this.previousPos.getX() > (this.getPosition().getX() + deltas.getFirst())) {
-            this.direction = Direction.LEFT;
-        } else if (this.previousPos.getY() < (this.getPosition().getY() + deltas.getSecond())) {
-            this.direction = Direction.DOWN;
-        } else if (this.previousPos.getY() > (this.getPosition().getY() + deltas.getSecond())) {
-            this.direction = Direction.UP;
-        } else {
-            this.direction = Direction.STOP;
-        }
-    }
-
     /**
      * {@inheritDoc}
      */
@@ -154,7 +140,6 @@ public abstract class AbstractEntity implements DynamicObject {
             velY = this.getSpaceY() / (elapsedTime * GameEngineImpl.FPS);
         }
         final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time);
-        this.setDirection(deltas);
         this.getPosition().setX(this.previousPos.getX() + deltas.getFirst());
         this.getPosition().setY(this.previousPos.getY() + deltas.getSecond());
     }
