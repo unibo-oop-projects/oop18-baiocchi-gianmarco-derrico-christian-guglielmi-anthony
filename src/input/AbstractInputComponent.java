@@ -3,9 +3,8 @@ package input;
 import model.AbstractEntity;
 
 /**
- *
- * ciao.
- *
+ * This is an Abstract Input Component's implementation.
+ *  It summarizes the behavior of all Input Component, generating a new command and adding it to the command queue.
  */
 public class AbstractInputComponent implements InputComponent {
 
