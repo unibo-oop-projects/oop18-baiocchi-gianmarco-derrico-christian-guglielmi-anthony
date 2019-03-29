@@ -7,11 +7,6 @@ package input;
 public interface EnemyInputComponent extends InputComponent {
 
     /**
-     * Generates a new enemy command, that has to be added to Commands queue.
-     **/
-    void generateCommand();
-
-    /**
      * Gets the current difficulty level.
      * @return current difficulty level.
      */
@@ -21,5 +16,10 @@ public interface EnemyInputComponent extends InputComponent {
      * Increments difficulty level.
      */
     void incrementDifficultyLevel();
+
+    /**
+     * Generates a new Command, according to the logic of the Enemy Input Component.
+     */
+    void generateCommand();
 
 }
