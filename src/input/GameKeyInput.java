@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 import model.AbstractEntity;
+import physics.Direction;
 
 /**
  * Input class for player.
@@ -79,6 +80,15 @@ public class GameKeyInput implements KeyListener, InputComponent {
      */
     @Override
     public void keyTyped(final KeyEvent e) {
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void createCommand(Direction direction, double distance) {
+        // TODO Auto-generated method stub
+
     }
 
 }
