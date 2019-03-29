@@ -9,14 +9,14 @@ import physics.Direction;
  */
 public abstract class AbstractInputComponent implements InputComponent {
 
-    private final AbstractEntity en;
+    private final AbstractEntity entity;
 
     /**
      * Builds a generic Input Component.
-     * @param e : entity that receives the new generated command.
+     * @param entity : entity that receives the new generated command.
      */
-    public AbstractInputComponent(final AbstractEntity e) {
-        this.en = e;
+    public AbstractInputComponent(final AbstractEntity entity) {
+        this.entity = entity;
     }
 
     /**
@@ -24,7 +24,7 @@ public abstract class AbstractInputComponent implements InputComponent {
      */
     @Override
     public void addCommand(final Command newCommand) {
-        en.getCommandQueue().add(newCommand);
+        entity.getCommandQueue().add(newCommand);
     }
 
     /**
@@ -34,31 +34,30 @@ public abstract class AbstractInputComponent implements InputComponent {
     public void createCommand(final Direction direction, final double distance) {
         switch (direction) {
             case UP:
-                this.en.getCommandQueue().add(() -> {
-                    en.setSpaceX(0);
-                    en.setSpaceY(-distance);
+                this.entity.getCommandQueue().add(() -> {
+                    entity.setSpaceX(0);
+                    entity.setSpaceY(-distance);
                 });
             case DOWN:
-                this.en.getCommandQueue().add(() -> {
-                    en.setSpaceX(0);
-                    en.setSpaceY(distance);
+                this.entity.getCommandQueue().add(() -> {
+                    entity.setSpaceX(0);
+                    entity.setSpaceY(distance);
                 });
             case LEFT:
-                this.en.getCommandQueue().add(() -> {
-                    en.setSpaceX(-distance);
-                    en.setSpaceY(0);
+                this.entity.getCommandQueue().add(() -> {
+                    entity.setSpaceX(-distance);
+                    entity.setSpaceY(0);
                 });
             case RIGHT:
-                this.en.getCommandQueue().add(() -> {
-                    en.setSpaceX(+distance);
-                    en.setSpaceY(0);
+                this.entity.getCommandQueue().add(() -> {
+                    entity.setSpaceX(+distance);
+                    entity.setSpaceY(0);
                 });
             default:
-                this.en.getCommandQueue().add(() -> {
-                    en.setSpaceX(0);
-                    en.setSpaceY(0);
+                this.entity.getCommandQueue().add(() -> {
+                    entity.setSpaceX(0);
+                    entity.setSpaceY(0);
                 });
         }
     }
-
 }
