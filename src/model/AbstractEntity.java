@@ -5,7 +5,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import game.engine.GameEngineImpl;
+import graphics.SpriteSheet;
 import input.Command;
+import physics.Direction;
+import utilities.FrameSizeUtils;
+import utilities.Pair;
 import utilities.Position;
 
 /**
@@ -14,11 +19,15 @@ import utilities.Position;
  */
 public abstract class AbstractEntity implements DynamicObject {
 
+    private static final double MILLISECONDS_TO_SECONDS = 0.001;
+    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
+    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
+    private Position previousPos;
     private final List<Command> commandQueue;
     private final Position entityPosition;
     private final boolean solid;
     private final boolean breakable;
-    /*private Direction direction;*/
+    private Direction direction;
     private double spaceX;
     private double spaceY;
 
@@ -77,7 +86,7 @@ public abstract class AbstractEntity implements DynamicObject {
     }
 
     /**
-     * to be added Dynamic Obj.
+     * to be added to Dynamic Obj!!!!
      * @param spaceY : new value for spaceY.
      */
     public void setSpaceY(final double spaceY) {
@@ -85,7 +94,7 @@ public abstract class AbstractEntity implements DynamicObject {
     }
 
     /**
-     * to be added DynamicObj interface.
+     * to be added to DynamicObj!!!!
      * @return spaceX.
      */
     public double getSpaceX() {
@@ -93,19 +102,69 @@ public abstract class AbstractEntity implements DynamicObject {
     }
 
     /**
-     * to be added DynamicObj interface.
-     * @return spaceX.
+     * to be added DynamicObj interface!!!!!
+     * @return spaceY.
      */
     public double getSpaceY() {
         return this.spaceY;
     }
 
     /**
+     * MODIFICARE QUESTI
+     * to be added to DynamicObj!!!!
+     * @return spaceX.
+     */
+    public Direction getDirection() {
+        return this.direction;
+    }
+
+    private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time) {
+        double deltaX = velocity.getFirst() * time;
+        double deltaY = velocity.getSecond() * time;
+        if (this.previousPos.getX() + deltaX >= UPPER_BOUND) {
+            deltaX = UPPER_BOUND - previousPos.getX();
+        } else if (this.previousPos.getX() + deltaX <= LOWER_BOUND) {
+            deltaX = LOWER_BOUND - previousPos.getX();
+        }
+        if (this.previousPos.getY() + deltaY >= UPPER_BOUND) {
+            deltaY = UPPER_BOUND - this.previousPos.getY();
+        } else if (this.previousPos.getY() + deltaY <= LOWER_BOUND) {
+            deltaY = LOWER_BOUND - this.previousPos.getY();
+        }
+        return new Pair<>(deltaX, deltaY);
+    }
+
+    private void setDirection(final Pair<Double, Double> deltas) {
+        if (this.previousPos.getX() < (this.getPosition().getX() + deltas.getFirst())) {
+            this.direction = Direction.RIGHT;
+        } else if (this.previousPos.getX() > (this.getPosition().getX() + deltas.getFirst())) {
+            this.direction = Direction.LEFT;
+        } else if (this.previousPos.getY() < (this.getPosition().getY() + deltas.getSecond())) {
+            this.direction = Direction.DOWN;
+        } else if (this.previousPos.getY() > (this.getPosition().getY() + deltas.getSecond())) {
+            this.direction = Direction.UP;
+        } else {
+            this.direction = Direction.STOP;
+        }
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
-    public void move() {
-        //to be implemented.
+    public void move(final long elapsedTime) {
+        this.previousPos = this.getPosition();
+        final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
+        double velX = 0;
+        double velY = 0;
+        if (elapsedTime > 0) {
+            velX = this.getSpaceX() / (elapsedTime * GameEngineImpl.FPS);
+            velY = this.getSpaceY() / (elapsedTime * GameEngineImpl.FPS);
+        }
+        final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time);
+        this.setDirection(deltas);
+        this.getPosition().setX(this.previousPos.getX() + deltas.getFirst());
+        this.getPosition().setY(this.previousPos.getY() + deltas.getSecond());
     }
 
     /**
