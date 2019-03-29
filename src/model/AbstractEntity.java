@@ -42,6 +42,7 @@ public abstract class AbstractEntity implements DynamicObject {
         this.entityPosition = new Position(position.getX(), position.getY());
         this.solid = solid;
         this.breakable = breakable;
+        this.direction = Direction.STOP;
     }
 
     /**
@@ -109,15 +110,6 @@ public abstract class AbstractEntity implements DynamicObject {
         return this.spaceY;
     }
 
-    /**
-     * MODIFICARE QUESTI
-     * to be added to DynamicObj!!!!
-     * @return spaceX.
-     */
-    public Direction getDirection() {
-        return this.direction;
-    }
-
     private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time) {
         double deltaX = velocity.getFirst() * time;
         double deltaY = velocity.getSecond() * time;
@@ -173,6 +165,22 @@ public abstract class AbstractEntity implements DynamicObject {
      */
     public List<Command> getCommandQueue() {
         return Collections.unmodifiableList(this.commandQueue);
+    }
+
+    /**
+     * Direction getter.
+     * @return current direction
+     */
+    public Direction getDirection() {
+        return this.direction;
+    }
+
+    /**
+     * Direction setter.
+     * @param way to set
+     */
+    public void setDirection(final Direction way) {
+        this.direction = way;
     }
 
 }
