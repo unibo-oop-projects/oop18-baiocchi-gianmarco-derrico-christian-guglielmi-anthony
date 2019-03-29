@@ -2,6 +2,7 @@ package model;
 
 import java.awt.Graphics2D;
 
+import input.PlayerInputComponent;
 import utilities.Position;
 
 /**
@@ -9,7 +10,9 @@ import utilities.Position;
  */
 public class Player extends AbstractEntity {
 
-    //to add components
+    private final PlayerInputComponent input;
+    //private final PlayerGraphicsComponent gfx;
+    //private final PlayerPhysicsComponent physics;
 
     /**
      * Constructor.
@@ -19,6 +22,7 @@ public class Player extends AbstractEntity {
      */
     public Player(final Position position, final boolean solid, final boolean breakable) {
         super(position, solid, breakable);
+        this.input = new PlayerInputComponent(this);
     }
 
     /**
@@ -36,8 +40,18 @@ public class Player extends AbstractEntity {
         // TODO
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void render(final Graphics2D g) {
-        // TODO
+        //TODO
+    }
+
+    /**
+     * @return player input component
+     */
+    public PlayerInputComponent getInput() {
+        return this.input;
     }
 }
