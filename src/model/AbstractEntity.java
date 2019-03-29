@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.List;
 
 import input.Command;
+import physics.Direction;
 import utilities.Position;
 
 /**
@@ -18,7 +19,7 @@ public abstract class AbstractEntity implements DynamicObject {
     private final Position entityPosition;
     private final boolean solid;
     private final boolean breakable;
-    /*private Direction direction;*/
+    private Direction direction;
     private double spaceX;
     private double spaceY;
 
@@ -33,6 +34,7 @@ public abstract class AbstractEntity implements DynamicObject {
         this.entityPosition = new Position(position.getX(), position.getY());
         this.solid = solid;
         this.breakable = breakable;
+        this.direction = Direction.STOP;
     }
 
     /**
@@ -114,6 +116,22 @@ public abstract class AbstractEntity implements DynamicObject {
      */
     public List<Command> getCommandQueue() {
         return Collections.unmodifiableList(this.commandQueue);
+    }
+
+    /**
+     * Direction getter.
+     * @return current direction
+     */
+    public Direction getDirection() {
+        return this.direction;
+    }
+
+    /**
+     * Direction setter.
+     * @param way to set
+     */
+    public void setDirection(final Direction way) {
+        this.direction = way;
     }
 
 }
