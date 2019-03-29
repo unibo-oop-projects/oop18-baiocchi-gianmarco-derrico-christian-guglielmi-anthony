@@ -60,4 +60,12 @@ public abstract class AbstractInputComponent implements InputComponent {
                 });
         }
     }
+
+    /**
+     * Entity getter.
+     * @return the entity
+     */
+    public AbstractEntity getEntity() {
+        return this.entity;
+    }
 }
