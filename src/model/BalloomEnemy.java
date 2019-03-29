@@ -35,7 +35,6 @@ public class BalloomEnemy extends AbstractEntity {
     **/
     @Override
     public void update(final long elapsedTime) {
-
     }
 
     /**
