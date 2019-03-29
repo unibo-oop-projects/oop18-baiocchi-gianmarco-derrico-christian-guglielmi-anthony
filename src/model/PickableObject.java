@@ -3,6 +3,8 @@ package model;
 import java.awt.Graphics2D;
 
 import graphics.GraphicsComponent;
+import graphics.Sprite;
+import graphics.StillObjectGraphicComponent;
 import utilities.Position;
 
 /**
@@ -17,13 +19,13 @@ public class PickableObject extends AbstractStillObject {
      * Constructor.
      * @param position : object's position
      * @param action : the propriety of the object
-     * @param graphicsComponent : the graphic component of the object
+     * @param sprite : the sprite of the object
      */
     public PickableObject(final Position position, final PowerUPAction action, 
-            final GraphicsComponent graphicsComponent) {
+            final Sprite sprite) {
         super(true, false, position);
         this.action = action;
-        this.graphicComponent = graphicsComponent;
+        this.graphicComponent = new StillObjectGraphicComponent(sprite);
     }
 
     /**
