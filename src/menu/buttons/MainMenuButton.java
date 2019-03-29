@@ -20,20 +20,13 @@ public class MainMenuButton extends GameButtonImpl {
     private static final String MAIN_MENU = "MAIN MENU";
 
     /**
-     * Creates a main menu button.
-     */
-    public MainMenuButton() {
-        super(MAIN_MENU);
-    }
-
-    /**
 //     * Creates a "main menu" button with his frame reference.
      * 
      * @param frame the where the button is used.
      */
     public MainMenuButton(final JFrame frame) {
-        this();
-        this.addActionListener(l -> {
+        super(MAIN_MENU);
+        super.addActionListener(l -> {
             game.state.StateController.getGameContext().setNewState(new MainMenuState());
             frame.dispose();
         });

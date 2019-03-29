@@ -19,14 +19,14 @@ public abstract class AbstractGamePanel extends JPanel {
      */
     private static final long serialVersionUID = 1L;
 //    private static final Color BACKGROUND = new Color(81, 81, 81);
-    private static final Color BACKGROUND = Color.BLACK;
+    private static final Color BACKGROUND_COLOR = Color.BLACK;
 
     /**
      * Creates a new GamePanel with a double buffer, a flow layout and a default background color.
      */
     public AbstractGamePanel() {
         super();
-        this.setBackground(BACKGROUND);
+        super.setBackground(BACKGROUND_COLOR);
     }
 
     /**
@@ -40,7 +40,8 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Creates a new buffered GamePanel with the specified background image resized using a specified real scalar.
+     * Creates a new buffered GamePanel with the specified background image loaded from the specified URL and resized
+     * using a specified real scalar.
      * 
      * @param imgURL the URL pointer to get image "resource"
      * @param scale the real scalar value to resize the image
@@ -51,7 +52,21 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Creates a new buffered GamePanel with the specified layout manager and the specified background image resized using a specified real scalar.
+     * Creates a new buffered GamePanel with the specified background image loaded from the specified URL, resized 
+     * using a specified real scalar and using a specified image-scaling algorithm.
+     * 
+     * @param imgURL the URL pointer to get image "resource"
+     * @param scale the real scalar value to resize the image
+     * @param hints  flags to indicate the type of algorithm to use for image resampling.
+     */
+    public AbstractGamePanel(final URL imgURL, final double scale, final int hints) {
+        this();
+        super.add(new GameLabelImpl(imgURL, scale, hints));
+    }
+
+    /**
+     * Creates a new buffered GamePanel with the specified layout manager and the specified background image loaded
+     * from the specified URL and resized using a specified real scalar.
      * 
      * @param manager the LayoutManager to use
      * @param imgURL the URL pointer to get image "resource"
@@ -59,6 +74,20 @@ public abstract class AbstractGamePanel extends JPanel {
      */
     public AbstractGamePanel(final LayoutManager manager, final URL imgURL, final double scale) {
         this(imgURL, scale);
+        super.setLayout(manager);
+    }
+
+    /**
+     * Creates a new buffered GamePanel with the specified layout manager, the specified background image loaded from
+     * the specified URL, resized using a specified real scalar and using a specified image-scaling algorithm.
+     * 
+     * @param manager the LayoutManager to use
+     * @param imgURL the URL pointer to get image "resource"
+     * @param scale the real scalar value to resize the image
+     * @param hints  flags to indicate the type of algorithm to use for image resampling.
+     */
+    public AbstractGamePanel(final LayoutManager manager, final URL imgURL, final double scale, final int hints) {
+        this(imgURL, scale, hints);
         super.setLayout(manager);
     }
 }

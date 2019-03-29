@@ -33,13 +33,26 @@ public class GamePanelImpl extends AbstractGamePanel {
     }
 
     /**
-     * Creates a new buffered GamePanel with the specified background image resized using a specified real scalar.
+     * Creates a new buffered GamePanel with the specified background image loaded from the specified URL and resized
+     * using a specified real scalar.
      * 
      * @param imgURL the URL pointer to get image "resource"
      * @param scale the real scalar value to resize the image
      */
     public GamePanelImpl(final URL imgURL, final double scale) {
         super(imgURL, scale);
+    }
+
+    /**
+     * Creates a new buffered GamePanel with the specified background image loaded from the specified URL, resized 
+     * using a specified real scalar and using a specified image-scaling algorithm.
+     * 
+     * @param imgURL the URL pointer to get image "resource"
+     * @param scale the real scalar value to resize the image
+     * @param hints  flags to indicate the type of algorithm to use for image resampling.
+     */
+    public GamePanelImpl(final URL imgURL, final double scale, final int hints) {
+        super(imgURL, scale, hints);
     }
 
     /**
@@ -51,5 +64,18 @@ public class GamePanelImpl extends AbstractGamePanel {
      */
     public GamePanelImpl(final LayoutManager manager, final URL imgURL, final double scale) {
         super(manager, imgURL, scale);
+    }
+
+    /**
+     * Creates a new buffered GamePanel with the specified layout manager, the specified background image loaded from
+     * the specified URL, resized using a specified real scalar and using a specified image-scaling algorithm.
+     * 
+     * @param manager the LayoutManager to use
+     * @param imgURL the URL pointer to get image "resource"
+     * @param scale the real scalar value to resize the image
+     * @param hints  flags to indicate the type of algorithm to use for image resampling.
+     */
+    public GamePanelImpl(final LayoutManager manager, final URL imgURL, final double scale, final int hints) {
+        super(manager, imgURL, scale, hints);
     }
 }

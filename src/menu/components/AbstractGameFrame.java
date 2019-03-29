@@ -35,10 +35,10 @@ public abstract class AbstractGameFrame extends JFrame {
         super();
         this.screenWidth = (int) (SCREEN_SIZE.getWidth() / SCALE);
         this.screenHeight = (int) (SCREEN_SIZE.getHeight() / SCALE);
-        this.setIconImage(new ImageIcon(IMG_URL_ICON).getImage());
-        this.setSize(this.screenWidth, this.screenHeight);
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setLocationByPlatform(true);
+        super.setIconImage(new ImageIcon(IMG_URL_ICON).getImage());
+        super.setSize(this.screenWidth, this.screenHeight);
+        super.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        super.setLocationByPlatform(true);
     }
 
     /**
@@ -48,7 +48,7 @@ public abstract class AbstractGameFrame extends JFrame {
      */
     public AbstractGameFrame(final LayoutManager manager) {
         this();
-        this.setLayout(manager);
+        super.setLayout(manager);
     }
 
     /**
@@ -58,7 +58,7 @@ public abstract class AbstractGameFrame extends JFrame {
      * @param frameHeight the height of frame
      */
     protected void setFrameInCenter(final int frameWidth, final int frameHeight) {
-        this.setLocation(this.screenWidth - (int) (frameWidth / SCALE),
+        super.setLocation(this.screenWidth - (int) (frameWidth / SCALE),
                 this.screenHeight - (int) (frameHeight / SCALE));
     }
 }
