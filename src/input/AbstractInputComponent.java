@@ -1,6 +1,7 @@
 package input;
 
 import model.AbstractEntity;
+import physics.Direction;
 
 /**
  * This is an Abstract Input Component's implementation.
@@ -24,6 +25,40 @@ public class AbstractInputComponent implements InputComponent {
     @Override
     public void addCommand(final Command newCommand) {
         en.getCommandQueue().add(newCommand);
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void createCommand(final Direction direction, final double distance) {
+        switch (direction) {
+            case UP:
+                this.en.getCommandQueue().add(() -> {
+                    en.setSpaceX(0);
+                    en.setSpaceY(-distance);
+                });
+            case DOWN:
+                this.en.getCommandQueue().add(() -> {
+                    en.setSpaceX(0);
+                    en.setSpaceY(distance);
+                });
+            case LEFT:
+                this.en.getCommandQueue().add(() -> {
+                    en.setSpaceX(-distance);
+                    en.setSpaceY(0);
+                });
+            case RIGHT:
+                this.en.getCommandQueue().add(() -> {
+                    en.setSpaceX(+distance);
+                    en.setSpaceY(0);
+                });
+            default:
+                this.en.getCommandQueue().add(() -> {
+                    en.setSpaceX(0);
+                    en.setSpaceY(0);
+                });
+        }
     }
 
 }
