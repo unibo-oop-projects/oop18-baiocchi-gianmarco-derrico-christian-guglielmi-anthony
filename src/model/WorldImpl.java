@@ -20,6 +20,8 @@ import utilities.Position;
  */
 public class WorldImpl implements World {
 
+    private static final int START_SAFE_ZONE = 1;
+    private static final int END_SAFE_ZONE = 2;
     private static final int N_BREAKABLE_BLOCKS = 10;
     private static final int LOWER_BOUND = 1;
     private static final int UPPER_BOUND = 18;
@@ -86,8 +88,9 @@ public class WorldImpl implements World {
     private void initializeBreakableBlocks() {
         final Random r = new Random();
         IntStream.range(0, N_BREAKABLE_BLOCKS)
-                 .mapToObj(i -> r.nextInt(this.freeTiles.size()))
+                 .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                  .map(i -> this.factory.createBreakableBlock(this.freeTiles.stream()
+                                                                           .filter(p -> !this.getSafeZone().contains(p))
                                                                            .collect(Collectors.toList())
                                                                            .get(i)))
                  .forEach(b -> {
@@ -96,6 +99,9 @@ public class WorldImpl implements World {
                  });
     }
 
+    /**
+     * Initializations of the key.
+     */
     private void initializeKey() {
         final Random r = new Random();
         this.key = Optional.of(this.factory.createKey(this.getBlocks().stream()
@@ -106,6 +112,9 @@ public class WorldImpl implements World {
         this.pickableObjects.add(this.key.get());
     }
 
+    /**
+     * Initializations of the door.
+     */
     private void initializeDoor() {
         final Random r = new Random();
         final List<Position> freeBreakableBlocks = this.getBlocks().stream()
@@ -117,6 +126,16 @@ public class WorldImpl implements World {
                                                                                                     .findAny().isPresent())
                                                                    .collect(Collectors.toList());
         this.door = this.factory.createDoor(freeBreakableBlocks.get(r.nextInt(freeBreakableBlocks.size())));
+    }
+
+    private Set<Position> getSafeZone() {
+        final Set<Position> safeZone = new TreeSet<>();
+        IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
+                        .mapToObj(n -> IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
+                                                .mapToObj(m -> new Position(n, m))
+                                                .collect(Collectors.toSet()))
+                        .forEach(s -> safeZone.addAll(s));
+        return safeZone;
     }
 
     /**
