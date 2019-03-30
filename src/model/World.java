@@ -13,8 +13,9 @@ public interface World {
 
     /**
      * This method updates world's state.
+     * @param elapseTime : passed time between two frames
      */
-    void update();
+    void update(long elapseTime);
 
     /**
      * Render all objects' sprites.

@@ -245,11 +245,18 @@ public class WorldImpl implements World {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public void update() {
-        // TODO Auto-generated method stub
+    public void update(final long elapsedTime) {
+        this.enemies.forEach(e -> e.update(elapsedTime));
+        this.player.update(elapsedTime);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void render(final Graphics2D g) {
         // TODO Auto-generated method stub
