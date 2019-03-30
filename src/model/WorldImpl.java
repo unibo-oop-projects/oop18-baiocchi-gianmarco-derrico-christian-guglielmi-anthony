@@ -177,8 +177,13 @@ public class WorldImpl implements World {
      */
     @Override
     public Set<GameObject> getAllGameObjects() {
-        // TODO Auto-generated method stub
-        return null;
+        final Set<GameObject> allGameObjects = new TreeSet<>();
+        allGameObjects.addAll(this.blocks);
+        allGameObjects.addAll(this.pickableObjects);
+        allGameObjects.addAll(this.enemies);
+        allGameObjects.add(this.player);
+        allGameObjects.add(this.door);
+        return Collections.unmodifiableSet(allGameObjects);
     }
 
     /**
