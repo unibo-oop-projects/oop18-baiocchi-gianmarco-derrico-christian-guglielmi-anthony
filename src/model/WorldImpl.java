@@ -226,8 +226,17 @@ public class WorldImpl implements World {
      */
     @Override
     public void removeObject(final GameObject object) {
-        // TODO Auto-generated method stub
-
+        if (this.blocks.contains(object)) {
+            this.blocks.remove(object);
+            this.freeTiles.add(object.getPosition());
+        } else if (this.pickableObjects.contains(object)) {
+            this.pickableObjects.remove(object);
+            if (this.key.isPresent() && this.key.get().equals(object)) {
+                this.key = Optional.empty();
+            }
+        } else if (this.enemies.contains(object)) {
+            this.enemies.remove(object);
+        }
     }
 
 }
