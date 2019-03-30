@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.Graphics2D;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.Random;
@@ -242,6 +243,16 @@ public class WorldImpl implements World {
         } else if (this.enemies.contains(object)) {
             this.enemies.remove(object);
         }
+    }
+
+    @Override
+    public void update() {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void render(final Graphics2D g) {
+        // TODO Auto-generated method stub
     }
 
 }

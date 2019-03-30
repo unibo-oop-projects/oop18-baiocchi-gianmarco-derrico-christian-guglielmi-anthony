@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.Graphics2D;
 import java.util.Optional;
 import java.util.Set;
 
@@ -9,6 +10,17 @@ import utilities.Position;
  * 
  */
 public interface World {
+
+    /**
+     * This method updates world's state.
+     */
+    void update();
+
+    /**
+     * Render all objects' sprites.
+     * @param g : component that draw the sprite
+     */
+    void render(Graphics2D g);
 
     /**
      * Get the positions of free tiles.
