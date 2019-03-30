@@ -259,7 +259,12 @@ public class WorldImpl implements World {
      */
     @Override
     public void render(final Graphics2D g) {
-        // TODO Auto-generated method stub
+//        this.renderGrass();
+        this.pickableObjects.forEach(o -> o.render(g));
+        this.door.render(g);
+        this.blocks.forEach(b -> b.render(g));
+        this.enemies.forEach(e -> e.render(g));
+        this.player.render(g);
     }
 
 }
