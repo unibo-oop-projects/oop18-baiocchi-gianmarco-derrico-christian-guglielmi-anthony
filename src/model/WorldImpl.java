@@ -2,6 +2,7 @@ package model;
 
 import java.util.Collections;
 import java.util.Optional;
+import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -18,6 +19,7 @@ import utilities.Position;
  */
 public class WorldImpl implements World {
 
+    private static final int N_BREAKABLE_BLOCKS = 10;
     private static final int LOWER_BOUND = 1;
     private static final int UPPER_BOUND = 18;
     private final GameObjectFactory factory;
@@ -49,8 +51,12 @@ public class WorldImpl implements World {
     private void createLevel() {
         this.initializeFreePositions();
         this.initializeUnbreakableBlocks();
+        this.initializeBreakableBlocks();
     }
 
+    /**
+     * Initializations of free tiles.
+     */
     private void initializeFreePositions() {
         IntStream.range(LOWER_BOUND, UPPER_BOUND)
                  .mapToObj(n -> IntStream.range(LOWER_BOUND, UPPER_BOUND)
@@ -60,11 +66,33 @@ public class WorldImpl implements World {
                  .forEach(s -> this.freeTiles.addAll(s));
     }
 
+    /**
+     * Initializations of unbreakable blocks.
+     */
     private void initializeUnbreakableBlocks() {
         this.getFreePosition().stream()
                               .filter(p -> p.getX() % 2 == 0 && p.getY() % 2 == 0)
                               .map(p -> this.factory.createUnbreakableBlock(p))
-                              .forEach(b -> this.blocks.add(b));
+                              .forEach(b -> {
+                                  this.blocks.add(b);
+                                  this.freeTiles.remove(b.getPosition());
+                              });
+    }
+
+    /**
+     * Initializations of unbreakable blocks.
+     */
+    private void initializeBreakableBlocks() {
+        final Random r = new Random();
+        IntStream.range(0, N_BREAKABLE_BLOCKS)
+                 .mapToObj(i -> r.nextInt(this.freeTiles.size()))
+                 .map(i -> this.factory.createBreakableBlock(this.freeTiles.stream()
+                                                                           .collect(Collectors.toList())
+                                                                           .get(i)))
+                 .forEach(b -> {
+                     this.blocks.add(b);
+                     this.freeTiles.remove(b.getPosition());
+                 });
     }
 
     /**
