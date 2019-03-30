@@ -25,6 +25,7 @@ public class WorldImpl implements World {
     private static final int N_BREAKABLE_BLOCKS = 10;
     private static final int LOWER_BOUND = 1;
     private static final int UPPER_BOUND = 18;
+    private static final int N_ENEMIES = 5;
     private final GameObjectFactory factory;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
@@ -44,7 +45,6 @@ public class WorldImpl implements World {
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
         this.pickableObjects = new TreeSet<>();
-        //TODO implementation of factory those declarations are wrong
         this.createLevel();
     }
 
@@ -55,6 +55,7 @@ public class WorldImpl implements World {
         this.initializeKey();
         this.initializeDoor();
         this.initializePlayer();
+        this.initilizeEnemies();
     }
 
     /**
@@ -87,7 +88,7 @@ public class WorldImpl implements World {
      */
     private void initializeBreakableBlocks() {
         final Random r = new Random();
-        IntStream.range(0, N_BREAKABLE_BLOCKS)
+        IntStream.of(N_BREAKABLE_BLOCKS)
                  .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                  .map(i -> this.factory.createBreakableBlock(this.freeTiles.stream()
                                                                            .filter(p -> !this.getSafeZone().contains(p))
@@ -133,6 +134,20 @@ public class WorldImpl implements World {
      */
     private void initializePlayer() {
         this.player = this.factory.createPlayer(new Position(START_SAFE_ZONE, START_SAFE_ZONE));
+    }
+
+    /**
+     * Initializations of enemies.
+     */
+    private void initilizeEnemies() {
+        final Random r = new Random();
+        IntStream.of(N_ENEMIES)
+                 .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
+                 .map(i -> this.factory.createBalloomEnemy(this.freeTiles.stream()
+                                                                         .filter(p -> !this.getSafeZone().contains(p))
+                                                                         .collect(Collectors.toList())
+                                                                         .get(i)))
+                 .forEach(e -> this.enemies.add(e));
     }
 
     /**
