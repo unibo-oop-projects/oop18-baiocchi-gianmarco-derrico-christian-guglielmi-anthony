@@ -14,10 +14,12 @@ public class SpritesManager {
     private static final int WALL_X_LOCATION = 1;
     private static final int BREAKABLE_WALL_X_LOCATION = 2;
     private static final int KEY_X_LOCATION = 3;
+    private static final int FLOOR_X_LOCATION = 6;
 
     private final Sprite wall;
     private final Sprite breakableWall;
     private final Sprite key;
+    private final Sprite floor;
     private final DoorSprite door;
     private final PlayerSprites player;
 
@@ -31,6 +33,7 @@ public class SpritesManager {
         this.breakableWall = new Sprite(sheet, BREAKABLE_WALL_X_LOCATION, Y_LOCATION);
         this.wall = new Sprite(sheet, WALL_X_LOCATION, Y_LOCATION);
         this.key = new Sprite(sheet, KEY_X_LOCATION, Y_LOCATION);
+        this.floor = new Sprite(sheet, FLOOR_X_LOCATION, Y_LOCATION);
         this.door = new DoorSprite(sheet);
         this.player = new PlayerSprites(sheet);
     }
@@ -57,6 +60,14 @@ public class SpritesManager {
      */
     public Sprite getKeySprite() {
         return this.key;
+    }
+
+    /**
+     * Floor sprite getter.
+     * @return floor sprite
+     */
+    public Sprite getFloorSprite() {
+        return this.floor;
     }
 
     /**
