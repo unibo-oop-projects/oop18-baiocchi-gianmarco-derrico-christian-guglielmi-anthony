@@ -32,7 +32,7 @@ public class WorldImpl implements World {
     private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
-    private final DynamicObject player;
+    private DynamicObject player;
 
     /**
      * Constructor.
@@ -45,7 +45,6 @@ public class WorldImpl implements World {
         this.enemies = new TreeSet<>();
         this.pickableObjects = new TreeSet<>();
         //TODO implementation of factory those declarations are wrong
-        this.player = this.factory.createPlayer(new Position(0, 0));
         this.createLevel();
     }
 
@@ -55,6 +54,7 @@ public class WorldImpl implements World {
         this.initializeBreakableBlocks();
         this.initializeKey();
         this.initializeDoor();
+        this.initializePlayer();
     }
 
     /**
@@ -100,7 +100,7 @@ public class WorldImpl implements World {
     }
 
     /**
-     * Initializations of the key.
+     * Initialization of the key.
      */
     private void initializeKey() {
         final Random r = new Random();
@@ -113,7 +113,7 @@ public class WorldImpl implements World {
     }
 
     /**
-     * Initializations of the door.
+     * Initialization of the door.
      */
     private void initializeDoor() {
         final Random r = new Random();
@@ -128,6 +128,17 @@ public class WorldImpl implements World {
         this.door = this.factory.createDoor(freeBreakableBlocks.get(r.nextInt(freeBreakableBlocks.size())));
     }
 
+    /**
+     * Initialization of the player.
+     */
+    private void initializePlayer() {
+        this.player = this.factory.createPlayer(new Position(START_SAFE_ZONE, START_SAFE_ZONE));
+    }
+
+    /**
+     * Get the zone where, at the start of the game, the player can start play safely. 
+     * @return the safe zone
+     */
     private Set<Position> getSafeZone() {
         final Set<Position> safeZone = new TreeSet<>();
         IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
