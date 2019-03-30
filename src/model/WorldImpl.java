@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.Random;
@@ -13,6 +14,7 @@ import java.util.List;
 import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
 import game.theme.Theme;
+import graphics.Sprite;
 import graphics.SpriteSheet;
 import utilities.Position;
 
@@ -35,6 +37,7 @@ public class WorldImpl implements World {
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
     private DynamicObject player;
+    private final Sprite grassSprite;
 
     /**
      * Constructor.
@@ -47,6 +50,8 @@ public class WorldImpl implements World {
         this.enemies = new TreeSet<>();
         this.pickableObjects = new TreeSet<>();
         this.createLevel();
+        //TODO instead to call back getWallSprite it has to call back getGrassSprite
+        this.grassSprite = theme.getSprites().getWallSprite();
     }
 
     private void createLevel() {
@@ -141,6 +146,7 @@ public class WorldImpl implements World {
      * Initializations of enemies.
      */
     private void initilizeEnemies() {
+        //TODO create other kinds of enemies
         final Random r = new Random();
         IntStream.of(N_ENEMIES)
                  .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
@@ -259,7 +265,8 @@ public class WorldImpl implements World {
      */
     @Override
     public void render(final Graphics2D g) {
-//        this.renderGrass();
+        //TODO render the blocks at borders
+        this.renderGrass(g);
         this.pickableObjects.forEach(o -> o.render(g));
         this.door.render(g);
         this.blocks.forEach(b -> b.render(g));
@@ -267,4 +274,12 @@ public class WorldImpl implements World {
         this.player.render(g);
     }
 
+    private void renderGrass(final Graphics2D g) {
+        IntStream.range(LOWER_BOUND, UPPER_BOUND)
+                 .mapToObj(x -> IntStream.range(LOWER_BOUND, UPPER_BOUND)
+                                         .mapToObj(y -> new Position(x, y))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(), 
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
 }
