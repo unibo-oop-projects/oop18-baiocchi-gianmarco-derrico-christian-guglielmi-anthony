@@ -27,8 +27,8 @@ public class WorldImpl implements World {
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
     private final Door door;
-//    private final Set<PickableObject> pickableObjects;
-    private final Optional<PickableObject> key;
+    private final Set<PickableObject> pickableObjects;
+    private Optional<PickableObject> key;
     private final DynamicObject player;
 
     /**
@@ -40,11 +40,10 @@ public class WorldImpl implements World {
         this.blocks = new TreeSet<>();
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
-//        this.pickableObjects = new TreeSet<>();
+        this.pickableObjects = new TreeSet<>();
         //TODO implementation of factory those declarations are wrong
         this.door = this.factory.createDoor(new Position(0, 0));
         this.player = this.factory.createPlayer(new Position(0, 0));
-        this.key = Optional.ofNullable(this.factory.createKey(new Position(0, 0)));
         this.createLevel();
     }
 
@@ -52,6 +51,7 @@ public class WorldImpl implements World {
         this.initializeFreePositions();
         this.initializeUnbreakableBlocks();
         this.initializeBreakableBlocks();
+        this.initializeKey();
     }
 
     /**
@@ -93,6 +93,16 @@ public class WorldImpl implements World {
                      this.blocks.add(b);
                      this.freeTiles.remove(b.getPosition());
                  });
+    }
+
+    private void initializeKey() {
+        final Random r = new Random();
+        this.key = Optional.of(this.factory.createKey(this.getBlocks().stream()
+                                                                      .filter(b -> b.isBreakable())
+                                                                      .collect(Collectors.toList())
+                                                                      .get(r.nextInt(N_BREAKABLE_BLOCKS))
+                                                                      .getPosition()));
+        this.pickableObjects.add(this.key.get());
     }
 
     /**
