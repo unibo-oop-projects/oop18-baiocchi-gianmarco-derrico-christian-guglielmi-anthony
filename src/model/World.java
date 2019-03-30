@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Optional;
 import java.util.Set;
 
 import utilities.Position;
@@ -49,7 +50,7 @@ public interface World {
      * Get the key.
      * @return the key
      */
-    PickableObject getKey();
+    Optional<PickableObject> getKey();
 
     /**
      * Remove a game object from the world.

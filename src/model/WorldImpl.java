@@ -1,9 +1,16 @@
 package model;
 
 import java.util.Collections;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
+import game.engine.GameObjectFactory;
+import game.engine.GameObjectFactoryImpl;
+import game.theme.Theme;
+import graphics.SpriteSheet;
 import utilities.Position;
 
 /**
@@ -11,26 +18,55 @@ import utilities.Position;
  */
 public class WorldImpl implements World {
 
+    private static final int LOWER_BOUND = 1;
+    private static final int UPPER_BOUND = 18;
+    private final GameObjectFactory factory;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
     private final Door door;
-    private final PickableObject key;
+//    private final Set<PickableObject> pickableObjects;
+    private final Optional<PickableObject> key;
     private final DynamicObject player;
 
     /**
      * Constructor.
+     * @param theme : the theme of the sprites
      */
-    public WorldImpl() {
+    public WorldImpl(final Theme theme) {
+        this.factory = new GameObjectFactoryImpl(theme);
         this.blocks = new TreeSet<>();
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
+//        this.pickableObjects = new TreeSet<>();
         //TODO implementation of factory those declarations are wrong
-        this.door = new Door(null, null);
-        this.key = new PickableObject(null, null, null);
-        this.player = new Player(null, true, true);
-        //TODO method to initialize the whole world
+        this.door = this.factory.createDoor(new Position(0, 0));
+        this.player = this.factory.createPlayer(new Position(0, 0));
+        this.key = Optional.ofNullable(this.factory.createKey(new Position(0, 0)));
+        this.createLevel();
     }
+
+    private void createLevel() {
+        this.initializeFreePositions();
+        this.initializeUnbreakableBlocks();
+    }
+
+    private void initializeFreePositions() {
+        IntStream.range(LOWER_BOUND, UPPER_BOUND)
+                 .mapToObj(n -> IntStream.range(LOWER_BOUND, UPPER_BOUND)
+                                         .mapToObj(m -> new Position(m * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                 n * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> this.freeTiles.addAll(s));
+    }
+
+    private void initializeUnbreakableBlocks() {
+        this.getFreePosition().stream()
+                              .filter(p -> p.getX() % 2 == 0 && p.getY() % 2 == 0)
+                              .map(p -> this.factory.createUnbreakableBlock(p))
+                              .forEach(b -> this.blocks.add(b));
+    }
+
     /**
      * {@inheritDoc}
      */
@@ -84,7 +120,7 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public PickableObject getKey() {
+    public Optional<PickableObject> getKey() {
         return this.key;
     }
 
