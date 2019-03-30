@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.List;
 
 import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
@@ -26,7 +27,7 @@ public class WorldImpl implements World {
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
-    private final Door door;
+    private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
     private final DynamicObject player;
@@ -42,7 +43,6 @@ public class WorldImpl implements World {
         this.enemies = new TreeSet<>();
         this.pickableObjects = new TreeSet<>();
         //TODO implementation of factory those declarations are wrong
-        this.door = this.factory.createDoor(new Position(0, 0));
         this.player = this.factory.createPlayer(new Position(0, 0));
         this.createLevel();
     }
@@ -52,6 +52,7 @@ public class WorldImpl implements World {
         this.initializeUnbreakableBlocks();
         this.initializeBreakableBlocks();
         this.initializeKey();
+        this.initializeDoor();
     }
 
     /**
@@ -103,6 +104,19 @@ public class WorldImpl implements World {
                                                                       .get(r.nextInt(N_BREAKABLE_BLOCKS))
                                                                       .getPosition()));
         this.pickableObjects.add(this.key.get());
+    }
+
+    private void initializeDoor() {
+        final Random r = new Random();
+        final List<Position> freeBreakableBlocks = this.getBlocks().stream()
+                                                                   .filter(b -> b.isBreakable())
+                                                                   .map(b -> b.getPosition())
+                                                                   .filter(p -> !this.pickableObjects.stream()
+                                                                                                    .map(o -> o.getPosition())
+                                                                                                    .filter(o -> o.compareTo(p))
+                                                                                                    .findAny().isPresent())
+                                                                   .collect(Collectors.toList());
+        this.door = this.factory.createDoor(freeBreakableBlocks.get(r.nextInt(freeBreakableBlocks.size())));
     }
 
     /**
