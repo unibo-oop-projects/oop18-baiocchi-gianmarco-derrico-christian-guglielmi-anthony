@@ -1,0 +1,59 @@
+package menu.mouselisteners;
+
+import java.awt.Color;
+import java.awt.event.MouseEvent;
+
+import javax.swing.JButton;
+
+import menu.components.AbstractGameButton;
+import sounds.Sound;
+
+/**
+ * Mouse listener to use in game menu.
+ */
+public class MenuMouseListener extends AbstractMouseListener {
+
+    private static final Color TEXT_BUTTON_COLOR = Color.RED;
+
+    private final JButton button;
+
+    /**
+     * Creates a mouse listener for menu buttons.
+     * 
+     * @param sound the sound to play in mouseEntered
+     * @param button the button reference
+     */
+    public MenuMouseListener(final Sound sound, final JButton button) {
+        super(sound);
+        this.button = button;
+    }
+
+    /**
+     * It plays the sound and changes the  button text color.
+     */
+    @Override
+    public void mouseEntered(final MouseEvent e) {
+        super.playSound();
+        this.button.setForeground(TEXT_BUTTON_COLOR);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void mouseExited(final MouseEvent e) {
+        this.button.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
+    }
+
+    @Override
+    public void mouseClicked(final MouseEvent e) {
+    }
+
+    @Override
+    public void mousePressed(final MouseEvent e) {
+    }
+
+    @Override
+    public void mouseReleased(final MouseEvent e) {
+    }
+}
