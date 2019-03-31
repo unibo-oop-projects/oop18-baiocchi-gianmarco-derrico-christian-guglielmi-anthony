@@ -34,8 +34,9 @@ public class GameMenuStart extends GameFrameImpl {
      */
     private static final long serialVersionUID = 1L;
     private static final int DISTANCE_BUTTON = 20;
-    private static final URL IMG_URL_WEST = ClassLoader.getSystemResource("Logo iniziale.png");
-    private static final URL IMG_URL_EAST = ClassLoader.getSystemResource("Bomberman_Background_East.png");
+    private static final String IMAGE_PATH = "MenuComponents/Images/MainMenuBackground/";
+    private static final URL IMG_URL_WEST = ClassLoader.getSystemResource(IMAGE_PATH + "MM_Background_West.png");
+    private static final URL IMG_URL_EAST = ClassLoader.getSystemResource(IMAGE_PATH + "MM_Background_East.png");
     private static final double SCALE_IMG_WEST = 0.7;
     private static final double SCALE_IMG_EAST = 0.3;
 

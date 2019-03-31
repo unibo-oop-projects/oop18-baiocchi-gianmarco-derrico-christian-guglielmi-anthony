@@ -11,7 +11,7 @@ import java.io.InputStream;
  */
 public class GameFont {
 
-    private static final String URL_FONT = "/Videophreak.ttf";
+    private static final String URL_FONT = "/MenuComponents/FontButton/Videophreak.ttf";
 
     private Font font;
 

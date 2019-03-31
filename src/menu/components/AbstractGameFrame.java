@@ -22,7 +22,7 @@ public abstract class AbstractGameFrame extends JFrame {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final URL IMG_URL_ICON = ClassLoader.getSystemResource("Icon.png");
+    private static final URL IMG_URL_ICON = ClassLoader.getSystemResource("MenuComponents/Images/Icon.png");
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double SCALE = 2;
     private final int screenWidth;

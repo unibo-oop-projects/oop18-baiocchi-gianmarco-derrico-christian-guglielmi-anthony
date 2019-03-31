@@ -32,7 +32,8 @@ public class GameMenuGameOver extends GameFrameImpl {
      */
     private static final long serialVersionUID = 1L;
     private static final int DISTANCE_BUTTON = 20;
-    private static final URL IMG_URL_GAME_OVER = ClassLoader.getSystemResource("Game_Over_3.gif");
+    private static final String IMAGE_PATH = "MenuComponents/Images/GameOverMenuBackground/";
+    private static final URL IMG_URL_GAME_OVER = ClassLoader.getSystemResource(IMAGE_PATH + "Game_Over.gif");
     private static final double SCALE = 0.6;
 
     /**
