@@ -1,9 +1,6 @@
 package menu.components;
 
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Toolkit;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
@@ -19,9 +16,6 @@ public abstract class AbstractGameButton extends JButton {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final int FONT_SCALE = 30; 
-    private static final int FONT_SIZE = (int) (SCREEN_SIZE.getHeight() / FONT_SCALE);
     private static final Color BACKGROUND_COLOR = Color.BLACK;
 
     /**
@@ -34,9 +28,11 @@ public abstract class AbstractGameButton extends JButton {
      */
     public AbstractGameButton() {
         super();
-        super.setFont(new GameFont().getFont().deriveFont(Font.BOLD, FONT_SIZE));
+        super.setFont(new GameFont().getDefaultGameFont());
         super.setForeground(TEXT_BUTTON_COLOR);
         super.setBackground(BACKGROUND_COLOR);
+        super.setOpaque(true);
+        super.setBorderPainted(false);
 //        super.addMouseListener(new MenuMouseListener(sound, this));
         super.setBorder(null);
     }
