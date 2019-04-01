@@ -15,10 +15,4 @@ public interface GraphicsComponent {
      * @param position : location where draw the image to.
      */
     void render(Graphics2D g, Position position);
-
-    /**
-     * Loading sprites.
-     * @param sheet : where to take sprites for game.
-     */
-    void loadSprites(SpriteSheet sheet);
 }

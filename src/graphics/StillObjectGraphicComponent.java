@@ -6,7 +6,7 @@ import java.awt.geom.AffineTransform;
 import utilities.Position;
 
 /**
- * This class represents the graphic of a block. 
+ * This class represents the graphic of a block.
  */
 public class StillObjectGraphicComponent implements GraphicsComponent {
 
@@ -25,16 +25,7 @@ public class StillObjectGraphicComponent implements GraphicsComponent {
      */
     @Override
     public void render(final Graphics2D g, final Position position) {
-        g.drawImage(this.sprite.getBufferedImage(), 
+        g.drawImage(this.sprite.getBufferedImage(),
                 AffineTransform.getTranslateInstance(position.getX(), position.getY()), null);
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void loadSprites(final SpriteSheet sheet) {
-        //TODO
-    }
-
 }

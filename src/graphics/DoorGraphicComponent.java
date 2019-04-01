@@ -40,13 +40,4 @@ public class DoorGraphicComponent implements GraphicsComponent {
                     null);
         }
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void loadSprites(final SpriteSheet sheet) {
-        //TODO
-    }
-
 }
