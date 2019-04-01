@@ -5,7 +5,9 @@ import java.util.List;
 
 import graphics.Sprite;
 
-//Inno javadoc!
+/**
+ * Class that manages enemies and player sprites.
+ */
 public abstract class AbstractEntitySprites {
 
     private final List<Sprite> stop = new ArrayList<>();
