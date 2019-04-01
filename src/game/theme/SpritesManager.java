@@ -22,6 +22,9 @@ public class SpritesManager {
     private final Sprite floor;
     private final DoorSprite door;
     private final PlayerSprites player;
+    private final EnemySprites enemy;
+    private final BombSprites bomb;
+    private final FlameSprites flame;
 
     /**
      * Constructor that initialize every entity sprite.
@@ -36,6 +39,9 @@ public class SpritesManager {
         this.floor = new Sprite(sheet, FLOOR_X_LOCATION, Y_LOCATION);
         this.door = new DoorSprite(sheet);
         this.player = new PlayerSprites(sheet);
+        this.enemy = new EnemySprites(sheet);
+        this.bomb = new BombSprites(sheet);
+        this.flame = new FlameSprites(sheet);
     }
 
     /**
@@ -84,5 +90,29 @@ public class SpritesManager {
      */
     public PlayerSprites getPlayerSprite() {
         return this.player;
+    }
+
+    /**
+     * Enemy sprite getter.
+     * @return any enemy sprites
+     */
+    public EnemySprites getEnemySprite() {
+        return this.enemy;
+    }
+
+    /**
+     * Bomb sprite getter.
+     * @return any bomb sprites
+     */
+    public BombSprites getBomb() {
+        return this.bomb;
+    }
+
+    /**
+     * Flame sprite getter.
+     * @return any flame sprites
+     */
+    public FlameSprites getFlame() {
+        return this.flame;
     }
 }
