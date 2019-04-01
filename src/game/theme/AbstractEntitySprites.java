@@ -10,11 +10,22 @@ import graphics.Sprite;
  */
 public abstract class AbstractEntitySprites {
 
-    private final List<Sprite> stop = new ArrayList<>();
-    private final List<Sprite> left = new ArrayList<>();
-    private final List<Sprite> right = new ArrayList<>();
-    private final List<Sprite> down = new ArrayList<>();
-    private final List<Sprite> up = new ArrayList<>();
+    private final List<Sprite> stop;
+    private final List<Sprite> left;
+    private final List<Sprite> right;
+    private final List<Sprite> down;
+    private final List<Sprite> up;
+
+    /**
+     * Constructor that initializes all sprites lists for any movement.
+     */
+    public AbstractEntitySprites() {
+        this.stop = new ArrayList<>();
+        this.left = new ArrayList<>();
+        this.right = new ArrayList<>();
+        this.up = new ArrayList<>();
+        this.down = new ArrayList<>();
+    }
 
     /**
      * @return list of sprites to represent a still entity
