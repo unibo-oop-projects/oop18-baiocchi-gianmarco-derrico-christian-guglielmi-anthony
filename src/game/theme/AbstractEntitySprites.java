@@ -5,9 +5,7 @@ import java.util.List;
 
 import graphics.Sprite;
 
-/**
- * Aasd.
- */
+//Inno javadoc!
 public abstract class AbstractEntitySprites {
 
     private final List<Sprite> stop = new ArrayList<>();
