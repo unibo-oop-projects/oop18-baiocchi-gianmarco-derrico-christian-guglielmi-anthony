@@ -9,11 +9,8 @@ import utilities.Position;
 /**
  *  It defines an object with no movement.
  */
-public abstract class AbstractStillObject implements GameObject {
+public abstract class AbstractStillObject extends AbstractGameObject {
 
-    private final boolean solidity;
-    private final boolean breakable;
-    private final Position position;
     private final PhysicComponent physicComponent;
 
     /**
@@ -23,33 +20,8 @@ public abstract class AbstractStillObject implements GameObject {
      * @param position : object's position
      */
     public AbstractStillObject(final boolean solidity, final boolean breakable, final Position position) {
-        this.solidity = solidity;
-        this.breakable = breakable;
-        this.position = position;
+        super(solidity, breakable, position);
         this.physicComponent = new PhysicComponentImpl(this);
-    }
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Position getPosition() {
-        return this.position;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isSolid() {
-        return this.solidity;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isBreakable() {
-        return this.breakable;
     }
 
     /**

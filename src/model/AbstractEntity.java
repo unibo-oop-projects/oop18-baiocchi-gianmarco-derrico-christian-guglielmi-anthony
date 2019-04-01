@@ -17,16 +17,13 @@ import utilities.Position;
  * This class is an abstract implementation of {@link DynamicObject}.
  * It defines a generic dynamic game entity.
  */
-public abstract class AbstractEntity implements DynamicObject {
+public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
     private static final double MILLISECONDS_TO_SECONDS = 0.001;
     private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private Position previousPos;
     private final List<Command> commandQueue;
-    private final Position entityPosition;
-    private final boolean solid;
-    private final boolean breakable;
     private Direction direction;
     private double spaceX;
     private double spaceY;
@@ -38,19 +35,9 @@ public abstract class AbstractEntity implements DynamicObject {
      * @param breakable : a boolean value that says if entity is breakable or not.
      */
     public AbstractEntity(final Position position, final boolean solid, final boolean breakable) {
+        super(solid, breakable, position);
         this.commandQueue = new ArrayList<>();
-        this.entityPosition = new Position(position.getX(), position.getY());
-        this.solid = solid;
-        this.breakable = breakable;
         this.direction = Direction.STOP;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Position getPosition() {
-        return new Position(this.entityPosition.getX(), this.entityPosition.getY());
     }
 
     /**
@@ -60,22 +47,6 @@ public abstract class AbstractEntity implements DynamicObject {
     public Rectangle getBounds() {
         // TODO Auto-generated method stub
         return null;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isSolid() {
-        return this.solid;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isBreakable() {
-        return this.breakable;
     }
 
     /**
