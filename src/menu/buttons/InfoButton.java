@@ -2,8 +2,8 @@ package menu.buttons;
 
 import javax.swing.JFrame;
 
-import game.state.GameOverState;
 import game.state.StateController;
+import game.state.WinningState;
 import menu.components.GameButtonImpl;
 
 /**
@@ -28,8 +28,8 @@ public class InfoButton extends GameButtonImpl {
     public InfoButton(final JFrame frame) {
         super(INFO);
         super.addActionListener(l -> {
-            //metodo da correggere con lo stato al menù info, implementato così per rimuovere segnalazioni pmd
-            StateController.getGameContext().setNewState(new GameOverState());
+            //TODO metodo da correggere con lo stato al menù info, implementato così per rimuovere segnalazioni pmd
+            StateController.getGameContext().setNewState(new WinningState());
             frame.dispose();
         });
     }
