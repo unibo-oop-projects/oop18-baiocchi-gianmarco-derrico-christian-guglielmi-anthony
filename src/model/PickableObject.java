@@ -21,7 +21,7 @@ public class PickableObject extends AbstractStillObject {
      * @param action : the propriety of the object
      * @param sprite : the sprite of the object
      */
-    public PickableObject(final Position position, final PowerUPAction action, 
+    public PickableObject(final Position position, final PowerUPAction action,
             final Sprite sprite) {
         super(true, false, position);
         this.action = action;
@@ -41,7 +41,7 @@ public class PickableObject extends AbstractStillObject {
      */
     @Override
     public void render(final Graphics2D g) {
-        this.graphicComponent.render(g, super.getPosition());
+        this.graphicComponent.render(g);
     }
 
 }

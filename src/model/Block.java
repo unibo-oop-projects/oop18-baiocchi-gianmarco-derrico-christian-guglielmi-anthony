@@ -29,7 +29,7 @@ public class Block extends AbstractStillObject {
      */
     @Override
     public void render(final Graphics2D g) {
-        this.graphicComponent.render(g, super.getPosition());
+        this.graphicComponent.render(g);
     }
 
 }
