@@ -21,7 +21,7 @@ public class Block extends AbstractStillObject {
      */
     public Block(final boolean breakable, final Position position, final Sprite sprite) {
         super(true, breakable, position);
-        this.graphicComponent = new StillObjectGraphicComponent(sprite);
+        this.graphicComponent = new StillObjectGraphicComponent(this, sprite);
     }
 
     /**

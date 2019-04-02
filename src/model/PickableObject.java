@@ -25,7 +25,7 @@ public class PickableObject extends AbstractStillObject {
             final Sprite sprite) {
         super(true, false, position);
         this.action = action;
-        this.graphicComponent = new StillObjectGraphicComponent(sprite);
+        this.graphicComponent = new StillObjectGraphicComponent(this, sprite);
     }
 
     /**
