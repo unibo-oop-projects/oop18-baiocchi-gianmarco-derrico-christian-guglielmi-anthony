@@ -2,6 +2,9 @@ package model;
 
 import java.awt.Graphics2D;
 
+import game.theme.FlameSprites;
+import graphics.FlameGraphicsComponent;
+import graphics.GraphicsComponent;
 import utilities.Position;
 
 /**
@@ -9,15 +12,23 @@ import utilities.Position;
  */
 public class Flame extends AbstractStillObject implements AliveObject {
 
+    private static final int FLAME_LIFE_TIME = 500;
+    private static final int END_TIME = 0;
+
+    private final GraphicsComponent graphicComponent;
+    private long timer;
+
+
     /**
      * Creates the flame entity.
      * 
-     * @param solidity  set if it's solid or not
-     * @param breakable set if it's breakable or not
-     * @param position  set entity position
+     * @param position the flame position.
+     * @param flameSprite the flame sprite.
      */
-    public Flame(final boolean solidity, final boolean breakable, final Position position) {
-        super(solidity, breakable, position);
+    public Flame(final Position position, final FlameSprites flameSprite) {
+        super(false, false, position);
+        this.graphicComponent = new FlameGraphicsComponent(this, flameSprite);
+        this.timer = FLAME_LIFE_TIME;
     }
 
     /**
@@ -25,6 +36,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void render(final Graphics2D g) {
+        this.graphicComponent.render(g);
     }
 
     /**
@@ -32,5 +44,9 @@ public class Flame extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void update(final long elapsedTime) {
+        this.timer = this.timer - elapsedTime;
+        if (this.timer <= END_TIME) {
+            System.out.println();
+        }
     }
 }
