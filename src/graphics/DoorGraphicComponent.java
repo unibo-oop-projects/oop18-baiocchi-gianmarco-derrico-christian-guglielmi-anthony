@@ -5,7 +5,6 @@ import java.awt.geom.AffineTransform;
 
 import game.theme.DoorSprite;
 import model.Door;
-import utilities.Position;
 
 /**
  * This class represents the door's graphic.
@@ -29,7 +28,7 @@ public class DoorGraphicComponent implements GraphicsComponent {
      * {@inheritDoc}
      */
     @Override
-    public void render(final Graphics2D g, final Position position) {
+    public void render(final Graphics2D g) {
         if (this.door.isOpen()) {
             g.drawImage(this.doorSprite.getOpenDoor().getBufferedImage(),
                     AffineTransform.getTranslateInstance(this.door.getPosition().getX(), this.door.getPosition().getY()),

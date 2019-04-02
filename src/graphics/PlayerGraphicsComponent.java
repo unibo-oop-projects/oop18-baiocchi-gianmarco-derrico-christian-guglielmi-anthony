@@ -6,7 +6,6 @@ import java.awt.geom.AffineTransform;
 import game.theme.PlayerSprites;
 import model.Player;
 import physics.Direction;
-import utilities.Position;
 
 /**
  * Player graphics component.
@@ -38,7 +37,7 @@ public class PlayerGraphicsComponent implements GraphicsComponent {
      * Player rendering animations.
      */
     @Override
-    public void render(final Graphics2D g, final Position position) {
+    public void render(final Graphics2D g) {
         this.nextFrame();
         switch (this.player.getDirection()) {
         case STOP:
