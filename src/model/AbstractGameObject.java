@@ -23,12 +23,13 @@ public abstract class AbstractGameObject implements GameObject {
         this.breakable = breakable;
         this.position = position;
     }
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Position getPosition() {
-        return this.position;
+        return new Position(this.position);
     }
 
     /**

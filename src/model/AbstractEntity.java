@@ -102,7 +102,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      */
     @Override
     public void move(final long elapsedTime) {
-        this.previousPos = this.getPosition();
+        this.previousPos = super.getPosition();
         final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
         double velX = 0;
         double velY = 0;
@@ -111,8 +111,8 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
             velY = this.getSpaceY() / (elapsedTime * GameEngineImpl.FPS);
         }
         final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time);
-        this.getPosition().setX(this.previousPos.getX() + deltas.getFirst());
-        this.getPosition().setY(this.previousPos.getY() + deltas.getSecond());
+        super.getPosition().setX(this.previousPos.getX() + deltas.getFirst());
+        super.getPosition().setY(this.previousPos.getY() + deltas.getSecond());
     }
 
     /**

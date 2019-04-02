@@ -2,13 +2,14 @@ package menu.components;
 
 import java.net.URL;
 
+import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
 /**
  * This abstract class extends {@link JLabel} and should be implemented to
  * standardize the game design. In this specified case, it's a display area for
- * a externally loaded image ({@link GameImgIcon}). For further information see {@link JLabel} super
- * class.
+ * a externally loaded image ({@link GameImgIcon}). For further information see
+ * {@link JLabel} super class.
  */
 public abstract class AbstractGameLabel extends JLabel {
 
@@ -25,11 +26,21 @@ public abstract class AbstractGameLabel extends JLabel {
     }
 
     /**
+     * Creates a GameLabel with ImageIcon.
+     * 
+     * @param imgIcon the image to be load.
+     */
+    public AbstractGameLabel(final ImageIcon imgIcon) {
+        super();
+        super.setIcon(imgIcon);
+    }
+
+    /**
      * Creates a GameLabel with ImageIcon loaded from the specified URL and resized
      * using a specified real scalar.
      * 
      * @param imgURL the URL pointer to get image "resource".
-     * @param scale  the real scalar value to resize the image
+     * @param scale  the real scalar value to resize the image.
      */
     public AbstractGameLabel(final URL imgURL, final double scale) {
         this();
@@ -42,7 +53,8 @@ public abstract class AbstractGameLabel extends JLabel {
      * 
      * @param imgURL the URL pointer to get image "resource".
      * @param scale  the real scalar value to resize the image
-     * @param hints  flags to indicate the type of algorithm to use for image resampling.
+     * @param hints  flags to indicate the type of algorithm to use for image
+     *               resampling.
      */
     public AbstractGameLabel(final URL imgURL, final double scale, final int hints) {
         this();

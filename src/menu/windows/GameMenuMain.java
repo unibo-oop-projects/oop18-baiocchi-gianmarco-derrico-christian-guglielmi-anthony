@@ -27,7 +27,7 @@ import menu.components.GamePanelImpl;
  * {@link ExitButton} classes.
  *
  */
-public class GameMenuStart extends GameFrameImpl {
+public class GameMenuMain extends GameFrameImpl {
 
     /**
      * 
@@ -43,7 +43,7 @@ public class GameMenuStart extends GameFrameImpl {
     /**
      * Creates a new GameMenuStart frame with default settings.
      */
-    public GameMenuStart() {
+    public GameMenuMain() {
         super();
         final JPanel eastPanel = new GamePanelImpl(new BorderLayout());
         final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST, SCALE_IMG_WEST);
