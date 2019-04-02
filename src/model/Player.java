@@ -2,6 +2,8 @@ package model;
 
 import java.awt.Graphics2D;
 
+import game.theme.PlayerSprites;
+import graphics.PlayerGraphicsComponent;
 import input.PlayerInputComponent;
 import utilities.Position;
 
@@ -11,7 +13,7 @@ import utilities.Position;
 public class Player extends AbstractEntity {
 
     private final PlayerInputComponent input;
-    //private final PlayerGraphicsComponent gfx;
+    private final PlayerGraphicsComponent gfx;
     //private final PlayerPhysicsComponent physics;
 
     /**
@@ -19,10 +21,12 @@ public class Player extends AbstractEntity {
      * @param position : set player position
      * @param solid : set if it's solid or not
      * @param breakable : set if it's breakable or not
+     * @param sprites : object that contains every player's srptie
      */
-    public Player(final Position position, final boolean solid, final boolean breakable) {
+    public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites) {
         super(position, solid, breakable);
         this.input = new PlayerInputComponent(this);
+        this.gfx = new PlayerGraphicsComponent(this, sprites);
     }
 
     /**
@@ -45,7 +49,7 @@ public class Player extends AbstractEntity {
      */
     @Override
     public void render(final Graphics2D g) {
-        //TODO
+        this.gfx.render(g);
     }
 
     /**

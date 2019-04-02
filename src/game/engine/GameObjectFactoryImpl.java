@@ -17,7 +17,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
 
     /**
      * Constructor.
-     * @param theme : the theme of objects' sprite 
+     * @param theme : the theme of objects' sprite
      */
     public GameObjectFactoryImpl(final Theme theme) {
         this.theme = theme;
@@ -28,7 +28,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public Player createPlayer(final Position position) {
-        return new Player(position, true, true);
+        return new Player(position, true, true, this.theme.getSprites().getPlayerSprite());
     }
 
     /**
