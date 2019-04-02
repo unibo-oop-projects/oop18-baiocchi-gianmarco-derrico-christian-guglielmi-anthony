@@ -40,6 +40,7 @@ public abstract class AbstractGameFrame extends JFrame {
         super.setIconImage(new ImageIcon(IMG_URL_ICON).getImage());
         super.setSize(this.screenWidth, this.screenHeight);
         super.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        super.pack();
         super.setResizable(false);
         super.setLocationByPlatform(true);
     }
