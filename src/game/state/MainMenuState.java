@@ -1,6 +1,6 @@
 package game.state;
 
-import menu.windows.GameMenuStart;
+import menu.windows.GameMenuMain;
 
 /**
  * The game state that's run main menu.
@@ -12,6 +12,6 @@ public class MainMenuState implements GameState {
      */
     @Override
     public void runState() {
-        new GameMenuStart();
+        new GameMenuMain();
     }
 }
