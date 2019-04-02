@@ -3,7 +3,7 @@ package menu.theme.buttons;
 import menu.components.AbstractGameButton;
 
 /**
- * Sign shown in the centre of the theme menu.
+ * Sign shown in the center of the theme menu.
  */
 public class ChooseThemeSign extends AbstractGameButton {
 
