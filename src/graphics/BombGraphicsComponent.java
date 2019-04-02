@@ -4,7 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 
 import game.theme.BombSprites;
-import utilities.Position;
+import model.Bomb;
 
 /**
  * Graphic component that renders the bomb.
@@ -16,26 +16,29 @@ public class BombGraphicsComponent implements GraphicsComponent {
     private int frame;
     private int updateFrame;
     private final BombSprites bombSprites;
-//    private final Bomb bomb; da decidere se tenere il riferimento
+    private final Bomb bomb;
 
     /**
      * Constructor to initialize bomb's sprites.
+     * @param bomb reference
      * @param sprites for the bomb
      */
-    public BombGraphicsComponent(final BombSprites sprites) {
+    public BombGraphicsComponent(final Bomb bomb, final BombSprites sprites) {
         this.frame = 0;
         this.updateFrame = 0;
         this.bombSprites = sprites;
+        this.bomb = bomb;
     }
 
     /**
      * Bomb rendering animation.
      */
     @Override
-    public void render(final Graphics2D g, final Position position) {
+    public void render(final Graphics2D g) {
         this.nextFrame();
         g.drawImage(this.bombSprites.getSprites().get(this.frame).getBufferedImage(),
-                    AffineTransform.getTranslateInstance(position.getX(), position.getY()), null);
+                    AffineTransform.getTranslateInstance(this.bomb.getPosition().getX(),
+                                                         this.bomb.getPosition().getY()), null);
     }
 
     private void nextFrame() {
