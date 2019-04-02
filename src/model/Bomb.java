@@ -2,6 +2,9 @@ package model;
 
 import java.awt.Graphics2D;
 
+import game.theme.BombSprites;
+import graphics.BombGraphicsComponent;
+import graphics.GraphicsComponent;
 import utilities.Position;
 
 /**
@@ -9,15 +12,22 @@ import utilities.Position;
  */
 public class Bomb extends AbstractStillObject implements AliveObject {
 
+    private static final int BOMB_LIFE_TIME = 3500;
+    private static final int END_TIME = 0;
+
+    private final GraphicsComponent graphicComponent;
+    private long timer;
+
     /**
      * Creates the bomb entity.
      * 
-     * @param solidity  set if it's solid or not
-     * @param breakable set if it's breakable or not
-     * @param position  set entity position
+     * @param position   the bomb position.
+     * @param bombSprite the bomb sprite.
      */
-    public Bomb(final boolean solidity, final boolean breakable, final Position position) {
-        super(solidity, breakable, position);
+    public Bomb(final Position position, final BombSprites bombSprite) {
+        super(true, true, position);
+        this.graphicComponent = new BombGraphicsComponent(this, bombSprite);
+        this.timer = BOMB_LIFE_TIME;
     }
 
     /**
@@ -25,7 +35,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void render(final Graphics2D g) {
-        // TODO Auto-generated method stub
+        this.graphicComponent.render(g);
     }
 
     /**
@@ -33,6 +43,12 @@ public class Bomb extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void update(final long elapsedTime) {
-        // TODO Auto-generated method stub
+        this.timer = this.timer - elapsedTime;
+        if (this.timer <= END_TIME) {
+            this.explosion();
+        }
+    }
+
+    private void explosion() {
     }
 }
