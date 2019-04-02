@@ -3,6 +3,8 @@ package menu.components;
 import java.awt.LayoutManager;
 import java.net.URL;
 
+import javax.swing.ImageIcon;
+
 /**
  * This class extends {@link AbstractGamePanel}, and must be implemented to
  * standardize the game design. This class allows easy management of the common
@@ -30,6 +32,15 @@ public class GamePanelImpl extends AbstractGamePanel {
      */
     public GamePanelImpl(final LayoutManager manager) {
         super(manager);
+    }
+
+    /**
+     * Creates a new buffered GamePanel with the specified background image.
+     * 
+     * @param imgIcon the image to be load.
+     */
+    public GamePanelImpl(final ImageIcon imgIcon) {
+        super(imgIcon);
     }
 
     /**

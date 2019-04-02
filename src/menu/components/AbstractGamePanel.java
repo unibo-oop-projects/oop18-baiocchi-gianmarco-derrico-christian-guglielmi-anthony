@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.LayoutManager;
 import java.net.URL;
 
+import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
 /**
@@ -37,6 +38,16 @@ public abstract class AbstractGamePanel extends JPanel {
     public AbstractGamePanel(final LayoutManager manager) {
         this();
         super.setLayout(manager);
+    }
+
+    /**
+     * Creates a new buffered GamePanel with the specified background image.
+     * 
+     * @param imgIcon the image to be load.
+     */
+    public AbstractGamePanel(final ImageIcon imgIcon) {
+        this();
+        super.add(new GameLabelImpl(imgIcon));
     }
 
     /**

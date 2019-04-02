@@ -2,6 +2,8 @@ package menu.components;
 
 import java.net.URL;
 
+import javax.swing.ImageIcon;
+
 /**
  * This abstract class extends {@link AbstractGameLabel} and should be implemented to standardize
  * the game design. In this specified case, it's a display area for a externally
@@ -20,6 +22,15 @@ public class GameLabelImpl extends AbstractGameLabel {
      */
     public GameLabelImpl() {
         super();
+    }
+
+    /**
+     * Creates a GameLabel with ImageIcon.
+     * 
+     * @param imgIcon the image to be load.
+     */
+    public GameLabelImpl(final ImageIcon imgIcon) {
+        super(imgIcon);
     }
 
     /**
