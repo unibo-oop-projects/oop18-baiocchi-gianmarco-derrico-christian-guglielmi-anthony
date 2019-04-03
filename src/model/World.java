@@ -1,6 +1,5 @@
 package model;
 
-import java.awt.Graphics2D;
 import java.util.Optional;
 import java.util.Set;
 
@@ -19,9 +18,8 @@ public interface World {
 
     /**
      * Render all objects' sprites.
-     * @param g : component that draw the sprite
      */
-    void render(Graphics2D g);
+    void render();
 
     /**
      * Get the positions of free tiles.

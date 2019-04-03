@@ -1,7 +1,5 @@
 package model;
 
-import java.awt.Graphics2D;
-import java.awt.geom.AffineTransform;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.Random;
@@ -14,8 +12,8 @@ import java.util.List;
 import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
 import game.theme.Theme;
-import graphics.Sprite;
 import graphics.SpriteSheet;
+import graphics.WorldGraphicComponent;
 import utilities.Position;
 
 /**
@@ -23,11 +21,17 @@ import utilities.Position;
  */
 public class WorldImpl implements World {
 
+    /**
+     * 
+     */
+    public static final int LOWER_BOUND = 1;
+    /**
+     * 
+     */
+    public static final int UPPER_BOUND = 18;
     private static final int START_SAFE_ZONE = 1;
     private static final int END_SAFE_ZONE = 2;
     private static final int N_BREAKABLE_BLOCKS = 10;
-    private static final int LOWER_BOUND = 1;
-    private static final int UPPER_BOUND = 18;
     private static final int N_ENEMIES = 5;
     private final GameObjectFactory factory;
     private final Set<Block> blocks;
@@ -37,7 +41,7 @@ public class WorldImpl implements World {
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
     private DynamicObject player;
-    private final Sprite grassSprite;
+    private final WorldGraphicComponent graphicComponent;
 
     /**
      * Constructor.
@@ -45,13 +49,12 @@ public class WorldImpl implements World {
      */
     public WorldImpl(final Theme theme) {
         this.factory = new GameObjectFactoryImpl(theme);
+        this.graphicComponent = new WorldGraphicComponent(this, theme);
         this.blocks = new TreeSet<>();
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
         this.pickableObjects = new TreeSet<>();
         this.createLevel();
-        //TODO instead to call back getWallSprite it has to call back getGrassSprite
-        this.grassSprite = theme.getSprites().getWallSprite();
     }
 
     private void createLevel() {
@@ -264,22 +267,8 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public void render(final Graphics2D g) {
-        //TODO render the blocks at borders
-        this.renderGrass(g);
-        this.pickableObjects.forEach(o -> o.render(g));
-        this.door.render(g);
-        this.blocks.forEach(b -> b.render(g));
-        this.enemies.forEach(e -> e.render(g));
-        this.player.render(g);
+    public void render() {
+        this.graphicComponent.render();
     }
 
-    private void renderGrass(final Graphics2D g) {
-        IntStream.range(LOWER_BOUND, UPPER_BOUND)
-                 .mapToObj(x -> IntStream.range(LOWER_BOUND, UPPER_BOUND)
-                                         .mapToObj(y -> new Position(x, y))
-                                         .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(), 
-                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
-    }
 }
