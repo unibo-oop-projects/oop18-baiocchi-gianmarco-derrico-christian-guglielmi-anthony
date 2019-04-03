@@ -10,7 +10,7 @@ public class BombSprites extends AbstractFlameBombSprites {
 
     private static final int Y_LOCATION = 2;
     private static final int STARTING_X_LOCATION = 3;
-    private static final int N_SPRITES = 3;
+    private static final int N_SPRITES = 4;
 
     /**
      * Constructor that initialize door sprites.
