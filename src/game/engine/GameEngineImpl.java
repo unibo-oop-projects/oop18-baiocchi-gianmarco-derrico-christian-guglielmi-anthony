@@ -1,5 +1,7 @@
 package game.engine;
 
+import model.World;
+
 /**
  * This realizes the Game Loop, implementing {@link GameEngine}.
  *
@@ -12,7 +14,16 @@ public class GameEngineImpl extends Thread implements GameEngine {
     private static final int SECOND = 1000;
     private static final int PERIOD = SECOND / FPS;
     private boolean running;
+    private final World world;
     private Thread thread;
+    /**
+     * Builds game engine with reference to {@link World}.
+     * @param world : scene that contains environments and game objects.
+     */
+    public GameEngineImpl(final World world) {
+        super();
+        this.world = world;
+    }
 
     /**
      * {@inheritDoc}.
@@ -25,6 +36,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
             this.thread.start();
         }
     }
+
     /**
      * {@inheritDoc}.
      */
@@ -39,6 +51,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
             }
         }
     }
+
     /**
      * {@inheritDoc}
      */
@@ -61,16 +74,17 @@ public class GameEngineImpl extends Thread implements GameEngine {
     }
 
     private void processInput() {
-        //to be implemented
+        //TODO /*this.world.processInput();
     }
 
     private void update(final long elapsed) {
         System.out.println("Elapsed: " + elapsed);
-        //to be implemented
+        this.world.update(elapsed);
+        //TODO
     }
 
     private void render() {
-        //to be implemented
+        this.world.render();
     }
 
     private void waitNextFrame(final long deltaTime) {
