@@ -20,43 +20,35 @@ public abstract class AbstractInputComponent implements InputComponent {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void addCommand(final Command newCommand) {
-        entity.getCommandQueue().add(newCommand);
-    }
-
-    /**
      * {@inheritDoc}.
      */
     @Override
     public void createCommand(final Direction direction, final double distance) {
         switch (direction) {
             case UP:
-                this.entity.getCommandQueue().add(() -> {
-                    entity.setSpaceX(0);
-                    entity.setSpaceY(-distance);
+                this.entity.addCommand(() -> {
+                     entity.setSpaceX(0);
+                     entity.setSpaceY(-distance);
                 });
             case DOWN:
-                this.entity.getCommandQueue().add(() -> {
-                    entity.setSpaceX(0);
-                    entity.setSpaceY(distance);
+                this.entity.addCommand(() -> {
+                     entity.setSpaceX(0);
+                     entity.setSpaceY(distance);
                 });
             case LEFT:
-                this.entity.getCommandQueue().add(() -> {
-                    entity.setSpaceX(-distance);
-                    entity.setSpaceY(0);
+                this.entity.addCommand(() -> {
+                     entity.setSpaceX(-distance);
+                     entity.setSpaceY(0);
                 });
             case RIGHT:
-                this.entity.getCommandQueue().add(() -> {
-                    entity.setSpaceX(+distance);
-                    entity.setSpaceY(0);
+                this.entity.addCommand(() -> {
+                     entity.setSpaceX(+distance);
+                     entity.setSpaceY(0);
                 });
             default:
-                this.entity.getCommandQueue().add(() -> {
-                    entity.setSpaceX(0);
-                    entity.setSpaceY(0);
+                this.entity.addCommand(() -> {
+                     entity.setSpaceX(0);
+                     entity.setSpaceY(0);
                 });
         }
     }
