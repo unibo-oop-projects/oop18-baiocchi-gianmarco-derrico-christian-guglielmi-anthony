@@ -1,8 +1,9 @@
 package menu.buttons;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 
-import game.state.GameOverState;
+import game.state.ChooseThemeState;
 import game.state.StateController;
 import menu.components.GameButtonImpl;
 
@@ -30,7 +31,7 @@ public class NewGameButton extends GameButtonImpl {
         super(START);
         super.addActionListener(l -> {
             //metodo da correggere con lo stato al new game, implementato così per rimuovere segnalazioni pmd
-            StateController.getGameContext().setNewState(new GameOverState());
+            StateController.getGameContext().setNewState(new ChooseThemeState());
             frame.dispose();
         });
     }
