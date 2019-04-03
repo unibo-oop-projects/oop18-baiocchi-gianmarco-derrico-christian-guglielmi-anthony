@@ -43,9 +43,7 @@ public class BalloomEnemy extends AbstractEntity {
     @Override
     public void processInput() {
         this.clockCommand();
-        if (!super.getCommandQueue().isEmpty()) {
-            super.getCommandQueue().remove(0).execute();
-        }
+        super.processInput();
     }
 
     private void clockCommand() {
