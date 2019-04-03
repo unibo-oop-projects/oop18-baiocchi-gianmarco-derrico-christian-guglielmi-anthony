@@ -65,7 +65,7 @@ public class GameImgIcon extends ImageIcon {
      *                 resampling.
      */
     public GameImgIcon(final String filename, final double scale, final int hints) {
-        super(filename);
+        super(ClassLoader.getSystemResource(filename));
         this.scaleGameImageIcon(scale, hints);
     }
 
