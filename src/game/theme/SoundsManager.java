@@ -13,11 +13,11 @@ import sounds.SoundImpl;
  */
 public class SoundsManager {
 
+    private final Sound explosion;
     private final Sound walking;
     private final Sound music;
     private final Sound door;
-    private final Sound explosion;
-    private final Sound select;
+
 
     /**
      * Constructor and initializer of all sounds.
@@ -27,11 +27,10 @@ public class SoundsManager {
      * @throws LineUnavailableException : audio line can't be opened because it is unavailable
      */
     public SoundsManager(final String folder) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
+        this.explosion = new SoundImpl("/explosion.wav");
         this.walking = new SoundImpl("/walking.wav");
         this.music = new SoundImpl(folder + "/music.wav");
         this.door = new SoundImpl("/door.wav");
-        this.explosion = new SoundImpl("/explosion.wav");
-        this.select = new SoundImpl("/select.wav");
     }
 
     /**
@@ -64,13 +63,5 @@ public class SoundsManager {
      */
     public Sound getExplosionSound() {
         return this.explosion;
-    }
-
-    /**
-     * Getter for selection sound.
-     * @return selection sound
-     */
-    public Sound getSelectSound() {
-        return this.select;
     }
 }
