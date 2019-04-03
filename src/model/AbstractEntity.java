@@ -1,9 +1,11 @@
 package model;
 
-import java.awt.Rectangle;
-import java.util.ArrayList;
+import java.awt.geom.Rectangle2D;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
+import java.util.stream.Collectors;
 
 import game.engine.GameEngineImpl;
 import graphics.SpriteSheet;
@@ -22,8 +24,8 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     private static final double MILLISECONDS_TO_SECONDS = 0.001;
     private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
+    private final Queue<Command> commandQueue;
     private Position previousPos;
-    private final List<Command> commandQueue;
     private Direction direction;
     private double spaceX;
     private double spaceY;
@@ -36,15 +38,15 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      */
     public AbstractEntity(final Position position, final boolean solid, final boolean breakable) {
         super(solid, breakable, position);
-        this.commandQueue = new ArrayList<>();
         this.direction = Direction.STOP;
+        this.commandQueue = new LinkedList<>();
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public Rectangle getBounds() {
+    public Rectangle2D.Double getBounds() {
         // TODO Auto-generated method stub
         return null;
     }
@@ -98,6 +100,16 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     }
 
     /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void processInput() {
+        if (!this.commandQueue.isEmpty()) {
+            this.commandQueue.poll().execute();
+        }
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -116,19 +128,27 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     }
 
     /**
-     * Gets the command queue.
-     * @return entity's command queue.
-     */
-    public List<Command> getCommandQueue() {
-        return Collections.unmodifiableList(this.commandQueue);
-    }
-
-    /**
      * Direction getter.
      * @return current direction
      */
     public Direction getDirection() {
         return this.direction;
+    }
+
+    /**
+     * TO BE MODIFIED.
+     * @param cmd : command to be added to command queue.
+     */
+    public void addCommand(final Command cmd) {
+        this.commandQueue.add(cmd);
+    }
+
+    /**
+     * Gets command queue.
+     * @return command queue.
+     */
+    public List<Command> getCommandQueue() {
+        return Collections.unmodifiableList(this.commandQueue.stream().collect(Collectors.toList()));
     }
 
     /**
