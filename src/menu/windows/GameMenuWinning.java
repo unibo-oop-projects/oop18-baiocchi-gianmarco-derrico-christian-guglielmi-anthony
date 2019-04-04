@@ -28,7 +28,7 @@ public class GameMenuWinning extends AbstractGameMenu {
      * Constructor.
      */
     public GameMenuWinning() {
-        super(new GameImgIcon(IMAGE_URL_WINNING, SCALE, Image.SCALE_DEFAULT));
+        super(new GameImgIcon(IMAGE_URL_WINNING, SCALE, Image.SCALE_SMOOTH));
     }
 
 }
