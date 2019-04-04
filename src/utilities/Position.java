@@ -1,5 +1,7 @@
 package utilities;
 
+import java.util.Optional;
+
 import graphics.SpriteSheet;
 
 /**
@@ -68,6 +70,35 @@ public class Position {
      */
     public boolean compareTo(final Position p) {
         return p.getX() == this.x && p.getY() == this.y;
+    }
+
+    /*
+     * @see java.lang.Object#hashCode()
+     */
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(x);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(y);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+    /*
+     * @see java.lang.Object#equals()
+     */
+    @Override
+    public boolean equals(final Object obj) {
+        Optional<Position> other = Optional.empty();
+        final int sprDim = SpriteSheet.SPRITE_SIZE_IN_GAME;
+        if (obj instanceof Position) {
+            other = Optional.of((Position) obj);
+        }
+        return (other.isPresent()) ? (Math.round(this.getX()) / sprDim == Math.round(other.get().getX()) / sprDim
+                && Math.round(this.getY()) / sprDim == Math.round(other.get().getY()) / sprDim) : false;
     }
 
     /**
