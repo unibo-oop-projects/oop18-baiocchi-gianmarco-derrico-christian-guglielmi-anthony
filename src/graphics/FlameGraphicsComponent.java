@@ -9,12 +9,8 @@ import model.Flame;
 /**
  * Graphic component that renders the flames.
  */
-public class FlameGraphicsComponent implements GraphicsComponent {
+public class FlameGraphicsComponent extends AbstractFlameBombGraphicsComponent implements GraphicsComponent {
 
-    private static final int FRAME_DELAY = 4;
-
-    private int frame;
-    private int updateFrame;
     private final FlameSprites flameSprites;
     private final Flame flame;
 
@@ -24,9 +20,8 @@ public class FlameGraphicsComponent implements GraphicsComponent {
      * @param sprites for the bomb
      */
     public FlameGraphicsComponent(final Flame flame, final FlameSprites sprites) {
+        super();
         this.flameSprites = sprites;
-        this.frame = 0;
-        this.updateFrame = 0;
         this.flame = flame;
     }
 
@@ -35,22 +30,19 @@ public class FlameGraphicsComponent implements GraphicsComponent {
      */
     @Override
     public void render(final Graphics2D g) {
-        this.nextFrame();
-        g.drawImage(this.flameSprites.getSprites().get(this.frame).getBufferedImage(),
+        super.nextFrame();
+        g.drawImage(this.flameSprites.getSprites().get(super.getFrame()).getBufferedImage(),
                 AffineTransform.getTranslateInstance(this.flame.getPosition().getX(),
                                                      this.flame.getPosition().getY()), null);
     }
 
-    private void nextFrame() {
-        this.updateFrame++;
-        if (this.updateFrame % FRAME_DELAY == 0) {
-            this.frame++;
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void resetFrameCounter() {
+        if (super.getUpdateFrame() >= this.flameSprites.getNumMaxSprites()) {
+            super.setUpdateFrame(this.flameSprites.getNumMaxSprites() - 1);
         }
-        this.resetFrameCounter();
-    }
-
-    private void resetFrameCounter() {
-        this.updateFrame = this.updateFrame >= this.flameSprites.getNumMaxSprites() ? 0
-                                             : this.flameSprites.getNumMaxSprites() - 1;
     }
 }
