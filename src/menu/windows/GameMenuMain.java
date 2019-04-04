@@ -55,8 +55,10 @@ public class GameMenuMain extends GameFrameImpl {
 
         super.setLayout(new BorderLayout());
         super.add(westPanel, BorderLayout.WEST);
+        super.add(new GamePanelImpl(), BorderLayout.CENTER);
         super.add(eastPanel, BorderLayout.EAST);
         super.pack();
+        super.setResizable(false);
         super.setFrameInCenter(this.getWidth(), this.getHeight());
         super.setVisible(true);
     }
