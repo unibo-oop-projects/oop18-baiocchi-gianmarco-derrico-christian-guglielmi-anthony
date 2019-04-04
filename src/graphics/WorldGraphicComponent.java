@@ -46,19 +46,35 @@ public class WorldGraphicComponent extends Canvas {
         }
         final Graphics2D g = (Graphics2D) bs.getDrawGraphics();
         this.renderGrass(g);
+        this.renderPerimeterBlocks(g);
         this.renderAllObjects(g);
         g.dispose();
         bs.show();
     }
 
     private void renderAllObjects(final Graphics2D g) {
-        this.world.getAllGameObjects().forEach(o -> o.render(g));
+        this.world.getKey().get().render(g);
+        this.world.getDoor().render(g);
+        this.world.getBlocks().forEach(b -> b.render(g));
+        this.world.getEnemies().forEach(e -> e.render(g));
+        this.world.getPlayer().render(g);
     }
 
 
     private void renderGrass(final Graphics2D g) {
         IntStream.range(WorldImpl.LOWER_BOUND, WorldImpl.UPPER_BOUND)
                  .mapToObj(x -> IntStream.range(WorldImpl.LOWER_BOUND, WorldImpl.UPPER_BOUND)
+                                         .mapToObj(y -> new Position(x, y))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(), 
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+
+    private void renderPerimeterBlocks(final Graphics2D g) {
+        IntStream.of(WorldImpl.UPPER_BOUND + 1)
+                 .filter(x -> x < WorldImpl.LOWER_BOUND || x > WorldImpl.UPPER_BOUND)
+                 .mapToObj(x -> IntStream.of(WorldImpl.UPPER_BOUND + 1)
+                                         .filter(y -> y < WorldImpl.LOWER_BOUND || y > WorldImpl.UPPER_BOUND)
                                          .mapToObj(y -> new Position(x, y))
                                          .collect(Collectors.toSet()))
                  .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(), 
