@@ -15,7 +15,7 @@ import utilities.Position;
 /**
  * This class manage the graphic component of the world.
  */
-public class WorldGraphicComponentImpl extends Canvas {
+public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicComponent {
 
     /**
      * 
