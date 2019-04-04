@@ -1,13 +1,16 @@
 package menu.windows;
 
 import java.awt.BorderLayout;
+import java.awt.GridLayout;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import menu.buttons.ExitButton;
 import menu.components.GameFrameImpl;
 import menu.components.GamePanelImpl;
-import menu.theme.buttons.ChooseThemeSign;
+import menu.theme.buttons.BackButtonImpl;
+import menu.theme.buttons.ChooseThemeLabelImpl;
 import menu.theme.buttons.SaintSeiyaButtonImpl;
 import menu.theme.buttons.SonicButtonImpl;
 import menu.theme.buttons.SoraButtonImpl;
@@ -31,12 +34,14 @@ public class ThemeMenu extends GameFrameImpl {
         super(new BorderLayout());
         final JPanel northPanel = new GamePanelImpl(new BorderLayout());
         final JPanel southPanel = new GamePanelImpl(new BorderLayout());
-        final JPanel centerPanel = new GamePanelImpl(new BorderLayout());
+        final JPanel centerPanel = new GamePanelImpl(new GridLayout());
         northPanel.add(new SoraButtonImpl(this), BorderLayout.WEST);
         northPanel.add(new ZeldaButtonImpl(this), BorderLayout.EAST);
+        northPanel.add(new BackButtonImpl(this), BorderLayout.CENTER);
         southPanel.add(new SaintSeiyaButtonImpl(this), BorderLayout.WEST);
         southPanel.add(new SonicButtonImpl(this), BorderLayout.EAST);
-        centerPanel.add(new ChooseThemeSign(), BorderLayout.CENTER);
+        southPanel.add(new ExitButton(), BorderLayout.CENTER);
+        centerPanel.add(new ChooseThemeLabelImpl());
         this.getContentPane().add(northPanel, BorderLayout.NORTH);
         this.getContentPane().add(southPanel, BorderLayout.SOUTH);
         this.getContentPane().add(centerPanel, BorderLayout.CENTER);
