@@ -49,9 +49,11 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
         northPanel.setBackground(Color.BLACK);
         drawButtonInPanel(southPanel);
 
-        super.add(northPanel, BorderLayout.NORTH);
-        super.add(southPanel, BorderLayout.SOUTH);
+        this.getContentPane().add(northPanel, BorderLayout.NORTH);
+        this.getContentPane().add(new GamePanelImpl(), BorderLayout.CENTER);
+        this.getContentPane().add(southPanel, BorderLayout.SOUTH);
         super.pack();
+        super.setResizable(false);
         super.setFrameInCenter(this.getWidth(), this.getHeight());
         super.setVisible(true);
     }
