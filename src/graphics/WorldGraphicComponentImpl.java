@@ -15,7 +15,7 @@ import utilities.Position;
 /**
  * This class manage the graphic component of the world.
  */
-public class WorldGraphicComponent extends Canvas {
+public class WorldGraphicComponentImpl extends Canvas {
 
     /**
      * 
@@ -29,7 +29,7 @@ public class WorldGraphicComponent extends Canvas {
      * @param world : the link to the world containers
      * @param theme : the theme of the sprites
      */
-    public WorldGraphicComponent(final World world, final Theme theme) {
+    public WorldGraphicComponentImpl(final World world, final Theme theme) {
         super();
         this.world = world;
         this.grassSprite = theme.getSprites().getFloorSprite();
