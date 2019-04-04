@@ -1,7 +1,7 @@
 package menu.windows;
 
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
+import java.awt.FlowLayout;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -32,16 +32,20 @@ public class ThemeMenu extends GameFrameImpl {
      */
     public ThemeMenu() {
         super(new BorderLayout());
-        final JPanel northPanel = new GamePanelImpl(new BorderLayout());
-        final JPanel southPanel = new GamePanelImpl(new BorderLayout());
-        final JPanel centerPanel = new GamePanelImpl(new GridLayout());
-        northPanel.add(new SoraButtonImpl(this), BorderLayout.WEST);
-        northPanel.add(new ZeldaButtonImpl(this), BorderLayout.EAST);
-        northPanel.add(new BackButtonImpl(this), BorderLayout.CENTER);
-        southPanel.add(new SaintSeiyaButtonImpl(this), BorderLayout.WEST);
-        southPanel.add(new SonicButtonImpl(this), BorderLayout.EAST);
-        southPanel.add(new ExitButton(), BorderLayout.CENTER);
-        centerPanel.add(new ChooseThemeLabelImpl());
+        final JPanel northPanel = new GamePanelImpl(new FlowLayout());
+        final JPanel southPanel = new GamePanelImpl(new FlowLayout());
+        final JPanel centerPanel = new GamePanelImpl(new BorderLayout());
+        final JPanel northCenterPanel = new GamePanelImpl(new FlowLayout());
+        final JPanel southCenterPanel = new GamePanelImpl(new FlowLayout());
+        northCenterPanel.add(new SoraButtonImpl(this));
+        northCenterPanel.add(new SaintSeiyaButtonImpl(this));
+        southCenterPanel.add(new ZeldaButtonImpl(this));
+        southCenterPanel.add(new SonicButtonImpl(this));
+        centerPanel.add(northCenterPanel, BorderLayout.NORTH);
+        centerPanel.add(southCenterPanel, BorderLayout.SOUTH);
+        northPanel.add(new ChooseThemeLabelImpl());
+        southPanel.add(new BackButtonImpl(this));
+        southPanel.add(new ExitButton());
         this.getContentPane().add(northPanel, BorderLayout.NORTH);
         this.getContentPane().add(southPanel, BorderLayout.SOUTH);
         this.getContentPane().add(centerPanel, BorderLayout.CENTER);
