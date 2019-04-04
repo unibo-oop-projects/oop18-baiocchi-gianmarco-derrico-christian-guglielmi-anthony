@@ -3,6 +3,7 @@ package graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 
+import game.engine.GameEngineImpl;
 import game.theme.PlayerSprites;
 import model.Player;
 import physics.Direction;
@@ -13,7 +14,7 @@ import physics.Direction;
 public class PlayerGraphicsComponent implements GraphicsComponent {
 
     private static final int STOP_FRAME_DELAY = 15;
-    private static final int MOVE_FRAME_DELAY = 3;
+    private static final int MOVE_FRAME_DELAY = Math.round(GameEngineImpl.FPS / 20);
     private static final int COUNTER_FRAME_LIMITER = 30;
 
     private final PlayerSprites playerSprites;
