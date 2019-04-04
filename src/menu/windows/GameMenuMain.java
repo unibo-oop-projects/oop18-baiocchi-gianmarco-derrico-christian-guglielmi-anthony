@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 import menu.buttons.ExitButton;
 import menu.buttons.InfoButton;
 import menu.buttons.NewGameButton;
-import menu.components.GameFrameImpl;
+import menu.components.AbstractGameFrame;
 import menu.components.GameLabelImpl;
 import menu.components.GamePanelImpl;
 
@@ -27,7 +27,7 @@ import menu.components.GamePanelImpl;
  * {@link ExitButton} classes.
  *
  */
-public class GameMenuMain extends GameFrameImpl {
+public class GameMenuMain extends AbstractGameFrame {
 
     /**
      * 
