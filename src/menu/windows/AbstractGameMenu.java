@@ -1,14 +1,9 @@
 package menu.windows;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Insets;
 
 import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import menu.buttons.ExitButton;
@@ -42,13 +37,14 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
      */
     public AbstractGameMenu(final ImageIcon backgroundImage) {
         super(new BorderLayout());
-        this.southPanel = new GamePanelImpl(new GridBagLayout());
+        final JPanel westInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
+        final JPanel eastInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
+        this.southPanel = new GamePanelImpl(new BorderLayout());
         this.northPanel = new GamePanelImpl(backgroundImage);
-
-        southPanel.setBackground(Color.BLACK);
-        northPanel.setBackground(Color.BLACK);
-        drawButtonInPanel(southPanel);
-
+        drawComponentInPanel(westInternalSouthPanel, new MainMenuButton(this), DISTANCE_BUTTON);
+        drawComponentInPanel(eastInternalSouthPanel, new ExitButton(), DISTANCE_BUTTON);
+        this.southPanel.add(westInternalSouthPanel, BorderLayout.WEST);
+        this.southPanel.add(eastInternalSouthPanel, BorderLayout.EAST);
         this.getContentPane().add(northPanel, BorderLayout.NORTH);
         this.getContentPane().add(new GamePanelImpl(), BorderLayout.CENTER);
         this.getContentPane().add(southPanel, BorderLayout.SOUTH);
@@ -72,24 +68,5 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
      */
     protected JPanel getSoutPanelPanel() {
         return this.southPanel; 
-    }
-
-    private JFrame getFrame() {
-        return this;
-    }
-
-    private void drawButtonInPanel(final JPanel panel) {
-        final GridBagConstraints cnst = new GridBagConstraints();
-        final JButton mainMenuButton = new MainMenuButton(getFrame());
-        final JButton exitGameButton = new ExitButton();
-
-        mainMenuButton.setBackground(Color.BLACK);
-        exitGameButton.setBackground(Color.BLACK);
-
-        cnst.insets = new Insets(DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON);
-        cnst.gridx = 0;
-        panel.add(mainMenuButton, cnst);
-        cnst.gridx++;
-        panel.add(exitGameButton, cnst);
     }
 }
