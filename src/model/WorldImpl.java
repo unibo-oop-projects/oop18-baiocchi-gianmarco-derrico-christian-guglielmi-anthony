@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.Canvas;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.Random;
@@ -13,7 +14,7 @@ import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
 import game.theme.Theme;
 import graphics.SpriteSheet;
-import graphics.WorldGraphicComponent;
+import graphics.WorldGraphicComponentImpl;
 import utilities.Position;
 
 /**
@@ -41,7 +42,7 @@ public class WorldImpl implements World {
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
     private DynamicObject player;
-    private final WorldGraphicComponent graphicComponent;
+    private final WorldGraphicComponentImpl graphicComponent;
 
     /**
      * Constructor.
@@ -49,7 +50,7 @@ public class WorldImpl implements World {
      */
     public WorldImpl(final Theme theme) {
         this.factory = new GameObjectFactoryImpl(theme);
-        this.graphicComponent = new WorldGraphicComponent(this, theme);
+        this.graphicComponent = new WorldGraphicComponentImpl(this, theme);
         this.blocks = new TreeSet<>();
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
@@ -234,6 +235,14 @@ public class WorldImpl implements World {
     @Override
     public Optional<PickableObject> getKey() {
         return this.key;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Canvas getCanvas() {
+        return this.graphicComponent;
     }
 
     /**

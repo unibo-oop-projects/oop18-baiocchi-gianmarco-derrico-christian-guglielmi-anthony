@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.Canvas;
 import java.util.Optional;
 import java.util.Set;
 
@@ -22,46 +23,52 @@ public interface World {
     void render();
 
     /**
-     * Get the positions of free tiles.
+     * Gets the positions of free tiles.
      * @return free tiles' positions
      */
     Set<Position> getFreePosition();
 
     /**
-     * Get all objects that are in game.
+     * Gets all objects that are in game.
      * @return all game object.
      */
     Set<GameObject> getAllGameObjects();
 
     /**
-     * Get all blocks.
+     * Gets all blocks.
      * @return a set of all blocks
      */
     Set<Block> getBlocks();
 
     /**
-     * Get all the enemies in game.
+     * Gets all the enemies in game.
      * @return a set of all enemies.
      */
     Set<DynamicObject> getEnemies();
 
     /**
-     * Get the player.
+     * Gets the player.
      * @return the player
      */
     DynamicObject getPlayer();
 
     /**
-     * Get the door.
+     * Gets the door.
      * @return the door
      */
     Door getDoor();
 
     /**
-     * Get the key.
+     * Gets the key.
      * @return the key
      */
     Optional<PickableObject> getKey();
+
+    /**
+     * Gets the world's canvas.
+     * @return the canvas of the world
+     */
+    Canvas getCanvas();
 
     /**
      * Remove a game object from the world.

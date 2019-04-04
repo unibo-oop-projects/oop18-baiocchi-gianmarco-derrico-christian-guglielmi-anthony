@@ -9,12 +9,8 @@ import model.Bomb;
 /**
  * Graphic component that renders the bomb.
  */
-public class BombGraphicsComponent implements GraphicsComponent {
+public class BombGraphicsComponent extends AbstractFlameBombGraphicsComponent implements GraphicsComponent {
 
-    private static final int FRAME_DELAY = 3;
-
-    private int frame;
-    private int updateFrame;
     private final BombSprites bombSprites;
     private final Bomb bomb;
 
@@ -24,8 +20,7 @@ public class BombGraphicsComponent implements GraphicsComponent {
      * @param sprites for the bomb
      */
     public BombGraphicsComponent(final Bomb bomb, final BombSprites sprites) {
-        this.frame = 0;
-        this.updateFrame = 0;
+        super();
         this.bombSprites = sprites;
         this.bomb = bomb;
     }
@@ -35,21 +30,19 @@ public class BombGraphicsComponent implements GraphicsComponent {
      */
     @Override
     public void render(final Graphics2D g) {
-        this.nextFrame();
-        g.drawImage(this.bombSprites.getSprites().get(this.frame).getBufferedImage(),
+        super.nextFrame();
+        g.drawImage(this.bombSprites.getSprites().get(super.getFrame()).getBufferedImage(),
                     AffineTransform.getTranslateInstance(this.bomb.getPosition().getX(),
                                                          this.bomb.getPosition().getY()), null);
     }
 
-    private void nextFrame() {
-        this.updateFrame++;
-        if (this.updateFrame % FRAME_DELAY == 0) {
-            this.frame++;
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void resetFrameCounter() {
+        if (super.getUpdateFrame() >= this.bombSprites.getNumMaxSprites()) {
+            super.setUpdateFrame(0);
         }
-        this.resetFrameCounter();
-    }
-
-    private void resetFrameCounter() {
-        this.updateFrame = this.updateFrame >= this.bombSprites.getNumMaxSprites() ? 0 : this.updateFrame;
     }
 }

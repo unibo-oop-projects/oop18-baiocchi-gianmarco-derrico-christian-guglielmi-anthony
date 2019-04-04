@@ -1,9 +1,15 @@
 package menu.components;
 
 import java.awt.Color;
+import java.io.IOException;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.Icon;
 import javax.swing.JButton;
+
+import menu.mouselisteners.MenuMouseListener;
+import sounds.SoundImpl;
 
 /**
  * This abstract class extends {@link JButton}, and must be implemented to
@@ -17,6 +23,7 @@ public abstract class AbstractGameButton extends JButton {
      */
     private static final long serialVersionUID = 1L;
     private static final Color BACKGROUND_COLOR = Color.BLACK;
+    private static final String SOUND_PATH = "/ChooseThemeMenu/select.wav";
 
     /**
      * the default menu button color. 
@@ -33,8 +40,9 @@ public abstract class AbstractGameButton extends JButton {
         super.setBackground(BACKGROUND_COLOR);
         super.setOpaque(true);
         super.setBorderPainted(false);
-//        super.addMouseListener(new MenuMouseListener(sound, this));
         super.setBorder(null);
+        super.setContentAreaFilled(false);
+        this.loadMouseListener();
     }
 
     /**
@@ -55,5 +63,16 @@ public abstract class AbstractGameButton extends JButton {
     public AbstractGameButton(final Icon icon) {
         this();
         super.setIcon(icon);
+    }
+
+    /**
+     * It adds a new mouseListener to the button.
+     */
+    private void loadMouseListener() {
+        try {
+            this.addMouseListener(new MenuMouseListener(new SoundImpl(SOUND_PATH), this));
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
+        }
     }
 }
