@@ -14,5 +14,4 @@ public class RunningState implements GameState {
         /* new Controller(...);
          * new GameRunning(canvas, nPickableObjects);*/
     }
-
 }

@@ -44,7 +44,6 @@ public class GameRunning extends AbstractGameFrame {
                                                      b.setBackground(Color.GRAY);
                                                  })
                                       .forEach(b -> this.pickableObjects.add(b));
-        System.out.println(this.pickableObjects.size() + " " + nPickableObjects);
         final JPanel northPanel = new GamePanelImpl(new FlowLayout());
         this.drawComponentInPanel(northPanel);
         this.disposeComponent(northPanel);
@@ -68,8 +67,8 @@ public class GameRunning extends AbstractGameFrame {
 
     private void disposeComponent(final JPanel panel) {
         super.setLayout(new BorderLayout());
-        super.add(panel, BorderLayout.NORTH);
-        super.add(this.canvas, BorderLayout.CENTER);
+        super.getContentPane().add(panel, BorderLayout.NORTH);
+        super.getContentPane().add(this.canvas, BorderLayout.CENTER);
         super.pack();
         super.setResizable(false);
         super.setFrameInCenter(this.getWidth(), this.getHeight());
