@@ -3,7 +3,8 @@ package model;
 import java.awt.Graphics2D;
 
 import game.theme.PlayerSprites;
-import graphics.PlayerGraphicsComponent;
+import graphics.DynamicEntityGraphicsComponent;
+import graphics.GraphicsComponent;
 import input.PlayerInputComponent;
 import utilities.Position;
 
@@ -13,7 +14,7 @@ import utilities.Position;
 public class Player extends AbstractEntity {
 
     private final PlayerInputComponent input;
-    private final PlayerGraphicsComponent gfx;
+    private final GraphicsComponent gfx;
     //private final PlayerPhysicsComponent physics;
 
     /**
@@ -26,7 +27,7 @@ public class Player extends AbstractEntity {
     public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites) {
         super(position, solid, breakable);
         this.input = new PlayerInputComponent(this);
-        this.gfx = new PlayerGraphicsComponent(this, sprites);
+        this.gfx = new DynamicEntityGraphicsComponent(this, sprites);
     }
 
     /**
