@@ -23,6 +23,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
     private static final long serialVersionUID = 1L;
     private final World world;
     private final Sprite grassSprite;
+    private final Sprite unbreakableBlock;
 
     /**
      * Constructor.
@@ -33,6 +34,9 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         super();
         this.world = world;
         this.grassSprite = theme.getSprites().getFloorSprite();
+        this.unbreakableBlock = theme.getSprites().getWallSprite();
+        super.setSize((WorldImpl.UPPER_BOUND + 1) * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                      (WorldImpl.UPPER_BOUND + 1) * SpriteSheet.SPRITE_SIZE_IN_GAME);
     }
 
     /**
@@ -85,13 +89,49 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
      * @param g : the component that draws the images
      */
     private void renderPerimeterBlocks(final Graphics2D g) {
-        IntStream.of(WorldImpl.UPPER_BOUND + 1)
-                 .filter(x -> x < WorldImpl.LOWER_BOUND || x > WorldImpl.UPPER_BOUND)
-                 .mapToObj(x -> IntStream.of(WorldImpl.UPPER_BOUND + 1)
-                                         .filter(y -> y < WorldImpl.LOWER_BOUND || y > WorldImpl.UPPER_BOUND)
-                                         .mapToObj(y -> new Position(x, y))
+        this.leftBound(g);
+        this.topBound(g);
+        this.lowerBound(g);
+        this.rightBound(g);
+    }
+
+    private void leftBound(final Graphics2D g) {
+        IntStream.of(0)
+                 .mapToObj(x -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(), 
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+
+    private void rightBound(final Graphics2D g) {
+        IntStream.of(WorldImpl.UPPER_BOUND)
+                 .mapToObj(x -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+
+    private void topBound(final Graphics2D g) {
+        IntStream.of(0)
+                 .mapToObj(y -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
+                                         .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+
+    private void lowerBound(final Graphics2D g) {
+        IntStream.of(WorldImpl.UPPER_BOUND)
+                 .mapToObj(y -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
+                                         .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
+                                         AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 }
