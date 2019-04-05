@@ -15,6 +15,7 @@ public class SpritesManager {
     private static final int BREAKABLE_WALL_X_LOCATION = 2;
     private static final int KEY_X_LOCATION = 3;
     private static final int FLOOR_X_LOCATION = 6;
+    private static final int ENEMY_Y_LOCATION = 7;
 
     private final Sprite wall;
     private final Sprite breakableWall;
@@ -39,7 +40,7 @@ public class SpritesManager {
         this.floor = new Sprite(sheet, FLOOR_X_LOCATION, Y_LOCATION);
         this.door = new DoorSprite(sheet);
         this.player = new PlayerSprites(sheet);
-        this.enemy = new EnemySprites(sheet);
+        this.enemy = new EnemySprites(sheet, ENEMY_Y_LOCATION);
         this.bomb = new BombSprites(sheet);
         this.flame = new FlameSprites(sheet);
     }
