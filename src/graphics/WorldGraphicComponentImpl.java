@@ -52,6 +52,10 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         bs.show();
     }
 
+    /**
+     * Does the rendering of all game objects.
+     * @param g : the component that draws the images
+     */
     private void renderAllObjects(final Graphics2D g) {
         this.world.getKey().get().render(g);
         this.world.getDoor().render(g);
@@ -59,18 +63,27 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.world.getEnemies().forEach(e -> e.render(g));
         this.world.getBombs().forEach(b -> b.render(g));
         this.world.getPlayer().render(g);
+        this.world.getFlames().forEach(f -> f.render(g));
     }
 
-
+    /**
+     * Does the rendering of the grass.
+     * @param g : the component that draws the images
+     */
     private void renderGrass(final Graphics2D g) {
         IntStream.range(WorldImpl.LOWER_BOUND, WorldImpl.UPPER_BOUND)
                  .mapToObj(x -> IntStream.range(WorldImpl.LOWER_BOUND, WorldImpl.UPPER_BOUND)
-                                         .mapToObj(y -> new Position(x, y))
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
                  .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(), 
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
+    /**
+     * Does the rendering of the perimetric blocks.
+     * @param g : the component that draws the images
+     */
     private void renderPerimeterBlocks(final Graphics2D g) {
         IntStream.of(WorldImpl.UPPER_BOUND + 1)
                  .filter(x -> x < WorldImpl.LOWER_BOUND || x > WorldImpl.UPPER_BOUND)
