@@ -33,7 +33,7 @@ public class SpritesManager {
      * @throws IOException : problem during input/output
      */
     public SpritesManager(final String folder) throws IOException {
-        final SpriteSheet sheet = new SpriteSheet(folder + "/sprites.png");
+        final SpriteSheet sheet = new SpriteSheet(folder + "/spriteSheet.png");
         this.breakableWall = new Sprite(sheet, BREAKABLE_WALL_X_LOCATION, Y_LOCATION);
         this.wall = new Sprite(sheet, WALL_X_LOCATION, Y_LOCATION);
         this.key = new Sprite(sheet, KEY_X_LOCATION, Y_LOCATION);
