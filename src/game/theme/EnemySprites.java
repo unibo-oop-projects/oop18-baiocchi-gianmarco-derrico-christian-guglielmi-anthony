@@ -10,26 +10,27 @@ public class EnemySprites extends AbstractEntitySprites {
 
     private static final int SPRITES_TO_MOVE = 4;
     private static final int SPRITES_TO_STAY = 2;
-    private static final int Y_LOCATION_MOVE_LEFT = 7;
-    private static final int Y_LOCATION_MOVE_RIGHT = 8;
-    private static final int Y_LOCATION_MOVE_UP = 9;
-    private static final int Y_LOCATION_MOVE_DOWN = 10;
-    private static final int Y_LOCATION_STOP = 11;
+    private static final int Y_LOCATION_MOVE_LEFT = 0;
+    private static final int Y_LOCATION_MOVE_RIGHT = 1;
+    private static final int Y_LOCATION_MOVE_UP = 2;
+    private static final int Y_LOCATION_MOVE_DOWN = 3;
+    private static final int Y_LOCATION_STOP = 4;
 
     /**
      * Constructor for any sprites initialization.
-     * @param sheet : png sheet where to take any sprite
+     * @param sheet of sprites where to take any sprite
+     * @param coordinateY that indicates the starting Y position in spritesheet to take sprites enemy
      */
-    public EnemySprites(final SpriteSheet sheet) {
+    public EnemySprites(final SpriteSheet sheet, final int coordinateY) {
         super();
         for (int i = 0; i < SPRITES_TO_STAY; i++) {
-            super.getStopSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_STOP));
+            super.getStopSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_STOP + coordinateY));
         }
         for (int i = 0; i < SPRITES_TO_MOVE; i++) {
-            super.getRightSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_RIGHT));
-            super.getLeftSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_LEFT));
-            super.getDownSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_DOWN));
-            super.getUpSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_UP));
+            super.getRightSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_RIGHT + coordinateY));
+            super.getLeftSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_LEFT + coordinateY));
+            super.getDownSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_DOWN + coordinateY));
+            super.getUpSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_UP + coordinateY));
         }
     }
 
