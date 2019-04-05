@@ -38,6 +38,6 @@ public class EnemySprites extends AbstractEntitySprites {
      */
     @Override
     public int getMaxSizeSprites() {
-        return 0;
+        return SPRITES_TO_MOVE;
     }
 }
