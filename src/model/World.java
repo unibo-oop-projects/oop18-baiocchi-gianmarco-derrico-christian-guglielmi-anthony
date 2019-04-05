@@ -78,6 +78,25 @@ public interface World {
     Canvas getCanvas();
 
     /**
+     * Gets all flames that are in the world.
+     * @return all flames
+     */
+    Set<Flame> getFlames();
+
+    /**
+     * Adds a bomb in the world.
+     * @param bomb : the bomb to add
+     * @return if the bomb has been added or not
+     */
+    boolean addBomb(Bomb bomb);
+
+    /**
+     * Adds the flames in the world.
+     * @param flames : the set of flames to add
+     */
+    void addFlames(Set<Flame> flames);
+
+    /**
      * Remove a game object from the world.
      * @param object : the object to remove
      */

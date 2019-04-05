@@ -42,6 +42,7 @@ public class WorldImpl implements World {
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
     private final BlockingQueue<Bomb> bombs;
+    private final Set<Flame> flames;
     private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
@@ -53,12 +54,16 @@ public class WorldImpl implements World {
      * @param theme : the theme of the sprites
      */
     public WorldImpl(final Theme theme) {
+        /**
+         * TODO possibile problema con i TreeSet poichè non hanno un comparatore
+         */
         this.factory = new GameObjectFactoryImpl(theme);
         this.graphicComponent = new WorldGraphicComponentImpl(this, theme);
         this.blocks = new TreeSet<>();
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
         this.bombs = new ArrayBlockingQueue<Bomb>(N_BOMBS);
+        this.flames = new TreeSet<>();
         this.pickableObjects = new TreeSet<>();
         this.createLevel();
     }
@@ -237,6 +242,14 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
+    public Set<Flame> getFlames() {
+        return Collections.unmodifiableSet(this.flames);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public Door getDoor() {
         return this.door;
     }
@@ -292,6 +305,22 @@ public class WorldImpl implements World {
     @Override
     public void render() {
         this.graphicComponent.render();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean addBomb(final Bomb bomb) {
+        return this.bombs.offer(bomb);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void addFlames(final Set<Flame> flames) {
+        this.flames.addAll(flames);
     }
 
 }
