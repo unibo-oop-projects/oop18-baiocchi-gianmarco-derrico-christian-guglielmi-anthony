@@ -3,7 +3,7 @@ package model;
 import java.awt.Graphics2D;
 
 import game.theme.BombSprites;
-import graphics.BombGraphicsComponent;
+import graphics.FlameBombGraphicsComponent;
 import graphics.GraphicsComponent;
 import utilities.Position;
 
@@ -20,13 +20,13 @@ public class Bomb extends AbstractStillObject implements AliveObject {
 
     /**
      * Creates the bomb entity.
-     * 
+     *
      * @param position   the bomb position.
      * @param bombSprite the bomb sprite.
      */
     public Bomb(final Position position, final BombSprites bombSprite) {
         super(true, true, position);
-        this.graphicComponent = new BombGraphicsComponent(this, bombSprite);
+        this.graphicComponent = new FlameBombGraphicsComponent(bombSprite, this);
         this.timer = BOMB_LIFE_TIME;
     }
 
