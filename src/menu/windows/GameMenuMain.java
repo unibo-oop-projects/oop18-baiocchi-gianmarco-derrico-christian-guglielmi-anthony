@@ -69,16 +69,22 @@ public class GameMenuMain extends AbstractGameFrame {
 
     private void drawButtonInPanel(final JPanel panel) {
         final GridBagConstraints cnst = new GridBagConstraints();
+        final JPanel n = new GamePanelImpl();
+        final JPanel c = new GamePanelImpl();
+        final JPanel s = new GamePanelImpl();
         final JButton startGame = new NewGameButton(getFrame());
         final JButton optionGame = new InfoButton(getFrame());
         final JButton exitGame = new ExitButton();
+        n.add(startGame);
+        c.add(optionGame);
+        s.add(exitGame);
 
         cnst.insets = new Insets(DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON);
         cnst.gridy = 0;
-        panel.add(startGame, cnst);
+        panel.add(n, cnst);
         cnst.gridy++;
-        panel.add(optionGame, cnst);
+        panel.add(c, cnst);
         cnst.gridy++;
-        panel.add(exitGame, cnst);
+        panel.add(s, cnst);
     }
 }
