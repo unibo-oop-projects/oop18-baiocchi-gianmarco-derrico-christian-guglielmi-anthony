@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.stream.Collectors;
@@ -18,13 +19,19 @@ import physics.Direction;
  */
 public class GraphImpl implements Graph {
 
-    private final HashMap<Vertex, HashMap<Vertex, Direction>> graph;
+    private final Map<Vertex, HashMap<Vertex, Direction>> graph;
 
     /**
      * Builds GraphImpl.
      */
     public GraphImpl() {
         this.graph = new LinkedHashMap<>();
+    }
+
+    private Vertex createVertex(final Position position) {
+        final Vertex v = this.new Vertex();
+        v.setPosition(position);
+        return v;
     }
 
     /**
@@ -40,7 +47,7 @@ public class GraphImpl implements Graph {
      */
     @Override
     public void addNode(final Position pos) {
-        Vertex node = new Vertex(pos);
+        final Vertex node = this.createVertex(pos);
         this.graph.put(node, new LinkedHashMap<>());
     }
 
@@ -49,8 +56,8 @@ public class GraphImpl implements Graph {
      */
     @Override
     public void addEdge(final Position source, final Position destination, final Direction dir) {
-        Vertex sNode = new Vertex(source);
-        Vertex dNode = new Vertex(destination);
+        final Vertex sNode = this.createVertex(source);
+        final Vertex dNode = this.createVertex(destination);
         this.graph.get(sNode).put(dNode, dir);
     }
 
@@ -66,7 +73,7 @@ public class GraphImpl implements Graph {
         source.setColor(Color.GREY);
         queue.add(source);
         while (!queue.isEmpty()) {
-            Vertex current = queue.poll();
+            final Vertex current = queue.poll();
             if (current.equals(destination)) {
                 return current.getPath();
             } else {
@@ -98,22 +105,18 @@ public class GraphImpl implements Graph {
 
     private List<Vertex> getNeighbours(final Position pos) {
         final List<Vertex> neighbours = new ArrayList<>();
-        Vertex v = this.getVertex(pos);
-        this.graph.get(v).forEach((K, V) -> neighbours.add(K));
+        final Vertex vertex = this.getVertex(pos);
+        this.graph.get(vertex).forEach((K, V) -> neighbours.add(K));
         return neighbours;
     }
 
-    private final class Vertex {
+    private class Vertex {
 
-        private final Position position;
+        private Position position;
         private Vertex previous;
         private Color color;
 
-        private Vertex(final Position position) {
-            this.position = position;
-        }
-
-        private void setColor(final Color color) {
+        public void setColor(final Color color) {
             this.color = color;
         }
 
@@ -127,6 +130,10 @@ public class GraphImpl implements Graph {
 
         private Vertex getPrevious() {
             return this.previous;
+        }
+
+        private void setPosition(final Position pos) {
+            this.position = pos;
         }
 
         private Position getPosition() {
@@ -144,17 +151,17 @@ public class GraphImpl implements Graph {
         @Override
         public boolean equals(final Object obj) {
             Optional<Vertex> posOpt = Optional.empty();
-            if (obj != null && obj instanceof Vertex) {
+            if (obj instanceof Vertex) {
                 posOpt = Optional.of((Vertex) obj);
             }
             return (posOpt.isPresent()) ? this.getPosition().equals(posOpt.get().getPosition()) : false;
         }
 
         private List<Direction> getPath() {
-            List<Direction> directionPath = new ArrayList<>();
+            final List<Direction> directionPath = new ArrayList<>();
             Vertex current = this;
             while (current.getPrevious() != null) {
-                Direction dir = GraphImpl.this.getDirection(current.getPrevious(), current);
+                final Direction dir = GraphImpl.this.getDirection(current.getPrevious(), current);
                 directionPath.add(0, dir);
                 current = current.getPrevious();
             }
