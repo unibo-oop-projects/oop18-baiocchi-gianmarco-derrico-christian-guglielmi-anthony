@@ -36,7 +36,6 @@ public abstract class AbstractGameButton extends JButton {
     public AbstractGameButton() {
         super();
         super.setFont(new GameFont().getDefaultGameFont());
-        super.setSize(super.getPreferredSize());
         super.setForeground(TEXT_BUTTON_COLOR);
         super.setBackground(BACKGROUND_COLOR);
         super.setOpaque(true);
