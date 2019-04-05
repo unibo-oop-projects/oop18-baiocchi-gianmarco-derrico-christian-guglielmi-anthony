@@ -1,23 +1,42 @@
 package menu.windows;
 
-import javax.swing.ImageIcon;
+import java.awt.BorderLayout;
+import java.awt.GridBagLayout;
+import java.awt.LayoutManager;
+
+import javax.swing.JPanel;
+
+import menu.buttons.ExitButton;
+import menu.buttons.ResumeButton;
+import menu.components.AbstractGameFrame;
+import menu.components.GameFrameImpl;
 
 /**
- * This models the Game Pause Menù, launched when the game is paused.
+ * This class implements the Game Pause Menu frame, as an extension of {@link AbstractGameFrame}.
+ *
  */
-public class GameMenuPause extends AbstractGameMenu {
+public class GameMenuPause extends GameFrameImpl {
 
     /**
-    *
-    */
-    private static final long serialVersionUID = 1L;
-    //private static final double SCALE = 0.6;
-    /**
-     * Builds Game Pause Menù.
-     * @param backgroundImage : drawn image.
+     *
      */
-    public GameMenuPause(final ImageIcon backgroundImage) {
-        super(backgroundImage);
+    private static final long serialVersionUID = 1L;
+    private static final int DISTANCE_BUTTON = 10;
+
+    /**
+     * Builds the Pause frame.
+     * @param lm : frame layout.
+     */
+    public GameMenuPause(final LayoutManager lm) {
+        super(lm);
+        final JPanel northPanel = new GamePausePanel(new GridBagLayout());
+        final JPanel centerPanel = new GamePausePanel(new GridBagLayout());
+        northPanel.add(new PauseMenuLabel());
+        drawComponentInPanel(centerPanel, new ExitButton(), DISTANCE_BUTTON);
+        drawComponentInPanel(centerPanel, new ResumeButton(), DISTANCE_BUTTON);
+        this.add(northPanel, BorderLayout.NORTH);
+        this.add(centerPanel, BorderLayout.CENTER);
+        super.setVisible(true);
     }
 
 }
