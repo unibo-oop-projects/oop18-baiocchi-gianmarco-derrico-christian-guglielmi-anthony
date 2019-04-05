@@ -116,7 +116,7 @@ public class GraphImpl implements Graph {
         private Vertex previous;
         private Color color;
 
-        public void setColor(final Color color) {
+        private void setColor(final Color color) {
             this.color = color;
         }
 
