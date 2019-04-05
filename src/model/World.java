@@ -1,9 +1,9 @@
 package model;
 
 import java.awt.Canvas;
+import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
-import java.util.concurrent.BlockingQueue;
 
 import utilities.Position;
 
@@ -57,7 +57,7 @@ public interface World {
      * Gets all bombs in game.
      * @return a queue of all bombs.
      */
-    BlockingQueue<Bomb> getBombs();
+    Collection<Bomb> getBombs();
 
     /**
      * Gets the door.
