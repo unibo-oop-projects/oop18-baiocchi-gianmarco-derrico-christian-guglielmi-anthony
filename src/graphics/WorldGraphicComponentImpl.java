@@ -57,6 +57,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.world.getDoor().render(g);
         this.world.getBlocks().forEach(b -> b.render(g));
         this.world.getEnemies().forEach(e -> e.render(g));
+        this.world.getBombs().forEach(b -> b.render(g));
         this.world.getPlayer().render(g);
     }
 
