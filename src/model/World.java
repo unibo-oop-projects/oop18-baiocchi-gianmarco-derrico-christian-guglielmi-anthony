@@ -3,6 +3,7 @@ package model;
 import java.awt.Canvas;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
 
 import utilities.Position;
 
@@ -53,6 +54,12 @@ public interface World {
     DynamicObject getPlayer();
 
     /**
+     * Gets all bombs in game.
+     * @return a queue of all bombs.
+     */
+    BlockingQueue<Bomb> getBombs();
+
+    /**
      * Gets the door.
      * @return the door
      */
@@ -69,6 +76,25 @@ public interface World {
      * @return the canvas of the world
      */
     Canvas getCanvas();
+
+    /**
+     * Gets all flames that are in the world.
+     * @return all flames
+     */
+    Set<Flame> getFlames();
+
+    /**
+     * Adds a bomb in the world.
+     * @param bomb : the bomb to add
+     * @return if the bomb has been added or not
+     */
+    boolean addBomb(Bomb bomb);
+
+    /**
+     * Adds the flames in the world.
+     * @param flames : the set of flames to add
+     */
+    void addFlames(Set<Flame> flames);
 
     /**
      * Remove a game object from the world.

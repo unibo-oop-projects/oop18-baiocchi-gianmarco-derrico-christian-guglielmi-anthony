@@ -5,6 +5,8 @@ import java.awt.Graphics2D;
 import game.theme.BombSprites;
 import graphics.FlameBombGraphicsComponent;
 import graphics.GraphicsComponent;
+import physics.AbstractPhysicsComponent;
+import physics.BombPhysicsComponent;
 import utilities.Position;
 
 /**
@@ -16,6 +18,8 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     private static final int END_TIME = 0;
 
     private final GraphicsComponent graphicComponent;
+    private final AbstractPhysicsComponent physicsComponent;
+    private final World world;
     private long timer;
 
     /**
@@ -23,10 +27,13 @@ public class Bomb extends AbstractStillObject implements AliveObject {
      *
      * @param position   the bomb position.
      * @param bombSprite the bomb sprite.
+     * @param world the game world.
      */
-    public Bomb(final Position position, final BombSprites bombSprite) {
+    public Bomb(final Position position, final BombSprites bombSprite, final World world) {
         super(true, true, position);
         this.graphicComponent = new FlameBombGraphicsComponent(bombSprite, this);
+        this.physicsComponent = new BombPhysicsComponent(this);
+        this.world = world;
         this.timer = BOMB_LIFE_TIME;
     }
 
@@ -45,10 +52,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     public void update(final long elapsedTime) {
         this.timer = this.timer - elapsedTime;
         if (this.timer <= END_TIME) {
-            this.explosion();
+            ((BombPhysicsComponent) this.physicsComponent).explosion(world);
         }
-    }
-
-    private void explosion() {
     }
 }

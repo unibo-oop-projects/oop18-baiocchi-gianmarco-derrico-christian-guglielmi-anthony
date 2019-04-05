@@ -6,6 +6,8 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.List;
@@ -34,10 +36,13 @@ public class WorldImpl implements World {
     private static final int END_SAFE_ZONE = 2;
     private static final int N_BREAKABLE_BLOCKS = 10;
     private static final int N_ENEMIES = 5;
+    private static final int N_BOMBS = 5;
     private final GameObjectFactory factory;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
+    private final BlockingQueue<Bomb> bombs;
+    private final Set<Flame> flames;
     private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
@@ -49,11 +54,16 @@ public class WorldImpl implements World {
      * @param theme : the theme of the sprites
      */
     public WorldImpl(final Theme theme) {
+        /**
+         * TODO possibile problema con i TreeSet poichè non hanno un comparatore
+         */
         this.factory = new GameObjectFactoryImpl(theme);
         this.graphicComponent = new WorldGraphicComponentImpl(this, theme);
         this.blocks = new TreeSet<>();
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
+        this.bombs = new ArrayBlockingQueue<Bomb>(N_BOMBS);
+        this.flames = new TreeSet<>();
         this.pickableObjects = new TreeSet<>();
         this.createLevel();
     }
@@ -224,6 +234,21 @@ public class WorldImpl implements World {
     /**
      * {@inheritDoc}
      */
+    public BlockingQueue<Bomb> getBombs() {
+        return (BlockingQueue<Bomb>) Collections.unmodifiableCollection(this.bombs);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Set<Flame> getFlames() {
+        return Collections.unmodifiableSet(this.flames);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Door getDoor() {
         return this.door;
@@ -260,6 +285,8 @@ public class WorldImpl implements World {
             }
         } else if (this.enemies.contains(object)) {
             this.enemies.remove(object);
+        } else if (this.bombs.contains(object)) {
+            this.bombs.poll();
         }
     }
 
@@ -278,6 +305,22 @@ public class WorldImpl implements World {
     @Override
     public void render() {
         this.graphicComponent.render();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean addBomb(final Bomb bomb) {
+        return this.bombs.offer(bomb);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void addFlames(final Set<Flame> flames) {
+        this.flames.addAll(flames);
     }
 
 }
