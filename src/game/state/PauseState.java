@@ -1,13 +1,20 @@
 package game.state;
 
+import java.awt.BorderLayout;
+
+import menu.windows.GameMenuPause;
+
 /**
- * This class models the state the game assumes, when it's paused.
+ * This class models "Pause State".
  */
 public class PauseState implements GameState {
 
+    /**
+     * {@inheritDoc}.
+     */
     @Override
     public void runState() {
-        //TODO
+        new GameMenuPause(new BorderLayout());
     }
 
 }
