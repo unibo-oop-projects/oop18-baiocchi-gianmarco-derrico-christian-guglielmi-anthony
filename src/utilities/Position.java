@@ -94,7 +94,7 @@ public class Position {
     public boolean equals(final Object obj) {
         Optional<Position> other = Optional.empty();
         final int sprDim = SpriteSheet.SPRITE_SIZE_IN_GAME;
-        if (obj instanceof Position) {
+        if (obj != null && this.getClass().equals(obj.getClass())) {
             other = Optional.of((Position) obj);
         }
         return (other.isPresent()) ? (Math.round(this.getX()) / sprDim == Math.round(other.get().getX()) / sprDim
