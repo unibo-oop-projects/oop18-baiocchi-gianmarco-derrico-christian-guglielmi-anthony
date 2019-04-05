@@ -6,6 +6,8 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.List;
@@ -34,10 +36,12 @@ public class WorldImpl implements World {
     private static final int END_SAFE_ZONE = 2;
     private static final int N_BREAKABLE_BLOCKS = 10;
     private static final int N_ENEMIES = 5;
+    private static final int N_BOMBS = 5;
     private final GameObjectFactory factory;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
+    private final BlockingQueue<Bomb> bombs;
     private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
@@ -54,6 +58,7 @@ public class WorldImpl implements World {
         this.blocks = new TreeSet<>();
         this.freeTiles = new TreeSet<>();
         this.enemies = new TreeSet<>();
+        this.bombs = new ArrayBlockingQueue<Bomb>(N_BOMBS);
         this.pickableObjects = new TreeSet<>();
         this.createLevel();
     }
@@ -224,6 +229,13 @@ public class WorldImpl implements World {
     /**
      * {@inheritDoc}
      */
+    public BlockingQueue<Bomb> getBombs() {
+        return (BlockingQueue<Bomb>) Collections.unmodifiableCollection(this.bombs);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Door getDoor() {
         return this.door;
@@ -260,6 +272,8 @@ public class WorldImpl implements World {
             }
         } else if (this.enemies.contains(object)) {
             this.enemies.remove(object);
+        } else if (this.bombs.contains(object)) {
+            this.bombs.poll();
         }
     }
 

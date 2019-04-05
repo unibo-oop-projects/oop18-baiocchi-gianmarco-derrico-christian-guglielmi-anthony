@@ -3,6 +3,7 @@ package model;
 import java.awt.Canvas;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
 
 import utilities.Position;
 
@@ -51,6 +52,12 @@ public interface World {
      * @return the player
      */
     DynamicObject getPlayer();
+
+    /**
+     * Gets all bombs in game.
+     * @return a queue of all bombs.
+     */
+    BlockingQueue<Bomb> getBombs();
 
     /**
      * Gets the door.
