@@ -110,6 +110,15 @@ public class Position {
     }
 
     /**
+     * Controls if a {@code Position} is equals to the center of a tile.
+     * @return a boolean that indicates if position is the center of a tile.
+     */
+    public boolean isCentered() {
+        return this.x % SpriteSheet.SPRITE_SIZE_IN_GAME == 0
+                && this.y % SpriteSheet.SPRITE_SIZE_IN_GAME == 0;
+    }
+
+    /**
      * Set position correctly inside game tile. This function sets properly the
      * taken position from the input related to the minimum distance between two
      * game tile.
