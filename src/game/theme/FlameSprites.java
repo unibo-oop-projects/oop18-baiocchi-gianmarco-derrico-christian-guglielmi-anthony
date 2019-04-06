@@ -1,5 +1,8 @@
 package game.theme;
 
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
 import graphics.Sprite;
 import graphics.SpriteSheet;
 
@@ -17,9 +20,9 @@ public class FlameSprites extends AbstractFlameBombSprites {
      */
     public FlameSprites(final SpriteSheet sheet) {
         super();
-        for (int i = 0; i < N_SPRITES; i++) {
-            super.getSprites().add(new Sprite(sheet, i + 1, Y_LOCATION));
-        }
+        IntStream.range(0, N_SPRITES).mapToObj(a -> new Sprite(sheet, a + 1, Y_LOCATION))
+                                     .collect(Collectors.toList())
+                                     .forEach(a -> super.getSprites().add(a));
     }
 
     /**
