@@ -10,7 +10,7 @@ import javax.sound.sampled.UnsupportedAudioFileException;
  */
 public class ThemeImpl implements Theme {
 
-    private final SoundsManager sounds;
+//    private final SoundsManager sounds;
     private final SpritesManager sprites;
 
     /**
@@ -21,7 +21,7 @@ public class ThemeImpl implements Theme {
      * @throws LineUnavailableException : audio line can't be opened because it is unavailable
      */
     public ThemeImpl(final String folder) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-        this.sounds = new SoundsManager(folder);
+//     TODO   this.sounds = new SoundsManager(folder);
         this.sprites = new SpritesManager(folder);
     }
 
@@ -30,7 +30,8 @@ public class ThemeImpl implements Theme {
      */
     @Override
     public SoundsManager getSounds() {
-        return this.sounds;
+//     TODO   return this.sounds;
+        return null;
     }
 
     /**
