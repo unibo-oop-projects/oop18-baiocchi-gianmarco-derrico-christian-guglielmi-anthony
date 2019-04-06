@@ -78,7 +78,6 @@ public class GameEngineImpl extends Thread implements GameEngine {
     }
 
     private void update(final long elapsed) {
-        System.out.println("Elapsed: " + elapsed);
         this.world.update(elapsed);
     }
 
@@ -95,7 +94,6 @@ public class GameEngineImpl extends Thread implements GameEngine {
         } else {
             sleepTime = remainingTime;
         }
-        System.out.println("Delta time: " + deltaTime);
         try {
             Thread.sleep(sleepTime);
         } catch (InterruptedException e) {
