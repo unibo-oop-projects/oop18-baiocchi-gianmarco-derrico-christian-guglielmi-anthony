@@ -41,6 +41,7 @@ public class BalloomEnemy extends AbstractEntity {
     **/
     @Override
     public void update(final long elapsedTime) {
+        this.move(elapsedTime);
     }
 
     /**
@@ -53,7 +54,7 @@ public class BalloomEnemy extends AbstractEntity {
     }
 
     private void clockCommand() {
-        if (this.enemyTimerClock(this.timer)) {
+        if (this.enemyTimerClock(this.timer) && this.getPosition().isCentered()) {
             this.iaInputComponent.generateCommand();
             this.timer = System.currentTimeMillis();
         }
