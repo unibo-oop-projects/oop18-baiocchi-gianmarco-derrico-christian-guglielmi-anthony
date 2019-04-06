@@ -2,21 +2,26 @@ package menu.windows;
 
 import java.awt.BorderLayout;
 import java.awt.Canvas;
-import java.awt.Color;
 import java.awt.FlowLayout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import game.state.PauseState;
+import game.state.StateController;
+import menu.components.AbstractGameButton;
 import menu.components.AbstractGameFrame;
 import menu.components.GameButtonImpl;
+import menu.components.GameFont;
+import menu.components.GameLabelImpl;
 import menu.components.GamePanelImpl;
 
 /**
- * 
+ * This class is the JFrame of running state.
  */
 public class GameRunning extends AbstractGameFrame {
 
@@ -26,7 +31,7 @@ public class GameRunning extends AbstractGameFrame {
     private static final long serialVersionUID = 1L;
     private static final int PANEL_SIZE = 100;
     private final Canvas canvas;
-    private final JButton timer;
+    private final JLabel timer;
     private final List<JButton> pickableObjects;
 
     /**
@@ -37,13 +42,17 @@ public class GameRunning extends AbstractGameFrame {
     public GameRunning(final Canvas canvas, final int nPickableObjects) {
         super();
         this.canvas = canvas;
-        this.timer = new GameButtonImpl("00:00");
+        this.timer = new GameLabelImpl();
+        this.initializeTimer();
         this.pickableObjects = new ArrayList<>(nPickableObjects);
-        IntStream.range(0, nPickableObjects).mapToObj(n -> new GameButtonImpl())
-                                      .peek(b -> {
-                                                     b.setBackground(Color.GRAY);
-                                                 })
-                                      .forEach(b -> this.pickableObjects.add(b));
+        IntStream.range(0, nPickableObjects)
+                 .mapToObj(n -> new GameButtonImpl())
+                 .peek(b -> {
+                     b.setText("P");
+                     b.addActionListener(e -> 
+                             StateController.getGameContext().setNewState(new PauseState()));
+                 })
+                 .forEach(b -> this.pickableObjects.add(b));
         final JPanel northPanel = new GamePanelImpl(new FlowLayout());
         this.drawComponentInPanel(northPanel);
         this.disposeComponent(northPanel);
@@ -57,14 +66,20 @@ public class GameRunning extends AbstractGameFrame {
         this.timer.setText(text);
     }
 
+    /**
+     * This method draws the component on a JPanel.
+     * @param panel : where to draw the components
+     */
     private void drawComponentInPanel(final JPanel panel) {
         panel.add(timer);
-        this.pickableObjects.forEach(b -> {
-                                            panel.add(b);
-                                        });
+        this.pickableObjects.forEach(b -> panel.add(b));
         panel.setSize(super.getWidth(), PANEL_SIZE);
     }
 
+    /**
+     * Disposes the canvas and the panel in the JFrame.
+     * @param panel : the panel to add in JFrame
+     */
     private void disposeComponent(final JPanel panel) {
         super.setLayout(new BorderLayout());
         super.getContentPane().add(panel, BorderLayout.NORTH);
@@ -73,5 +88,14 @@ public class GameRunning extends AbstractGameFrame {
         super.setResizable(false);
         super.setFrameInCenter(this.getWidth(), this.getHeight());
         super.setVisible(true);
+    }
+
+    /**
+     * Initialize timer label.
+     */
+    private void initializeTimer() {
+        this.timer.setText("00:00");
+        this.timer.setFont(new GameFont().getDefaultGameFont());
+        this.timer.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
     }
 }
