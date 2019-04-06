@@ -16,6 +16,8 @@ public class SpritesManager {
     private static final int KEY_X_LOCATION = 3;
     private static final int FLOOR_X_LOCATION = 6;
     private static final int ENEMY_Y_LOCATION = 7;
+    private static final int GHOST_Y_LOCATION = 12;
+    private static final int SMART_ENEMY_LOCATION = 17;
 
     private final Sprite wall;
     private final Sprite breakableWall;
@@ -24,6 +26,8 @@ public class SpritesManager {
     private final DoorSprite door;
     private final PlayerSprites player;
     private final EnemySprites enemy;
+    private final EnemySprites ghost;
+    private final EnemySprites smartEnemy;
     private final BombSprites bomb;
     private final FlameSprites flame;
 
@@ -43,6 +47,8 @@ public class SpritesManager {
         this.enemy = new EnemySprites(sheet, ENEMY_Y_LOCATION);
         this.bomb = new BombSprites(sheet);
         this.flame = new FlameSprites(sheet);
+        this.ghost = new EnemySprites(sheet, GHOST_Y_LOCATION);
+        this.smartEnemy = new EnemySprites(sheet, SMART_ENEMY_LOCATION);
     }
 
     /**
@@ -99,6 +105,22 @@ public class SpritesManager {
      */
     public EnemySprites getEnemySprite() {
         return this.enemy;
+    }
+
+    /**
+     * Ghost sprite getter.
+     * @return any ghost sprites
+     */
+    public EnemySprites getGhost() {
+        return this.ghost;
+    }
+
+    /**
+     * Smart enemy sprite getter.
+     * @return any smart enemy sprites
+     */
+    public EnemySprites getSmartEnemy() {
+        return this.smartEnemy;
     }
 
     /**
