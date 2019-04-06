@@ -1,11 +1,10 @@
 package menu.theme.buttons;
 
 import java.awt.Image;
-
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 
-import game.state.PauseState;
+import game.state.RunningState;
 import game.state.StateController;
 
 /**
@@ -48,7 +47,6 @@ public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        //System.out.println("Chiamata al nuovo gioco col percorso del tema scelto.");
-        StateController.getGameContext().setNewState(new PauseState());
+        StateController.getGameContext().setNewState(new RunningState("/SaintSeiyaTheme"));
     }
 }
