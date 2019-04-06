@@ -22,8 +22,8 @@ import utilities.Position;
 public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
     private static final double MILLISECONDS_TO_SECONDS = 0.001;
-    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
-    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
+    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+    private static final int LOWER_BOUND = 0 + (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
     private final Queue<Command> commandQueue;
     private Position previousPos;
     private Direction direction;
@@ -84,8 +84,8 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     }
 
     private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time) {
-        double deltaX = velocity.getFirst() * time;
-        double deltaY = velocity.getSecond() * time;
+        double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
+        double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
         if (this.previousPos.getX() + deltaX >= UPPER_BOUND) {
             deltaX = UPPER_BOUND - previousPos.getX();
         } else if (this.previousPos.getX() + deltaX <= LOWER_BOUND) {
@@ -118,13 +118,13 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
         double velX = 0;
         double velY = 0;
-        if (elapsedTime > 0) {
-            velX = this.getSpaceX() / (elapsedTime * GameEngineImpl.FPS);
-            velY = this.getSpaceY() / (elapsedTime * GameEngineImpl.FPS);
+        if (time > 0) {
+            velX = spaceX / time;
+            velY = spaceY / time;
         }
         final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time);
-        super.getPosition().setX(this.previousPos.getX() + deltas.getFirst());
-        super.getPosition().setY(this.previousPos.getY() + deltas.getSecond());
+        super.getPosition().setX(super.getPosition().getX() + deltas.getFirst());
+        super.getPosition().setY(super.getPosition().getY() + deltas.getSecond());
     }
 
     /**
@@ -139,6 +139,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      * TO BE MODIFIED.
      * @param cmd : command to be added to command queue.
      */
+    @Override
     public void addCommand(final Command cmd) {
         this.commandQueue.add(cmd);
     }
