@@ -7,6 +7,7 @@ import javax.swing.JPanel;
 
 import menu.buttons.ExitButton;
 import menu.buttons.ResumeButton;
+import menu.components.AbstractGameFrame;
 import menu.components.GameFrameImpl;
 
 /**
@@ -33,6 +34,7 @@ public class GameMenuPause extends GameFrameImpl {
         drawComponentInPanel(centerPanel, new ResumeButton(), DISTANCE_BUTTON);
         this.add(northPanel, BorderLayout.NORTH);
         this.add(centerPanel, BorderLayout.CENTER);
+        this.setFrameInCenter(this.getWidth(), this.getHeight());
 //        super.setVisible(true);
     }
 
