@@ -33,7 +33,7 @@ public class WorldImpl implements World {
     /**
      * 
      */
-    public static final int UPPER_BOUND = 11;
+    public static final int UPPER_BOUND = 12;
     private static final int START_SAFE_ZONE = LOWER_BOUND;
     private static final int END_SAFE_ZONE = 3;
     private static final int N_BREAKABLE_BLOCKS = 10;
