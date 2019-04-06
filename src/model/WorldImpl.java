@@ -83,7 +83,7 @@ public class WorldImpl implements World {
      */
     private void initializeFreePositions() {
         IntStream.range(LOWER_BOUND, FrameSizeUtils.NUM_TILES - 1)
-                 .mapToObj(x -> IntStream.range(1, FrameSizeUtils.NUM_TILES - 1)
+                 .mapToObj(x -> IntStream.range(LOWER_BOUND, FrameSizeUtils.NUM_TILES - 1)
                                          .mapToObj(y -> new Position(y * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      x * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
