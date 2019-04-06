@@ -101,6 +101,14 @@ public class Position {
                 && Math.round(this.getY()) / sprDim == Math.round(other.get().getY()) / sprDim) : false;
     }
 
+    /*
+     * @see java.lang.Object#toString()
+     */
+    @Override
+    public String toString() {
+        return "X(" + this.x + "),Y(" + this.y + ")";
+    }
+
     /**
      * Set position correctly inside game tile. This function sets properly the
      * taken position from the input related to the minimum distance between two
