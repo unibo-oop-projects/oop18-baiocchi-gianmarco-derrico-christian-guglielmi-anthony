@@ -29,7 +29,9 @@ public class GraphImpl implements Graph {
     }
 
     private Vertex createVertex(final Position position) {
-        return this.new Vertex(position);
+        final Vertex node = this.new Vertex();
+        node.setPosition(position);
+        return node;
     }
 
     /**
@@ -110,13 +112,9 @@ public class GraphImpl implements Graph {
 
     private class Vertex {
 
-        private final Position position;
+        private Position position;
         private Vertex previous;
         private Color color;
-
-        public Vertex(final Position position) {
-            this.position = position;
-        }
 
         private void setColor(final Color color) {
             this.color = color;
@@ -132,6 +130,10 @@ public class GraphImpl implements Graph {
 
         private Vertex getPrevious() {
             return this.previous;
+        }
+
+        private void setPosition(final Position position) {
+            this.position = position;
         }
 
         private Position getPosition() {
