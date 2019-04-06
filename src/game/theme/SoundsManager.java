@@ -13,10 +13,10 @@ import sounds.SoundImpl;
  */
 public class SoundsManager {
 
-    private final Sound explosion;
-    private final Sound walking;
-    private final Sound music;
-    private final Sound door;
+    private Sound explosion;
+    private Sound walking;
+    private Sound music;
+    private Sound door;
 
 
     /**
@@ -26,11 +26,15 @@ public class SoundsManager {
      * @throws IOException : problem during input/output
      * @throws LineUnavailableException : audio line can't be opened because it is unavailable
      */
-    public SoundsManager(final String folder) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-        this.explosion = new SoundImpl("/explosion.wav");
-        this.walking = new SoundImpl("/walking.wav");
-        this.music = new SoundImpl(folder + "/music.wav");
-        this.door = new SoundImpl("/door.wav");
+    public SoundsManager(final String folder) {
+        try {
+            this.explosion = new SoundImpl("/explosion.wav");
+            this.walking = new SoundImpl("/running.wav");
+            this.music = new SoundImpl(folder + "/music.wav");
+            this.door = new SoundImpl("/door.wav");
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
+        }
     }
 
     /**

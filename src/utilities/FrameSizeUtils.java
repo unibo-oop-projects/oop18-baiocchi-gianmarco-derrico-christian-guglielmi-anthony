@@ -8,7 +8,8 @@ import java.awt.Toolkit;
  */
 public final class FrameSizeUtils {
 
-    private static final int EDGE_LENGTH = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 2;
+    private static final int EDGE_LENGTH = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 2
+                                         - (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 10);
     /**
      * Gets the number of tiles for any edge.
      */

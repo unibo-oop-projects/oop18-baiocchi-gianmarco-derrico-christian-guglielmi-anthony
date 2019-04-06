@@ -38,7 +38,7 @@ public class MenuMouseListener extends AbstractMouseListener {
     }
 
     /**
-     * {@inheritDoc}
+     * It restore the  button text default color.
      */
     @Override
     public void mouseExited(final MouseEvent e) {
@@ -53,7 +53,11 @@ public class MenuMouseListener extends AbstractMouseListener {
     public void mousePressed(final MouseEvent e) {
     }
 
+    /**
+     * 
+     */
     @Override
     public void mouseReleased(final MouseEvent e) {
+        this.button.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
     }
 }

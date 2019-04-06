@@ -2,15 +2,13 @@ package menu.theme.buttons;
 
 import javax.swing.JFrame;
 
-import game.state.MainMenuState;
-import game.state.StateController;
-import menu.components.AbstractGameButton;
+import menu.buttons.MainMenuButton;
 
 /**
  * It represents a back button to return to the mainmenu from
  * theme menu.
  */
-public class BackButtonImpl extends AbstractGameButton {
+public class BackButtonImpl extends MainMenuButton {
 
     /**
      *
@@ -23,10 +21,7 @@ public class BackButtonImpl extends AbstractGameButton {
      * @param frame to close when the button is pressed
      */
     public BackButtonImpl(final JFrame frame) {
-        super("BACK");
-        this.addActionListener(a -> {
-            StateController.getGameContext().setNewState(new MainMenuState());
-            frame.dispose();
-        });
+        super(frame);
+        this.setText("BACK");
     }
 }

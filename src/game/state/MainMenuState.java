@@ -7,11 +7,19 @@ import menu.windows.GameMenuMain;
  */
 public class MainMenuState implements GameState {
 
+    private final GameMenuMain mainMenu;
+
+    /**
+     * Creates a MainMenuState.
+     */
+    public MainMenuState() {
+        this.mainMenu = new GameMenuMain();
+    }
     /**
      * {@inheritDoc}
      */
     @Override
     public void runState() {
-        new GameMenuMain();
+        this.mainMenu.setVisible(true);
     }
 }

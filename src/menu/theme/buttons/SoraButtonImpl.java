@@ -5,8 +5,7 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 
-import game.state.RunningState;
-import game.state.StateController;
+import main.GameMain;
 
 /**
  * It manages sora button in theme menu and extends AbstractThemeMenuButton.
@@ -47,6 +46,6 @@ public class SoraButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        StateController.getGameContext().setNewState(new RunningState("/KingdomHeartsTheme"));
+        GameMain.GAME_STATE.getGameContext().getRunning("/KingdomHeartsTheme");
     }
 }

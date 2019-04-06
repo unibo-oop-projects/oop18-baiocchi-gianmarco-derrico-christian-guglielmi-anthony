@@ -2,8 +2,7 @@ package menu.buttons;
 
 import javax.swing.JFrame;
 
-import game.state.ChooseThemeState;
-import game.state.StateController;
+import main.GameMain;
 import menu.components.GameButtonImpl;
 
 /**
@@ -29,7 +28,7 @@ public class NewGameButton extends GameButtonImpl {
     public NewGameButton(final JFrame frame) {
         super(START);
         super.addActionListener(l -> {
-            StateController.getGameContext().setNewState(new ChooseThemeState());
+            GameMain.GAME_STATE.getGameContext().getChooseTheme().runState();
             frame.dispose();
         });
     }
