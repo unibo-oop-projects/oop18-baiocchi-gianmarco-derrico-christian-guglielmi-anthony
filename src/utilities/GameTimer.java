@@ -42,9 +42,11 @@ public class GameTimer {
      * The timer will be stopped.
      */
     public void stop() {
-        this.stopped = true;
-        this.startStop = System.currentTimeMillis();
-        this.finalTime = this.startStop;
+        if (!this.stopped) {
+            this.stopped = true;
+            this.startStop = System.currentTimeMillis();
+            this.finalTime = this.startStop;
+        }
     }
 
     /**
