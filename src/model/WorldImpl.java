@@ -19,6 +19,7 @@ import game.engine.GameObjectFactoryImpl;
 import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
+import sounds.Sound;
 import utilities.FrameSizeUtils;
 import utilities.Position;
 
@@ -51,6 +52,7 @@ public class WorldImpl implements World {
     private Optional<PickableObject> key;
     private DynamicObject player;
     private final WorldGraphicComponentImpl graphicComponent;
+    private final Sound music;
 
     /**
      * Constructor.
@@ -65,6 +67,7 @@ public class WorldImpl implements World {
         this.bombs = new ArrayBlockingQueue<>(N_BOMBS);
         this.flames = new HashSet<>();
         this.pickableObjects = new HashSet<>();
+        this.music = theme.getSounds().getMusicSound();
         this.createLevel();
     }
 
@@ -318,6 +321,7 @@ public class WorldImpl implements World {
      */
     @Override
     public void update(final long elapsedTime) {
+        this.music.play();
         this.enemies.forEach(e -> e.update(elapsedTime));
         this.player.update(elapsedTime);
     }
