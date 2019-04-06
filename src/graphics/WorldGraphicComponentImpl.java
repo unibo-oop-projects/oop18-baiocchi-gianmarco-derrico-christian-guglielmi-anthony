@@ -9,7 +9,7 @@ import java.util.stream.IntStream;
 
 import game.theme.Theme;
 import model.World;
-import model.WorldImpl;
+import utilities.FrameSizeUtils;
 import utilities.Position;
 
 /**
@@ -18,7 +18,7 @@ import utilities.Position;
 public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicComponent {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
     private final World world;
@@ -35,13 +35,14 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.world = world;
         this.grassSprite = theme.getSprites().getFloorSprite();
         this.unbreakableBlock = theme.getSprites().getWallSprite();
-        super.setSize((WorldImpl.UPPER_BOUND + 1) * SpriteSheet.SPRITE_SIZE_IN_GAME, 
-                      (WorldImpl.UPPER_BOUND + 1) * SpriteSheet.SPRITE_SIZE_IN_GAME);
+        super.setSize(FrameSizeUtils.NUM_TILES * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                      FrameSizeUtils.NUM_TILES  * SpriteSheet.SPRITE_SIZE_IN_GAME);
     }
 
     /**
      * does the rendering of all game objects that are in world.
      */
+    @Override
     public void render() {
         final BufferStrategy bs = this.getBufferStrategy();
         if (bs == null) {
@@ -75,12 +76,12 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
      * @param g : the component that draws the images
      */
     private void renderGrass(final Graphics2D g) {
-        IntStream.range(WorldImpl.LOWER_BOUND, WorldImpl.UPPER_BOUND)
-                 .mapToObj(x -> IntStream.range(WorldImpl.LOWER_BOUND, WorldImpl.UPPER_BOUND)
-                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+        IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                 .mapToObj(x -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(), 
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
@@ -97,41 +98,41 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
 
     private void leftBound(final Graphics2D g) {
         IntStream.of(0)
-                 .mapToObj(x -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
-                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                 .mapToObj(x -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
     private void rightBound(final Graphics2D g) {
-        IntStream.of(WorldImpl.UPPER_BOUND)
-                 .mapToObj(x -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
-                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+        IntStream.of(FrameSizeUtils.NUM_TILES - 1)
+                 .mapToObj(x -> IntStream.range(0, FrameSizeUtils.NUM_TILES - 1)
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
     private void topBound(final Graphics2D g) {
         IntStream.of(0)
-                 .mapToObj(y -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
-                                         .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                 .mapToObj(y -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                                         .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
     private void lowerBound(final Graphics2D g) {
-        IntStream.of(WorldImpl.UPPER_BOUND)
-                 .mapToObj(y -> IntStream.range(0, WorldImpl.UPPER_BOUND + 1)
-                                         .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+        IntStream.of(FrameSizeUtils.NUM_TILES - 1)
+                 .mapToObj(y -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                                         .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(), 
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
                                          AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 }
