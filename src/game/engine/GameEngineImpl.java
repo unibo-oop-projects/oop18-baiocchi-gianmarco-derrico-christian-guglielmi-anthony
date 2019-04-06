@@ -62,12 +62,12 @@ public class GameEngineImpl extends Thread implements GameEngine {
         long lastFrameTime = System.currentTimeMillis();
         while (running) {
             currentFrameTime = System.currentTimeMillis();
-            elapsed = lastFrameTime - currentFrameTime;
+            elapsed = currentFrameTime - lastFrameTime;
             lastFrameTime = currentFrameTime;
             this.processInput();
             this.update(elapsed);
             this.render();
-            final long dTime = System.currentTimeMillis();
+            final long dTime = System.currentTimeMillis() - currentFrameTime;
             this.waitNextFrame(dTime);
         }
         this.stopLoop();
@@ -80,7 +80,6 @@ public class GameEngineImpl extends Thread implements GameEngine {
     private void update(final long elapsed) {
         System.out.println("Elapsed: " + elapsed);
         this.world.update(elapsed);
-        //TODO
     }
 
     private void render() {
@@ -96,6 +95,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
         } else {
             sleepTime = remainingTime;
         }
+        System.out.println("Delta time: " + deltaTime);
         try {
             Thread.sleep(sleepTime);
         } catch (InterruptedException e) {
