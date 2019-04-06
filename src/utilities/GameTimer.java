@@ -50,6 +50,14 @@ public class GameTimer {
     }
 
     /**
+     * Gets the state of the timer.
+     * @return true if the timer is stopped, otherwise false
+     */
+    public boolean isStopped() {
+        return this.stopped;
+    }
+
+    /**
      * Getter for the elapsed time in milliseconds format.
      * @return elapsed milliseconds
      */
