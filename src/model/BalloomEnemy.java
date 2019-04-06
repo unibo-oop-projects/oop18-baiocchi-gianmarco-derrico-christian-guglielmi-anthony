@@ -2,6 +2,9 @@ package model;
 
 import java.awt.Graphics2D;
 
+import game.theme.EnemySprites;
+import graphics.DynamicEntityGraphicsComponent;
+import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.IaBalloomComponent;
 import utilities.Position;
@@ -16,6 +19,7 @@ public class BalloomEnemy extends AbstractEntity {
 
     private static final int MILLISECONDS_BETWEEN_COMMAND = 1000;
     private final EnemyInputComponent iaInputComponent;
+    private final GraphicsComponent gfxEnemyComponent;
     private long timer;
 
     /**
@@ -23,10 +27,12 @@ public class BalloomEnemy extends AbstractEntity {
     * @param position : balloom enemy initial position.
     * @param solid : says if balloom is solid or not.
     * @param breakable : says if balloom is breakable or not.
+    * @param sprites : all Balloom Enemy Sprites.
     */
-    public BalloomEnemy(final Position position, final boolean solid, final boolean breakable) {
+    public BalloomEnemy(final Position position, final boolean solid, final boolean breakable, final EnemySprites sprites) {
         super(position, solid, breakable);
         this.iaInputComponent = new IaBalloomComponent(this);
+        this.gfxEnemyComponent = new DynamicEntityGraphicsComponent(this, sprites);
         this.timer = System.currentTimeMillis();
     }
 
@@ -58,8 +64,7 @@ public class BalloomEnemy extends AbstractEntity {
      */
     @Override
     public void render(final Graphics2D g) {
-        // TODO Auto-generated method stub
-
+        this.gfxEnemyComponent.render(g);
     }
 
     private boolean enemyTimerClock(final long time) {

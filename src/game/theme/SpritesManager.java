@@ -16,8 +16,8 @@ public class SpritesManager {
     private static final int KEY_X_LOCATION = 3;
     private static final int FLOOR_X_LOCATION = 6;
     private static final int ENEMY_Y_LOCATION = 7;
-    private static final int GHOST_Y_LOCATION = 12;
-    private static final int SMART_ENEMY_LOCATION = 17;
+    private static final int GHOST_Y_LOCATION = 13;
+    private static final int SMART_ENEMY_LOCATION = 18;
 
     private final Sprite wall;
     private final Sprite breakableWall;

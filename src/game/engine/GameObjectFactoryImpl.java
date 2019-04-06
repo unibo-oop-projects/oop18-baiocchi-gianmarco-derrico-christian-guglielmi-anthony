@@ -36,7 +36,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public BalloomEnemy createBalloomEnemy(final Position position) {
-        return new BalloomEnemy(position, true, true);
+        return new BalloomEnemy(position, true, true, this.theme.getSprites().getEnemySprite());
     }
 
     /**
