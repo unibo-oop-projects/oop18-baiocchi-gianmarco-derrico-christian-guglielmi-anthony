@@ -74,7 +74,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     }
 
     private void processInput() {
-        //TODO /*this.world.processInput();
+        this.world.processInput();
     }
 
     private void update(final long elapsed) {

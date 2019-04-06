@@ -56,15 +56,12 @@ public class WorldImpl implements World {
      * @param theme : the theme of the sprites
      */
     public WorldImpl(final Theme theme) {
-        /**
-         * TODO possibile problema con i TreeSet poichè non hanno un comparatore
-         */
         this.factory = new GameObjectFactoryImpl(theme);
         this.graphicComponent = new WorldGraphicComponentImpl(this, theme);
         this.blocks = new HashSet<>();
         this.freeTiles = new HashSet<>();
         this.enemies = new HashSet<>();
-        this.bombs = new ArrayBlockingQueue<Bomb>(N_BOMBS);
+        this.bombs = new ArrayBlockingQueue<>(N_BOMBS);
         this.flames = new HashSet<>();
         this.pickableObjects = new HashSet<>();
         this.createLevel();
@@ -85,9 +82,9 @@ public class WorldImpl implements World {
      */
     private void initializeFreePositions() {
         IntStream.range(LOWER_BOUND, UPPER_BOUND)
-                 .mapToObj(n -> IntStream.range(LOWER_BOUND, UPPER_BOUND)
-                                         .mapToObj(m -> new Position(m * SpriteSheet.SPRITE_SIZE_IN_GAME, 
-                                                 n * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                 .mapToObj(x -> IntStream.range(LOWER_BOUND, UPPER_BOUND)
+                                         .mapToObj(y -> new Position(y * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                     x * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
                  .forEach(s -> this.freeTiles.addAll(s));
     }
@@ -97,11 +94,11 @@ public class WorldImpl implements World {
      */
     private void initializeUnbreakableBlocks() {
         final Set<Block> unbreakableBlocks = this.getFreePosition().stream()
-                                                                  .filter(p ->
-                                                                         (p.getX() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0 
-                                                                          && (p.getY() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0)
-                                                                  .map(p -> this.factory.createUnbreakableBlock(p))
-                                                                  .collect(Collectors.toSet());
+                                                                   .filter(p ->
+                                                                          (p.getX() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0 
+                                                                           && (p.getY() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0)
+                                                                   .map(p -> this.factory.createUnbreakableBlock(p))
+                                                                   .collect(Collectors.toSet());
         this.blocks.addAll(unbreakableBlocks);
         this.freeTiles.removeAll(unbreakableBlocks.stream()
                                                   .map(b -> b.getPosition())
@@ -114,14 +111,20 @@ public class WorldImpl implements World {
     private void initializeBreakableBlocks() {
         final Random r = new Random();
         final Set<Block> breakableBlocks = IntStream.range(0, N_BREAKABLE_BLOCKS)
-                                                    .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
-                                                    .map(i -> this.factory.createBreakableBlock(this.freeTiles.stream()
-                                                                                                         .filter(p -> 
-                                                                                                             !this.getSafeZone().stream()
-                                                                                                             .filter(q -> q.compareTo(p))
-                                                                                                         .findFirst().isPresent())
-                                                                                                         .collect(Collectors.toList())
-                                                                                                         .get(i)))
+                                                    .mapToObj(i -> r.nextInt(this.freeTiles.size() 
+                                                                    - this.getSafeZone().size()))
+                                                    .map(i -> this.factory.createBreakableBlock(
+                                                                            this.freeTiles.stream()
+                                                                                          .filter(p -> 
+                                                                                              !this.getSafeZone()
+                                                                                                   .stream()
+                                                                                                   .filter(q -> 
+                                                                                                           q.compareTo(p))
+                                                                                                   .findFirst()
+                                                                                                   .isPresent())
+                                                                                                   .collect(
+                                                                                                       Collectors.toList())
+                                                                                                   .get(i)))
                                                     .collect(Collectors.toSet());
         this.blocks.addAll(breakableBlocks);
         this.freeTiles.removeAll(breakableBlocks.stream()
@@ -150,10 +153,11 @@ public class WorldImpl implements World {
         final List<Position> freeBreakableBlocks = this.getBlocks().stream()
                                                                    .filter(b -> b.isBreakable())
                                                                    .map(b -> b.getPosition())
-                                                                   .filter(p -> !this.pickableObjects.stream()
-                                                                                                    .map(o -> o.getPosition())
-                                                                                                    .filter(o -> o.compareTo(p))
-                                                                                                    .findAny().isPresent())
+                                                                   .filter(p -> 
+                                                                           !this.pickableObjects.stream()
+                                                                                           .map(o -> o.getPosition())
+                                                                                           .filter(o -> o.compareTo(p))
+                                                                                           .findAny().isPresent())
                                                                    .collect(Collectors.toList());
         this.door = this.factory.createDoor(freeBreakableBlocks.get(r.nextInt(freeBreakableBlocks.size())));
     }
@@ -162,8 +166,9 @@ public class WorldImpl implements World {
      * Initialization of the player.
      */
     private void initializePlayer() {
-        this.player = this.factory.createPlayer(new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME, 
-                                                             START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME));
+        this.player = this.factory.createPlayer(
+                                    new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                 START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME));
     }
 
     /**
@@ -192,9 +197,10 @@ public class WorldImpl implements World {
     private Set<Position> getSafeZone() {
         final Set<Position> safeZone = new HashSet<>();
         IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
-                        .mapToObj(n -> IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
-                                                .mapToObj(m -> new Position(n * SpriteSheet.SPRITE_SIZE_IN_GAME, 
-                                                                            m * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                        .mapToObj(x -> IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
+                                                .mapToObj(y -> 
+                                                          new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                       y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                                 .collect(Collectors.toSet()))
                         .forEach(s -> safeZone.addAll(s));
         return safeZone;
@@ -336,6 +342,15 @@ public class WorldImpl implements World {
     @Override
     public void addFlames(final Set<Flame> flames) {
         this.flames.addAll(flames);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void processInput() {
+        this.player.processInput();
+        this.enemies.forEach(e -> e.processInput());
     }
 
 }

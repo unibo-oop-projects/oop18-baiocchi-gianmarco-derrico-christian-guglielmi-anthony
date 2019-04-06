@@ -24,6 +24,11 @@ public interface World {
     void render();
 
     /**
+     * Does the process input of any alive object.
+     */
+    void processInput();
+
+    /**
      * Gets the positions of free tiles.
      * @return free tiles' positions
      */
