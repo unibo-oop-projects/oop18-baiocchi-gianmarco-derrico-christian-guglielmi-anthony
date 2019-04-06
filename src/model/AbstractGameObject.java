@@ -29,7 +29,7 @@ public abstract class AbstractGameObject implements GameObject {
      */
     @Override
     public Position getPosition() {
-        return new Position(this.position);
+        return this.position;
     }
 
     /**
