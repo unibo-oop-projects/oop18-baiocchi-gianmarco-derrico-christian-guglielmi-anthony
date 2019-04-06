@@ -51,7 +51,6 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
         super.pack();
         super.setResizable(false);
         super.setFrameInCenter(this.getWidth(), this.getHeight());
-        super.setVisible(true);
     }
 
     /**

@@ -11,8 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import game.state.PauseState;
-import game.state.StateController;
+import main.GameMain;
 import menu.components.AbstractGameButton;
 import menu.components.AbstractGameFrame;
 import menu.components.GameButtonImpl;
@@ -49,8 +48,7 @@ public class GameRunning extends AbstractGameFrame {
                  .mapToObj(n -> new GameButtonImpl())
                  .peek(b -> {
                      b.setText("P");
-                     b.addActionListener(e -> 
-                             StateController.getGameContext().setNewState(new PauseState()));
+                     b.addActionListener(e -> GameMain.GAME_STATE.getGameContext().getPause());
                  })
                  .forEach(b -> this.pickableObjects.add(b));
         final JPanel northPanel = new GamePanelImpl(new FlowLayout());

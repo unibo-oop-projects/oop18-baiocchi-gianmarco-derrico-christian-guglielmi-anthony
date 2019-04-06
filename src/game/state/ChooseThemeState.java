@@ -7,11 +7,21 @@ import menu.windows.ThemeMenu;
  */
 public class ChooseThemeState implements GameState {
 
+    private final ThemeMenu themeMenu;
+
+    /**
+     * 
+     */
+    public ChooseThemeState() {
+        super();
+        this.themeMenu = new ThemeMenu();
+    }
+
     /**
      * {@inheritDoc}
      */
     @Override
     public void runState() {
-        new ThemeMenu();
+        this.themeMenu.setVisible(true);
     }
 }

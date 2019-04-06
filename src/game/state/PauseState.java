@@ -1,7 +1,5 @@
 package game.state;
 
-import java.awt.BorderLayout;
-
 import menu.windows.GameMenuPause;
 
 /**
@@ -9,12 +7,21 @@ import menu.windows.GameMenuPause;
  */
 public class PauseState implements GameState {
 
+    private final GameMenuPause menuPause;
+
+    /**
+     * Creates a PauseState.
+     */
+    public PauseState() {
+        this.menuPause = new GameMenuPause();
+    }
+
     /**
      * {@inheritDoc}.
      */
     @Override
     public void runState() {
-        new GameMenuPause(new BorderLayout());
+        this.menuPause.setVisible(true);
     }
 
 }

@@ -60,7 +60,7 @@ public class GameMenuMain extends AbstractGameFrame {
         super.pack();
         super.setResizable(false);
         super.setFrameInCenter(this.getWidth(), this.getHeight());
-        super.setVisible(true);
+//        super.setVisible(true);
     }
 
     private JFrame getFrame() {

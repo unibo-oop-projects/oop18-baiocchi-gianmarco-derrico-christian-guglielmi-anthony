@@ -2,7 +2,6 @@ package menu.windows;
 
 import java.awt.BorderLayout;
 import java.awt.GridBagLayout;
-import java.awt.LayoutManager;
 
 import javax.swing.JPanel;
 
@@ -24,10 +23,9 @@ public class GameMenuPause extends GameFrameImpl {
 
     /**
      * Builds the Pause frame.
-     * @param lm : frame layout.
      */
-    public GameMenuPause(final LayoutManager lm) {
-        super(lm);
+    public GameMenuPause() {
+        super(new BorderLayout());
         final JPanel northPanel = new GamePausePanel(new GridBagLayout());
         final JPanel centerPanel = new GamePausePanel(new GridBagLayout());
         northPanel.add(new PauseMenuLabel());
@@ -35,7 +33,7 @@ public class GameMenuPause extends GameFrameImpl {
         drawComponentInPanel(centerPanel, new ResumeButton(), DISTANCE_BUTTON);
         this.add(northPanel, BorderLayout.NORTH);
         this.add(centerPanel, BorderLayout.CENTER);
-        super.setVisible(true);
+//        super.setVisible(true);
     }
 
 }

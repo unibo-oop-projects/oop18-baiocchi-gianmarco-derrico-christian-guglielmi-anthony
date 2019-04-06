@@ -7,12 +7,22 @@ import menu.windows.GameMenuWinning;
  */
 public class WinningState implements GameState {
 
+    private final GameMenuWinning menuWinning;
+
+    /**
+     * Creates a WinningState.
+     */
+    public WinningState() {
+        this.menuWinning = new GameMenuWinning();
+    }
+
     /**
      * {@inheritDoc}
      */
     @Override
     public void runState() {
-        new GameMenuWinning();
+        this.menuWinning.validate();
+        this.menuWinning.setVisible(true);
     }
 
 }

@@ -2,7 +2,7 @@ package menu.buttons;
 
 import javax.swing.JFrame;
 
-import game.state.MainMenuState;
+import main.GameMain;
 import menu.components.GameButtonImpl;
 
 /**
@@ -27,7 +27,7 @@ public class MainMenuButton extends GameButtonImpl {
     public MainMenuButton(final JFrame frame) {
         super(MAIN_MENU);
         super.addActionListener(l -> {
-            game.state.StateController.getGameContext().setNewState(new MainMenuState());
+            GameMain.GAME_STATE.getGameContext().getMainMenu().runState();
             frame.dispose();
         });
     }
