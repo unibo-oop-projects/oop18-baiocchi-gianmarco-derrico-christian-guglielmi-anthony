@@ -1,16 +1,17 @@
 package menu.windows;
 
+import java.awt.Color;
+
 import javax.swing.JLabel;
 
-import menu.components.AbstractGameButton;
-import menu.components.AbstractGameLabel;
 import menu.components.GameFont;
+import menu.components.GameLabelImpl;
 
 /**
  * This models the label shown in the {@link GamePausePanel}.
  *
  */
-public class PauseMenuLabel extends AbstractGameLabel {
+public class PauseMenuLabel extends GameLabelImpl {
 
     /**
      *
@@ -24,7 +25,7 @@ public class PauseMenuLabel extends AbstractGameLabel {
         super();
         final GameFont font = new GameFont();
         super.setText("PAUSE");
-        super.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
+        this.setForeground(Color.black);
         super.setFont(font.getDefaultGameFont());
         super.setHorizontalAlignment(JLabel.CENTER);
     }
