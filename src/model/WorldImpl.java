@@ -41,7 +41,8 @@ public class WorldImpl implements World {
     public static final int UPPER_BOUND = 12;
     private static final int START_SAFE_ZONE = LOWER_BOUND;
     private static final int END_SAFE_ZONE = 3;
-    private static final int MIN_BREAKABLE_BLOCKS = 10;
+    private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 4;
+    private static final int MIN_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
     private static final int N_ENEMIES = 5;
     private static final int N_BOMBS = 5;
     private final Theme theme;
@@ -119,23 +120,21 @@ public class WorldImpl implements World {
      */
     private void initializeBreakableBlocks() {
         final Random r = new Random();
-        final int nBreakableBlocks = r.nextInt(this.getFreePosition().size() - this.getSafeZone().size() 
-                                                - MIN_BREAKABLE_BLOCKS) + MIN_BREAKABLE_BLOCKS;
+        final int nBreakableBlocks = r.nextInt(MAX_BREAKABLE_BLOCKS - MIN_BREAKABLE_BLOCKS) + MIN_BREAKABLE_BLOCKS;
         final Set<Block> breakableBlocks = IntStream.range(0, nBreakableBlocks)
                                                     .mapToObj(i -> r.nextInt(this.freeTiles.size()
                                                                     - this.getSafeZone().size()))
                                                     .map(i -> this.factory.createBreakableBlock(
-                                                                            this.freeTiles.stream()
-                                                                                          .filter(p ->
-                                                                                              !this.getSafeZone()
-                                                                                                   .stream()
-                                                                                                   .filter(q ->
-                                                                                                           q.compareTo(p))
-                                                                                                   .findFirst()
-                                                                                                   .isPresent())
-                                                                                                   .collect(
-                                                                                                       Collectors.toList())
-                                                                                                   .get(i)))
+                                                                   this.freeTiles.stream()
+                                                                                 .filter(p ->
+                                                                                         !this.getSafeZone()
+                                                                                              .stream()
+                                                                                              .filter(q ->
+                                                                                                      q.compareTo(p))
+                                                                                              .findFirst()
+                                                                                              .isPresent())
+                                                                                 .collect(Collectors.toList())
+                                                                                 .get(i)))
                                                     .collect(Collectors.toSet());
         this.blocks.addAll(breakableBlocks);
         this.freeTiles.removeAll(breakableBlocks.stream()
