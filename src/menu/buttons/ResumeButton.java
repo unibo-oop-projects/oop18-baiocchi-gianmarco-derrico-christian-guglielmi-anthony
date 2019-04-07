@@ -16,6 +16,7 @@ public class ResumeButton extends AbstractGameButton {
 
     /**
      * Builds Resume button.
+     * @param frame : frame where button is set on.
      */
     public ResumeButton(final JFrame frame) {
         super("RESUME");
