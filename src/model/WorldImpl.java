@@ -76,7 +76,6 @@ public class WorldImpl implements World {
         this.pickableObjects = new HashSet<>();
         this.music = this.theme.getSounds().getMusicSound();
         this.createLevel();
-        this.graphicComponent.addKeyListener(new KeyInput(this.player));
     }
 
     private void createLevel() {
@@ -87,6 +86,7 @@ public class WorldImpl implements World {
         this.initializeDoor();
         this.initializePlayer();
         this.initilizeEnemies();
+        this.graphicComponent.addKeyListener(new KeyInput(this.player));
     }
 
     /**
