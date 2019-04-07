@@ -25,7 +25,7 @@ import menu.components.GamePanelImpl;
 public class GameRunning extends AbstractGameFrame {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
     private static final int PANEL_SIZE = 100;
@@ -48,7 +48,10 @@ public class GameRunning extends AbstractGameFrame {
                  .mapToObj(n -> new GameButtonImpl())
                  .peek(b -> {
                      b.setText("P");
-                     b.addActionListener(e -> GameMain.GAME_STATE.getGameContext().getPause());
+                     b.addActionListener(e -> {
+                         GameMain.GAME_STATE.getGameContext().getPause();
+                         this.setEnabled(false);
+                     });
                  })
                  .forEach(b -> this.pickableObjects.add(b));
         final JPanel northPanel = new GamePanelImpl(new FlowLayout());
