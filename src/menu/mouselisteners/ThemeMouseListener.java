@@ -34,7 +34,6 @@ public class ThemeMouseListener extends AbstractMouseListener {
      */
     @Override
     public void mouseEntered(final MouseEvent e) {
-        super.playSound();
         this.button.setIcon(this.selectionImage);
     }
 
