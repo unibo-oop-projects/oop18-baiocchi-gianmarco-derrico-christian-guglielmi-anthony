@@ -19,6 +19,7 @@ import game.engine.GameObjectFactoryImpl;
 import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
+import input.KeyInput;
 import physics.Direction;
 import sounds.Sound;
 import utilities.FrameSizeUtils;
@@ -55,7 +56,7 @@ public class WorldImpl implements World {
     private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
-    private DynamicObject player;
+    private Player player;
     private final WorldGraphicComponentImpl graphicComponent;
     private final Sound music;
 
@@ -75,6 +76,7 @@ public class WorldImpl implements World {
         this.pickableObjects = new HashSet<>();
         this.music = this.theme.getSounds().getMusicSound();
         this.createLevel();
+        this.graphicComponent.addKeyListener(new KeyInput(this.player));
     }
 
     private void createLevel() {
@@ -273,7 +275,7 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public DynamicObject getPlayer() {
+    public Player getPlayer() {
         return this.player;
     }
 
@@ -327,22 +329,22 @@ public class WorldImpl implements World {
                                         graph.addNode(p);
                                         this.freeTiles.stream()
                                                       .filter(q -> !q.compareTo(p))
-                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                                   p.getX()) == 0)
                                                       .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
                                         this.freeTiles.stream()
                                                        .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                                    p.getX()) == 0)
                                                        .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
                                         this.freeTiles.stream()
                                                        .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                                    p.getY()) == 0)
                                                        .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
                                         this.freeTiles.stream()
                                                        .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                                    p.getY()) == 0)
                                                        .forEach(q -> graph.addEdge(p, q, Direction.UP));
         });

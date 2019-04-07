@@ -10,7 +10,7 @@ import utilities.Graph;
 import utilities.Position;
 
 /**
- * 
+ *
  */
 public interface World {
 
@@ -64,7 +64,7 @@ public interface World {
      * Gets the player.
      * @return the player
      */
-    DynamicObject getPlayer();
+    Player getPlayer();
 
     /**
      * Gets all bombs in game.
