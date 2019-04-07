@@ -16,6 +16,7 @@ public class Player extends AbstractEntity {
     private final PlayerInputComponent input;
     private final GraphicsComponent gfx;
     //private final PlayerPhysicsComponent physics;
+    private final World world;
 
     /**
      * Constructor.
@@ -24,25 +25,19 @@ public class Player extends AbstractEntity {
      * @param breakable : set if it's breakable or not
      * @param sprites : object that contains every player's srptie
      */
-    public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites) {
+    public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites, final World world) {
         super(position, solid, breakable);
         this.input = new PlayerInputComponent(this);
         this.gfx = new DynamicEntityGraphicsComponent(this, sprites);
+        this.world = world;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void processInput() {
-        if (!super.getCommandQueue().isEmpty()) {
-            super.getCommandQueue().stream().findFirst().get().execute();
-        }
-    }
-
-    @Override
     public void update(final long elapsedTime) {
-        // TODO
+        this.move(elapsedTime);
     }
 
     /**
@@ -58,5 +53,13 @@ public class Player extends AbstractEntity {
      */
     public PlayerInputComponent getInput() {
         return this.input;
+    }
+
+    /**
+     * Gets the world reference.
+     * @return world reference
+     */
+    public World getWorld() {
+        return this.world;
     }
 }
