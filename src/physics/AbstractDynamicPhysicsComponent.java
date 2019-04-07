@@ -30,19 +30,14 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
     @Override
     public void checkWallsCollisions(final Set<AbstractStillObject> walls) {
         walls.forEach(wall -> {
-//            HO MESSO I PRINTLN SOLO PER TOGLIERE I WARNINGS!
             if (wall.getBounds().intersects(this.getTopBound())) {
-                System.out.println();
-                //TODO
+                super.object.getPosition().setY(wall.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getLowerBound())) {
-                System.out.println();
-                //TODO
+                super.object.getPosition().setY(wall.getPosition().getY() - SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getRightBound())) {
-                System.out.println();
-                //TODO
+                super.object.getPosition().setX(wall.getPosition().getX() - SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getLeftBound())) {
-                System.out.println();
-                //TODO
+                super.object.getPosition().setX(wall.getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME);
             }
         });
     }
