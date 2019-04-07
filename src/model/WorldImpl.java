@@ -179,7 +179,7 @@ public class WorldImpl implements World {
     private void initializePlayer() {
         this.player = this.factory.createPlayer(
                                     new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                 START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME));
+                                                 START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME), this);
     }
 
     /**
@@ -200,7 +200,7 @@ public class WorldImpl implements World {
                                                                                                            .filter(q -> q.compareTo(p))
                                                                                                            .findFirst().isPresent())
                                                                                              .collect(Collectors.toList())
-                                                                                             .get(i)))
+                                                                                             .get(i), this))
                                                           .collect(Collectors.toSet());
         this.enemies.addAll(ballomEnemies);
     }

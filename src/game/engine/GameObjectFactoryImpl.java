@@ -6,6 +6,7 @@ import model.Block;
 import model.Door;
 import model.PickableObject;
 import model.Player;
+import model.World;
 import utilities.Position;
 
 /**
@@ -27,7 +28,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      * {@inheritDoc}
      */
     @Override
-    public Player createPlayer(final Position position) {
+    public Player createPlayer(final Position position, final World world) {
         return new Player(position, true, true, this.theme.getSprites().getPlayerSprite());
     }
 
@@ -35,7 +36,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      * {@inheritDoc}
      */
     @Override
-    public BalloomEnemy createBalloomEnemy(final Position position) {
+    public BalloomEnemy createBalloomEnemy(final Position position, final World world) {
         return new BalloomEnemy(position, true, true, this.theme.getSprites().getEnemySprite());
     }
 
