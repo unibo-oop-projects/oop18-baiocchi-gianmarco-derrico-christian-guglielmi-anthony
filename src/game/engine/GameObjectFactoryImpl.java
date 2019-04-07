@@ -29,7 +29,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public Player createPlayer(final Position position, final World world) {
-        return new Player(position, true, true, this.theme.getSprites().getPlayerSprite());
+        return new Player(position, true, true, this.theme.getSprites().getPlayerSprite(), world);
     }
 
     /**
