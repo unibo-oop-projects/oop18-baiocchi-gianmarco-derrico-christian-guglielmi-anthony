@@ -9,6 +9,7 @@ import javax.swing.JPanel;
 
 import menu.buttons.ExitButton;
 import menu.buttons.ResumeButton;
+import menu.components.AbstractGameFrame;
 import menu.components.GameFrameImpl;
 
 /**
