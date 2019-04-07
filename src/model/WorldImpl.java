@@ -19,8 +19,11 @@ import game.engine.GameObjectFactoryImpl;
 import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
+import physics.Direction;
 import sounds.Sound;
 import utilities.FrameSizeUtils;
+import utilities.Graph;
+import utilities.GraphImpl;
 import utilities.Position;
 
 /**
@@ -315,6 +318,37 @@ public class WorldImpl implements World {
         return this.graphicComponent;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Graph getFreePositionsGraph() {
+        final Graph graph = new GraphImpl();
+        this.freeTiles.forEach(p -> {
+                                        graph.addNode(p);
+                                        this.freeTiles.stream()
+                                                      .filter(q -> !q.compareTo(p))
+                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                                  p.getX()) == 0)
+                                                      .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
+                                        this.freeTiles.stream()
+                                                       .filter(q -> !q.compareTo(p))
+                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                                   p.getX()) == 0)
+                                                       .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
+                                        this.freeTiles.stream()
+                                                       .filter(q -> !q.compareTo(p))
+                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                                   p.getY()) == 0)
+                                                       .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
+                                        this.freeTiles.stream()
+                                                       .filter(q -> !q.compareTo(p))
+                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                                                   p.getY()) == 0)
+                                                       .forEach(q -> graph.addEdge(p, q, Direction.UP));
+        });
+        return graph;
+    }
     /**
      * {@inheritDoc}
      */

@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import game.theme.Theme;
+import utilities.Graph;
 import utilities.Position;
 
 /**
@@ -94,6 +95,12 @@ public interface World {
      * @return all flames
      */
     Set<Flame> getFlames();
+
+    /**
+     * Gets the graph that has been built by the free positions.
+     * @return free positions graph
+     */
+    Graph getFreePositionsGraph();
 
     /**
      * Adds a bomb in the world.
