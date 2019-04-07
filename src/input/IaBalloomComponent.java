@@ -16,7 +16,7 @@ import physics.Direction;
  */
 public class IaBalloomComponent extends AbstractInputComponent implements EnemyInputComponent {
 
-    private static final int TILES_PER_SECONDS = 3;
+    private static final int TILES_PER_SECONDS = 2;
     private final List<Direction> directions;
     private int difficultyLvl = 1;
     private final double pixelToSeconds;
