@@ -41,6 +41,7 @@ public class WorldImpl implements World {
     private static final int N_BREAKABLE_BLOCKS = 60;
     private static final int N_ENEMIES = 5;
     private static final int N_BOMBS = 5;
+    private final Theme theme;
     private final GameObjectFactory factory;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
@@ -59,15 +60,16 @@ public class WorldImpl implements World {
      * @param theme : the theme of the sprites
      */
     public WorldImpl(final Theme theme) {
-        this.factory = new GameObjectFactoryImpl(theme);
-        this.graphicComponent = new WorldGraphicComponentImpl(this, theme);
+        this.theme = theme;
+        this.factory = new GameObjectFactoryImpl(this.theme);
+        this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
         this.blocks = new HashSet<>();
         this.freeTiles = new HashSet<>();
         this.enemies = new HashSet<>();
         this.bombs = new ArrayBlockingQueue<>(N_BOMBS);
         this.flames = new HashSet<>();
         this.pickableObjects = new HashSet<>();
-        this.music = theme.getSounds().getMusicSound();
+        this.music = this.theme.getSounds().getMusicSound();
         this.createLevel();
     }
 
@@ -208,6 +210,14 @@ public class WorldImpl implements World {
                                                 .collect(Collectors.toSet()))
                         .forEach(s -> safeZone.addAll(s));
         return safeZone;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Theme getTheme() {
+        return this.theme;
     }
 
     /**

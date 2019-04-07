@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 
+import game.theme.Theme;
 import utilities.Position;
 
 /**
@@ -27,6 +28,12 @@ public interface World {
      * Does the process input of any alive object.
      */
     void processInput();
+
+    /**
+     * Gets the current theme of the world.
+     * @return the world's theme
+     */
+    Theme getTheme();
 
     /**
      * Gets the positions of free tiles.
