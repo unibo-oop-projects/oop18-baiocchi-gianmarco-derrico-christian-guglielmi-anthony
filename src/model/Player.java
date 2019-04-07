@@ -24,6 +24,7 @@ public class Player extends AbstractEntity {
      * @param solid : set if it's solid or not
      * @param breakable : set if it's breakable or not
      * @param sprites : object that contains every player's srptie
+     * @param world : world reference
      */
     public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites, final World world) {
         super(position, solid, breakable);
