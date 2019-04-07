@@ -1,5 +1,7 @@
 package menu.buttons;
 
+import javax.swing.JFrame;
+
 import menu.components.AbstractGameButton;
 
 /**
@@ -15,11 +17,10 @@ public class ResumeButton extends AbstractGameButton {
     /**
      * Builds Resume button.
      */
-    public ResumeButton() {
+    public ResumeButton(final JFrame frame) {
         super("RESUME");
         this.addActionListener((a) -> {
-            System.out.println("Resume");
-            System.exit(0);
+            frame.setVisible(false);
         });
     }
 
