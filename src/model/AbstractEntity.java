@@ -23,7 +23,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
 
     private static final double MILLISECONDS_TO_SECONDS = 0.001;
     private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
-    private static final int LOWER_BOUND = 0 + (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private final Queue<Command> commandQueue;
     private Position previousPos;
     private Direction direction;
