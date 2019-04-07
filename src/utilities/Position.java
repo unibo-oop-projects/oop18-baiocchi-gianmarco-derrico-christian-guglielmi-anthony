@@ -114,8 +114,8 @@ public class Position {
      * @return a boolean that indicates if position is the center of a tile.
      */
     public boolean isCentered() {
-        return this.x % SpriteSheet.SPRITE_SIZE_IN_GAME == 0
-                && this.y % SpriteSheet.SPRITE_SIZE_IN_GAME == 0;
+        return Math.round(this.x % SpriteSheet.SPRITE_SIZE_IN_GAME) == 0
+                && Math.round(this.y % SpriteSheet.SPRITE_SIZE_IN_GAME) == 0;
     }
 
     /**
