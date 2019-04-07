@@ -5,6 +5,8 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 
+import game.theme.Theme;
+import utilities.Graph;
 import utilities.Position;
 
 /**
@@ -27,6 +29,12 @@ public interface World {
      * Does the process input of any alive object.
      */
     void processInput();
+
+    /**
+     * Gets the current theme of the world.
+     * @return the world's theme
+     */
+    Theme getTheme();
 
     /**
      * Gets the positions of free tiles.
@@ -87,6 +95,12 @@ public interface World {
      * @return all flames
      */
     Set<Flame> getFlames();
+
+    /**
+     * Gets the graph that has been built by the free positions.
+     * @return free positions graph
+     */
+    Graph getFreePositionsGraph();
 
     /**
      * Adds a bomb in the world.

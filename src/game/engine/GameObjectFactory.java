@@ -5,6 +5,7 @@ import model.Block;
 import model.Door;
 import model.PickableObject;
 import model.Player;
+import model.World;
 import utilities.Position;
 
 /**
@@ -15,16 +16,18 @@ public interface GameObjectFactory {
     /**
      * Create the player.
      * @param position : player's position.
+     * @param world : the world where to add the player
      * @return a new player
      */
-    Player createPlayer(Position position);
+    Player createPlayer(Position position, World world);
 
     /**
      * Create a BalloomEnemy.
      * @param position : enemy's position
+     * @param world : the world where to add the balloom enemy
      * @return a new BalloomEnemy
      */
-    BalloomEnemy createBalloomEnemy(Position position);
+    BalloomEnemy createBalloomEnemy(Position position, World world);
 
     /**
      * Create an unbreakable block.
