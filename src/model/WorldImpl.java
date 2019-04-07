@@ -38,7 +38,7 @@ public class WorldImpl implements World {
     public static final int UPPER_BOUND = 12;
     private static final int START_SAFE_ZONE = LOWER_BOUND;
     private static final int END_SAFE_ZONE = 3;
-    private static final int N_BREAKABLE_BLOCKS = 60;
+    private static final int MIN_BREAKABLE_BLOCKS = 10;
     private static final int N_ENEMIES = 5;
     private static final int N_BOMBS = 5;
     private final Theme theme;
@@ -116,7 +116,9 @@ public class WorldImpl implements World {
      */
     private void initializeBreakableBlocks() {
         final Random r = new Random();
-        final Set<Block> breakableBlocks = IntStream.range(0, N_BREAKABLE_BLOCKS)
+        final int nBreakableBlocks = r.nextInt(this.getFreePosition().size() - this.getSafeZone().size() 
+                                                - MIN_BREAKABLE_BLOCKS) + MIN_BREAKABLE_BLOCKS;
+        final Set<Block> breakableBlocks = IntStream.range(0, nBreakableBlocks)
                                                     .mapToObj(i -> r.nextInt(this.freeTiles.size()
                                                                     - this.getSafeZone().size()))
                                                     .map(i -> this.factory.createBreakableBlock(
@@ -146,7 +148,10 @@ public class WorldImpl implements World {
         this.key = Optional.of(this.factory.createKey(this.getBlocks().stream()
                                                                       .filter(b -> b.isBreakable())
                                                                       .collect(Collectors.toList())
-                                                                      .get(r.nextInt(N_BREAKABLE_BLOCKS))
+                                                                      .get(r.nextInt(this.blocks.stream()
+                                                                                                .filter(b -> b.isBreakable())
+                                                                                                .collect(Collectors.toSet())
+                                                                                                .size()))
                                                                       .getPosition()));
         this.pickableObjects.add(this.key.get());
     }
@@ -183,15 +188,19 @@ public class WorldImpl implements World {
     private void initilizeEnemies() {
         //TODO create other kinds of enemies
         final Random r = new Random();
-        final Set<DynamicObject> ballomEnemies = IntStream.range(0, N_ENEMIES)
-                                                          .map(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
-                                                          .mapToObj(i -> this.factory.createBalloomEnemy(this.freeTiles.stream()
-                                                                                                                 .filter(p ->
-                                                                                                                   !this.getSafeZone().stream()
-                                                                                                                    .filter(q -> q.compareTo(p))
-                                                                                                                    .findFirst().isPresent())
-                                                                                                                 .collect(Collectors.toList())
-                                                                                                                 .get(i)))
+        final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
+                                                 .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
+                                                 .collect(Collectors.toSet());
+        System.out.println(N_ENEMIES == positions.size());
+        final Set<DynamicObject> ballomEnemies = positions.stream()
+                                                          .map(i -> this.factory.createBalloomEnemy(
+                                                                              this.freeTiles.stream()
+                                                                                            .filter(p ->
+                                                                                                !this.getSafeZone().stream()
+                                                                                                           .filter(q -> q.compareTo(p))
+                                                                                                           .findFirst().isPresent())
+                                                                                             .collect(Collectors.toList())
+                                                                                             .get(i)))
                                                           .collect(Collectors.toSet());
         this.enemies.addAll(ballomEnemies);
     }
