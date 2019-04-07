@@ -47,7 +47,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      */
     @Override
     public Rectangle2D.Double getBounds() {
-        // TODO Auto-generated method stub
         return null;
     }
 
