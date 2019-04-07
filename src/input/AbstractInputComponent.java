@@ -34,7 +34,7 @@ public abstract class AbstractInputComponent implements InputComponent {
             case DOWN:
                 this.entity.addCommand(() -> {
                      entity.setSpaceX(0);
-                     entity.setSpaceY(distance);
+                     entity.setSpaceY(+distance);
                 });
                 break;
             case LEFT:
