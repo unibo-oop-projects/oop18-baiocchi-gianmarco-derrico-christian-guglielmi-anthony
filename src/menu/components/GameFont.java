@@ -14,7 +14,7 @@ import java.io.InputStream;
 public class GameFont {
 
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final int FONT_SCALE = 27; 
+    private static final int FONT_SCALE = 29; 
     private static final long FONT_SIZE = Math.round((SCREEN_SIZE.getHeight() / FONT_SCALE));
     private static final String URL_FONT = "/MenuComponents/FontButton/Videophreak.ttf";
 
