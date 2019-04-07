@@ -38,7 +38,7 @@ public class WorldImpl implements World {
     public static final int UPPER_BOUND = 12;
     private static final int START_SAFE_ZONE = LOWER_BOUND;
     private static final int END_SAFE_ZONE = 3;
-    private static final int N_BREAKABLE_BLOCKS = 60;
+    private static final int N_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
     private static final int N_ENEMIES = 5;
     private static final int N_BOMBS = 5;
     private final GameObjectFactory factory;
