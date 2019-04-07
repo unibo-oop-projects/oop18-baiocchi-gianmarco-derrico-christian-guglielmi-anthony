@@ -31,13 +31,13 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
     public void checkWallsCollisions(final Set<AbstractStillObject> walls) {
         walls.forEach(wall -> {
             if (wall.getBounds().intersects(this.getTopBound())) {
-                super.object.getPosition().setY(wall.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME);
+                super.getObject().getPosition().setY(wall.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getLowerBound())) {
-                super.object.getPosition().setY(wall.getPosition().getY() - SpriteSheet.SPRITE_SIZE_IN_GAME);
+                super.getObject().getPosition().setY(wall.getPosition().getY() - SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getRightBound())) {
-                super.object.getPosition().setX(wall.getPosition().getX() - SpriteSheet.SPRITE_SIZE_IN_GAME);
+                super.getObject().getPosition().setX(wall.getPosition().getX() - SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getLeftBound())) {
-                super.object.getPosition().setX(wall.getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME);
+                super.getObject().getPosition().setX(wall.getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME);
             }
         });
     }

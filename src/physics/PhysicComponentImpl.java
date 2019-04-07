@@ -10,10 +10,7 @@ import model.GameObject;
  */
 public class PhysicComponentImpl implements PhysicComponent {
 
-    /**
-     * {@link GameObject}.
-     */
-    protected final GameObject object;
+    private final GameObject object;
 
     /**
      * Constructor.
