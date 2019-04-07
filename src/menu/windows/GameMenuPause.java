@@ -1,8 +1,10 @@
 package menu.windows;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.GridBagLayout;
 
+import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import menu.buttons.ExitButton;
@@ -21,6 +23,7 @@ public class GameMenuPause extends GameFrameImpl {
      */
     private static final long serialVersionUID = 1L;
     private static final int DISTANCE_BUTTON = 10;
+    private static final float OPACITY = 0.5f;
 
     /**
      * Builds the Pause frame.
@@ -29,13 +32,21 @@ public class GameMenuPause extends GameFrameImpl {
         super(new BorderLayout());
         final JPanel northPanel = new GamePausePanel(new GridBagLayout());
         final JPanel centerPanel = new GamePausePanel(new GridBagLayout());
+        final JButton exit = new ExitButton();
+        final JButton resume = new ResumeButton(this);
+        exit.setForeground(Color.black);
+        resume.setForeground(Color.black);
         northPanel.add(new PauseMenuLabel());
-        drawComponentInPanel(centerPanel, new ExitButton(), DISTANCE_BUTTON);
-        drawComponentInPanel(centerPanel, new ResumeButton(), DISTANCE_BUTTON);
+        northPanel.setBackground(Color.LIGHT_GRAY);
+        northPanel.setOpaque(false);
+        centerPanel.setOpaque(false);
+        drawComponentInPanel(centerPanel, exit, DISTANCE_BUTTON);
+        drawComponentInPanel(centerPanel, resume, DISTANCE_BUTTON);
         this.add(northPanel, BorderLayout.NORTH);
         this.add(centerPanel, BorderLayout.CENTER);
         this.setFrameInCenter(this.getWidth(), this.getHeight());
-//        super.setVisible(true);
+        this.setUndecorated(true);
+        this.setOpacity(OPACITY);
     }
 
 }
