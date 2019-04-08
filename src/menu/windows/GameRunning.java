@@ -2,11 +2,9 @@ package menu.windows;
 
 import java.awt.BorderLayout;
 import java.awt.Canvas;
-import java.awt.FlowLayout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
-
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -47,17 +45,15 @@ public class GameRunning extends AbstractGameFrame {
         IntStream.range(0, nPickableObjects)
                  .mapToObj(n -> new GameButtonImpl())
                  .peek(b -> {
-                     b.setText("P");
+                     b.setText("PAUSA");
                      b.addActionListener(e -> {
                          GameMain.GAME_STATE.getGameContext().getPause();
-                         this.setEnabled(false);
                      });
                  })
                  .forEach(b -> this.pickableObjects.add(b));
-        final JPanel northPanel = new GamePanelImpl(new FlowLayout());
+        final JPanel northPanel = new GamePanelImpl(new BorderLayout());
         this.drawComponentInPanel(northPanel);
         this.disposeComponent(northPanel);
-        this.pack();
     }
 
     /**
@@ -73,8 +69,8 @@ public class GameRunning extends AbstractGameFrame {
      * @param panel : where to draw the components
      */
     private void drawComponentInPanel(final JPanel panel) {
-        panel.add(timer);
-        this.pickableObjects.forEach(b -> panel.add(b));
+        panel.add(timer, BorderLayout.WEST);
+        this.pickableObjects.forEach(b -> panel.add(b, BorderLayout.CENTER));
         panel.setSize(super.getWidth(), PANEL_SIZE);
     }
 
@@ -84,12 +80,13 @@ public class GameRunning extends AbstractGameFrame {
      */
     private void disposeComponent(final JPanel panel) {
         super.setLayout(new BorderLayout());
-        super.getContentPane().add(panel, BorderLayout.NORTH);
         super.getContentPane().add(this.canvas, BorderLayout.CENTER);
-        super.pack();
+        super.getContentPane().add(panel, BorderLayout.NORTH);
         super.setResizable(false);
-        super.setFrameInCenter(this.getWidth(), this.getHeight());
         super.setVisible(true);
+        super.pack();
+        super.setFrameInCenter(this.getWidth(), this.getHeight());
+        this.canvas.requestFocus();
     }
 
     /**
