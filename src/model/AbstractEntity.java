@@ -2,9 +2,9 @@ package model;
 
 import java.awt.geom.Rectangle2D;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.stream.Collectors;
 
 import game.engine.GameEngineImpl;
@@ -39,7 +39,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     public AbstractEntity(final Position position, final boolean solid, final boolean breakable) {
         super(solid, breakable, position);
         this.direction = Direction.STOP;
-        this.commandQueue = new LinkedList<>();
+        this.commandQueue = new ArrayBlockingQueue<Command>(1000);
     }
 
     /**
@@ -104,8 +104,9 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     @Override
     public void processInput() {
         if (!this.commandQueue.isEmpty()) {
-            this.commandQueue.poll().execute();
+            this.commandQueue.forEach(c -> c.execute());
         }
+        this.commandQueue.clear();
     }
 
     /**
