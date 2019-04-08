@@ -23,6 +23,7 @@ public abstract class AbstractGameLabel extends JLabel {
      */
     public AbstractGameLabel() {
         super();
+        super.setFont(new GameFont().getDefaultGameFont());
     }
 
     /**
