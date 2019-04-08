@@ -1,6 +1,7 @@
 package graphics;
 
 import java.awt.Canvas;
+import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferStrategy;
@@ -35,8 +36,8 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.world = world;
         this.grassSprite = theme.getSprites().getFloorSprite();
         this.unbreakableBlock = theme.getSprites().getWallSprite();
-        super.setSize(FrameSizeUtils.NUM_TILES * SpriteSheet.SPRITE_SIZE_IN_GAME,
-                      FrameSizeUtils.NUM_TILES  * SpriteSheet.SPRITE_SIZE_IN_GAME);
+        final int canvasSize = FrameSizeUtils.NUM_TILES * SpriteSheet.SPRITE_SIZE_IN_GAME;
+        super.setPreferredSize(new Dimension(canvasSize, canvasSize));
     }
 
     /**

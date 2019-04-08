@@ -57,6 +57,7 @@ public class GameRunning extends AbstractGameFrame {
         final JPanel northPanel = new GamePanelImpl(new FlowLayout());
         this.drawComponentInPanel(northPanel);
         this.disposeComponent(northPanel);
+        this.pack();
     }
 
     /**
