@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import game.engine.GameEngineImpl;
 import graphics.SpriteSheet;
@@ -103,10 +104,9 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      */
     @Override
     public void processInput() {
-        if (!this.commandQueue.isEmpty()) {
-            this.commandQueue.forEach(c -> c.execute());
-        }
-        this.commandQueue.clear();
+        IntStream.range(0, this.commandQueue.size())
+                 .mapToObj(c -> this.commandQueue.poll())
+                 .forEach(command -> command.execute());
     }
 
     /**
