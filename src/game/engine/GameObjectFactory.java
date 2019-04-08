@@ -1,8 +1,8 @@
 package game.engine;
 
-import model.BalloomEnemy;
 import model.Block;
 import model.Door;
+import model.GhostEnemy;
 import model.PickableObject;
 import model.Player;
 import model.World;
@@ -27,19 +27,19 @@ public interface GameObjectFactory {
      * @param world : the world where to add the balloom enemy
      * @return a new BalloomEnemy
      */
-    BalloomEnemy createBalloomEnemy(Position position, World world);
+    GhostEnemy createBalloomEnemy(Position position, World world);
 
     /**
      * Create an unbreakable block.
      * @param position : block's position
-     * @return a new unbreakable Block 
+     * @return a new unbreakable Block
      */
     Block createUnbreakableBlock(Position position);
 
     /**
      * Create a breakable block.
      * @param position : block's position
-     * @return a new breakable Block 
+     * @return a new breakable Block
      */
     Block createBreakableBlock(Position position);
 

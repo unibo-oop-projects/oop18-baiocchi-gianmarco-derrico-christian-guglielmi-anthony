@@ -1,9 +1,9 @@
 package game.engine;
 
 import game.theme.Theme;
-import model.BalloomEnemy;
 import model.Block;
 import model.Door;
+import model.GhostEnemy;
 import model.PickableObject;
 import model.Player;
 import model.World;
@@ -36,8 +36,8 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      * {@inheritDoc}
      */
     @Override
-    public BalloomEnemy createBalloomEnemy(final Position position, final World world) {
-        return new BalloomEnemy(position, true, true, this.theme.getSprites().getEnemySprite());
+    public GhostEnemy createBalloomEnemy(final Position position, final World world) {
+        return new GhostEnemy(position, true, true, this.theme.getSprites().getEnemySprite(), world);
     }
 
     /**
