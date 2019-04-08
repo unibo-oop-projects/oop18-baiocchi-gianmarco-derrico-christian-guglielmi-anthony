@@ -99,4 +99,8 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
     private void resetUpdateFrameCounter() {
         this.updateFrame = this.updateFrame >= COUNTER_FRAME_LIMITER ? 0 : this.updateFrame;
     }
+
+    public AbstractEntity getEntity() {
+        return this.entity;
+    }
 }
