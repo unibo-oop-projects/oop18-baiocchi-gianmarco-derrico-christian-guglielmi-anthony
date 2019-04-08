@@ -13,22 +13,23 @@ import utilities.Position;
 public class Flame extends AbstractStillObject implements AliveObject {
 
     private static final int FLAME_LIFE_TIME = 500;
-    private static final int END_TIME = 0;
 
     private final GraphicsComponent graphicComponent;
-    private long timer;
-
+    private final Bomb bomb;
+    private final long creationTime;
 
     /**
      * Creates the flame entity.
      *
-     * @param position the flame position.
+     * @param position    the flame position.
      * @param flameSprite the flame sprite.
+     * @param bomb the game world.
      */
-    public Flame(final Position position, final FlameSprites flameSprite) {
+    public Flame(final Position position, final FlameSprites flameSprite, final Bomb bomb) {
         super(false, false, position);
         this.graphicComponent = new FlameBombGraphicsComponent(flameSprite, this);
-        this.timer = FLAME_LIFE_TIME;
+        this.bomb = bomb;
+        this.creationTime = System.currentTimeMillis();
     }
 
     /**
@@ -44,9 +45,10 @@ public class Flame extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void update(final long elapsedTime) {
-        this.timer = this.timer - elapsedTime;
-        if (this.timer <= END_TIME) {
-            System.out.println();
+        final World world = this.bomb.getWorld();
+        final long actualTime = System.currentTimeMillis();
+        if (actualTime - this.creationTime >= FLAME_LIFE_TIME) {
+            world.removeObject(this);
         }
     }
 }

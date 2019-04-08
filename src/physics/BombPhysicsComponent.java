@@ -1,10 +1,16 @@
 package physics;
 
+
+import java.util.HashSet;
 import java.util.Set;
 
+import game.theme.FlameSprites;
+import graphics.SpriteSheet;
 import model.AbstractStillObject;
-import model.GameObject;
+import model.Bomb;
+import model.Flame;
 import model.World;
+import utilities.Position;
 
 /**
  * 
@@ -12,13 +18,20 @@ import model.World;
  */
 public class BombPhysicsComponent extends AbstractPhysicsComponent {
 
-//    private static final String FLAME_SPRITE_PATH = ""; 
+    private final Set<Flame> flames;
+    private final double xPosition;
+    private final double yPosition;
+    private final Bomb bomb;
     /**
      * 
      * @param entity 
      */
-    public BombPhysicsComponent(final GameObject entity) {
+    public BombPhysicsComponent(final Bomb entity) {
         super(entity);
+        this.xPosition = this.getObject().getPosition().getX();
+        this.yPosition = this.getObject().getPosition().getY();
+        this.bomb = entity; 
+        this.flames = new HashSet<>();
     }
 
     @Override
@@ -31,12 +44,18 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
      * @param world the game world. 
      */
     public void explosion(final World world) {
-//        final double xPosition = this.getObject().getPosition().getX();
-//        final double yPosition = this.getObject().getPosition().getY();
-//        world.addFlame(new Flame(new Position(this.getObject().getPosition()), new FlameSprites(new SpriteSheet(FLAME_SPRITE_PATH))));
-//        if(!checkGenericCollision((GameObject) world.getBlocks())) {
-//            world.addFlame(new Flame(new Position(bombPosition.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, bombPosition.getY()), new FlameSprites(new SpriteSheet(FLAME_SPRITE_PATH))));s
-//        }
+        final FlameSprites flameSprite =  world.getTheme().getSprites().getFlame();
+        createFlame(new Position(xPosition, yPosition), flameSprite); //center
+        createFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite); //over
+        createFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite); //under
+        createFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite); //right
+        createFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite); // left
+        world.addFlames(flames);
+        System.out.println(world.getFlames());
         world.removeObject(this.getObject());
+    }
+
+    private void createFlame(final Position bombPosition, final FlameSprites flameSprite) {
+        this.flames.add(new Flame(bombPosition, flameSprite, this.bomb));
     }
 }

@@ -1,7 +1,9 @@
 package input;
 
 import graphics.SpriteSheet;
+import model.Bomb;
 import model.Player;
+import model.World;
 import physics.Direction;
 import utilities.Position;
 
@@ -11,6 +13,10 @@ import utilities.Position;
 public class PlayerInputComponent extends AbstractInputComponent {
 
     private static final int PIXEL_PER_SECOND = 4 * SpriteSheet.SPRITE_SIZE_IN_GAME;
+    private static final int INITIAL_LIMIT_BOMB = 1;
+
+    private final Player player;
+    private final int limit;
 
     /**
      * Constructor that takes player reference.
@@ -18,6 +24,8 @@ public class PlayerInputComponent extends AbstractInputComponent {
      */
     public PlayerInputComponent(final Player player) {
         super(player);
+        this.player = player;
+        this.limit = INITIAL_LIMIT_BOMB; 
     }
 
     /**
@@ -42,6 +50,9 @@ public class PlayerInputComponent extends AbstractInputComponent {
      * @param position where to drop the bomb
      */
     public void dropBomb(final Position position) {
-        //TODO
+        final World world = this.player.getWorld();
+        if (world.getBombs().size() < limit) {
+        world.addBomb(new Bomb(position.setInTile(position), world.getTheme().getSprites().getBomb(), world));
+        }
     }
 }

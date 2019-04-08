@@ -367,6 +367,8 @@ public class WorldImpl implements World {
             this.enemies.remove(object);
         } else if (this.bombs.contains(object)) {
             this.bombs.poll();
+        } else if (this.flames.contains(object)) {
+            this.flames.remove(object);
         }
     }
 
@@ -378,6 +380,12 @@ public class WorldImpl implements World {
         this.music.play();
         this.enemies.forEach(e -> e.update(elapsedTime));
         this.player.update(elapsedTime);
+        if (this.bombs != null) {
+            this.bombs.forEach(e -> e.update(elapsedTime));
+        }
+        if (this.flames != null) {
+            this.flames.forEach(e -> e.update(elapsedTime));
+        }
     }
 
     /**
@@ -393,7 +401,7 @@ public class WorldImpl implements World {
      */
     @Override
     public boolean addBomb(final Bomb bomb) {
-        return this.bombs.offer(bomb);
+        return this.bombs.add(bomb);
     }
 
     /**
