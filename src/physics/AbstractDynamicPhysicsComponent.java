@@ -4,7 +4,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.Set;
 
 import graphics.SpriteSheet;
-import model.AbstractStillObject;
+import model.Block;
 import model.GameObject;
 
 /**
@@ -28,8 +28,8 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * {@inheritDoc}
      */
     @Override
-    public void checkWallsCollisions(final Set<AbstractStillObject> walls) {
-        walls.forEach(wall -> {
+    public void checkWallsCollisions(final Set<Block> set) {
+        set.forEach(wall -> {
             if (wall.getBounds().intersects(this.getTopBound())) {
                 super.getObject().getPosition().setY(wall.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getLowerBound())) {
