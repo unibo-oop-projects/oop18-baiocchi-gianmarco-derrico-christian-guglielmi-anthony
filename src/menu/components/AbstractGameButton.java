@@ -7,6 +7,7 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.Icon;
 import javax.swing.JButton;
+import javax.swing.KeyStroke;
 
 import menu.mouselisteners.MenuMouseListener;
 import sounds.SoundImpl;
@@ -43,6 +44,8 @@ public abstract class AbstractGameButton extends JButton {
         super.setBorder(null);
         super.setContentAreaFilled(false);
         this.loadMouseListener();
+        this.getInputMap().put(KeyStroke.getKeyStroke("SPACE"), "none");
+        this.getInputMap().put(KeyStroke.getKeyStroke("released SPACE"), "none");
     }
 
     /**
