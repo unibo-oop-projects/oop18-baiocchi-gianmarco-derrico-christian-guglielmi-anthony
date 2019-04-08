@@ -48,10 +48,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void update(final long elapsedTime) {
-        System.out.println(elapsedTime);
-        System.out.println(this.creationTime);
         final long actualTime = System.currentTimeMillis();
-        System.out.println(actualTime);
         if (actualTime - this.creationTime >= BOMB_LIFE_TIME) {
             this.physicsComponent.explosion(world);
         }

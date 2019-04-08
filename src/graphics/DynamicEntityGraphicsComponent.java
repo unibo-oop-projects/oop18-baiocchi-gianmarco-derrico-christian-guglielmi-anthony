@@ -13,8 +13,9 @@ import physics.Direction;
  */
 public class DynamicEntityGraphicsComponent implements GraphicsComponent {
 
-    private static final int MOVE_FRAME_DELAY = Math.round(GameEngineImpl.FPS / 10);
-    private static final int STOP_FRAME_DELAY = Math.round(GameEngineImpl.FPS / 2);
+    private static final int DIVISION_BY_ZERO_PROTECTION = 1;
+    private static final int MOVE_FRAME_DELAY = Math.round(GameEngineImpl.FPS / 15) + DIVISION_BY_ZERO_PROTECTION;
+    private static final int STOP_FRAME_DELAY = Math.round(GameEngineImpl.FPS / 2) + DIVISION_BY_ZERO_PROTECTION;
     private static final int COUNTER_FRAME_LIMITER = STOP_FRAME_DELAY * 2;
 
     private final AbstractEntity entity;
