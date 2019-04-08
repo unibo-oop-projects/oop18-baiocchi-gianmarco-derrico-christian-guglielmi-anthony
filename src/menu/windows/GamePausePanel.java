@@ -21,6 +21,7 @@ public class GamePausePanel extends AbstractGamePanel {
      */
     public GamePausePanel(final LayoutManager lm) {
         super(lm);
+        this.setOpaque(false);
     }
 
 }
