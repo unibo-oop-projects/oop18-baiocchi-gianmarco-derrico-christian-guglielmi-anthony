@@ -12,7 +12,7 @@ import model.AliveObject;
  */
 public class FlameBombGraphicsComponent implements GraphicsComponent {
 
-    private static final int FRAME_DELAY = Math.round(GameEngineImpl.FPS / 15);
+    private static final int FRAME_DELAY = Math.round(GameEngineImpl.FPS / 15) + 1;
 
     private final AliveObject object;
     private final AbstractFlameBombSprites sprites;
