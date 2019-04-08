@@ -1,8 +1,11 @@
 package menu.buttons;
 
-import javax.swing.JFrame;
+import java.awt.Color;
+
+import javax.swing.JDialog;
 
 import menu.components.AbstractGameButton;
+import menu.windows.GamePauseDialog;
 
 /**
  * This class models the Resume Button.
@@ -16,12 +19,14 @@ public class ResumeButton extends AbstractGameButton {
 
     /**
      * Builds Resume button.
-     * @param frame : frame where button is set on.
+     * @param dialog : {@link GamePauseDialog} shown by {@code ResumeButton}.
      */
-    public ResumeButton(final JFrame frame) {
-        super("RESUME");
+    public ResumeButton(final JDialog dialog) {
+        super("RESUME ");
+        this.setForeground(Color.black);
         this.addActionListener((a) -> {
-            frame.setVisible(false);
+            dialog.setVisible(false);
+            dialog.transferFocus();
         });
     }
 
