@@ -19,7 +19,6 @@ import game.engine.GameObjectFactoryImpl;
 import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
-import input.KeyInput;
 import physics.Direction;
 import sounds.Sound;
 import utilities.FrameSizeUtils;
@@ -39,7 +38,7 @@ public class WorldImpl implements World {
     /**
      *
      */
-    public static final int UPPER_BOUND = 12;
+    public static final int UPPER_BOUND = FrameSizeUtils.NUM_TILES - 1;
     private static final int START_SAFE_ZONE = LOWER_BOUND;
     private static final int END_SAFE_ZONE = 3;
     private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 4;
@@ -67,7 +66,6 @@ public class WorldImpl implements World {
     public WorldImpl(final Theme theme) {
         this.theme = theme;
         this.factory = new GameObjectFactoryImpl(this.theme);
-        this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
         this.blocks = new HashSet<>();
         this.freeTiles = new HashSet<>();
         this.enemies = new HashSet<>();
@@ -76,6 +74,7 @@ public class WorldImpl implements World {
         this.pickableObjects = new HashSet<>();
         this.music = this.theme.getSounds().getMusicSound();
         this.createLevel();
+        this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
     }
 
     private void createLevel() {
@@ -86,7 +85,7 @@ public class WorldImpl implements World {
         this.initializeDoor();
         this.initializePlayer();
         this.initilizeEnemies();
-        this.graphicComponent.addKeyListener(new KeyInput(this.player));
+//        this.graphicComponent.addKeyListener(new KeyInput(this.player));
     }
 
     /**
@@ -105,7 +104,7 @@ public class WorldImpl implements World {
      * Initializations of unbreakable blocks.
      */
     private void initializeUnbreakableBlocks() {
-        final Set<Block> unbreakableBlocks = this.getFreePosition().stream()
+        final Set<Block> unbreakableBlocks = this.freeTiles.stream()
                                                                    .filter(p ->
                                                                           (p.getX() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0
                                                                            && (p.getY() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0)
