@@ -17,6 +17,8 @@ import java.util.stream.IntStream;
 
 import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
+import game.maps.GameMap;
+import game.maps.GameRandomMapImpl;
 import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
@@ -48,6 +50,7 @@ public class WorldImpl implements World {
     private static final int N_BOMBS = 5;
     private final Theme theme;
     private final GameObjectFactory factory;
+    private final GameMap map;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
@@ -67,6 +70,7 @@ public class WorldImpl implements World {
     public WorldImpl(final Theme theme) {
         this.theme = theme;
         this.factory = new GameObjectFactoryImpl(this.theme);
+        this.map = new GameRandomMapImpl(this.factory);
         this.blocks = new HashSet<>();
         this.freeTiles = new HashSet<>();
         this.enemies = new HashSet<>();
@@ -86,35 +90,23 @@ public class WorldImpl implements World {
         this.initializeDoor();
         this.initializePlayer();
         this.initilizeEnemies();
-//        this.graphicComponent.addKeyListener(new KeyInput(this.player));
     }
 
     /**
      * Initializations of free tiles.
      */
     private void initializeFreePositions() {
-        IntStream.range(LOWER_BOUND, FrameSizeUtils.NUM_TILES - 1)
-                 .mapToObj(x -> IntStream.range(LOWER_BOUND, FrameSizeUtils.NUM_TILES - 1)
-                                         .mapToObj(y -> new Position(y * SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                     x * SpriteSheet.SPRITE_SIZE_IN_GAME))
-                                         .collect(Collectors.toSet()))
-                 .forEach(s -> this.freeTiles.addAll(s));
+        this.map.getFreePositions().forEach(p -> this.freeTiles.add(p));
     }
 
     /**
      * Initializations of unbreakable blocks.
      */
     private void initializeUnbreakableBlocks() {
-        final Set<Block> unbreakableBlocks = this.freeTiles.stream()
-                                                                   .filter(p ->
-                                                                          (p.getX() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0
-                                                                           && (p.getY() / SpriteSheet.SPRITE_SIZE_IN_GAME) % 2 == 0)
-                                                                   .map(p -> this.factory.createUnbreakableBlock(p))
-                                                                   .collect(Collectors.toSet());
-        this.blocks.addAll(unbreakableBlocks);
-        this.freeTiles.removeAll(unbreakableBlocks.stream()
-                                                  .map(b -> b.getPosition())
-                                                  .collect(Collectors.toSet()));
+        this.map.getRandomUnbreakableBlocksLayout().forEach(b -> this.blocks.add(b));
+        this.freeTiles.removeAll(this.blocks.stream()
+                                            .map(b -> b.getPosition())
+                                            .collect(Collectors.toSet()));
     }
 
     /**
@@ -195,7 +187,6 @@ public class WorldImpl implements World {
         final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
                                                  .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                                                  .collect(Collectors.toSet());
-        System.out.println(N_ENEMIES == positions.size());
         final Set<DynamicObject> ballomEnemies = positions.stream()
                                                           .map(i -> this.factory.createBalloomEnemy(
                                                                               this.freeTiles.stream()
