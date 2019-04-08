@@ -106,7 +106,8 @@ public class Position {
      */
     @Override
     public String toString() {
-        return "X(" + this.x + "),Y(" + this.y + ")";
+        return "X(" + Math.round(this.x / SpriteSheet.SPRITE_SIZE_IN_GAME)
+           + "),Y(" + Math.round(this.y / SpriteSheet.SPRITE_SIZE_IN_GAME) + ")";
     }
 
     /**
