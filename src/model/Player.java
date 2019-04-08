@@ -6,6 +6,7 @@ import game.theme.PlayerSprites;
 import graphics.DynamicEntityGraphicsComponent;
 import graphics.GraphicsComponent;
 import input.PlayerInputComponent;
+import physics.PlayerPhysicsComponent;
 import utilities.Position;
 
 /**
@@ -15,7 +16,7 @@ public class Player extends AbstractEntity {
 
     private final PlayerInputComponent input;
     private final GraphicsComponent gfx;
-    //private final PlayerPhysicsComponent physics;
+    private final PlayerPhysicsComponent physics;
     private final World world;
 
     /**
@@ -30,6 +31,7 @@ public class Player extends AbstractEntity {
         super(position, solid, breakable);
         this.input = new PlayerInputComponent(this);
         this.gfx = new DynamicEntityGraphicsComponent(this, sprites);
+        this.physics = new PlayerPhysicsComponent(this);
         this.world = world;
     }
 
@@ -39,6 +41,7 @@ public class Player extends AbstractEntity {
     @Override
     public void update(final long elapsedTime) {
         this.move(elapsedTime);
+        this.physics.checkWallsCollisions(this.world.getBlocks());
     }
 
     /**

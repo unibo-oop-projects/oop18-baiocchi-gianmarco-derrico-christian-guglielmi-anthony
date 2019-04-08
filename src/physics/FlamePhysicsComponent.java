@@ -2,21 +2,21 @@ package physics;
 
 import java.util.Set;
 
-import model.AbstractStillObject;
+import model.Block;
 import model.Flame;
 import model.GameObject;
 import model.World;
 
 /**
- * 
+ *
  *
  */
 public class FlamePhysicsComponent extends AbstractPhysicsComponent {
 
     private final Flame entity;
     /**
-     * 
-     * @param entity 
+     *
+     * @param entity reference
      */
     public FlamePhysicsComponent(final GameObject entity) {
         super(entity);
@@ -24,7 +24,7 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
     }
 
     @Override
-    public final void checkWallsCollisions(final Set<AbstractStillObject> walls) {
+    public final void checkWallsCollisions(final Set<Block> walls) {
         final World world = this.entity.getBomb().getWorld();
         walls.stream().filter(wall -> wall.isBreakable())
                       .filter(breakableWall -> breakableWall.getBounds().intersects(this.getBounds()))

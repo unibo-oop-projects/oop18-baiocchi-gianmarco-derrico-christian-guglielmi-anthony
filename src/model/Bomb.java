@@ -6,6 +6,7 @@ import game.theme.BombSprites;
 import graphics.FlameBombGraphicsComponent;
 import graphics.GraphicsComponent;
 import physics.BombPhysicsComponent;
+import sounds.Sound;
 import utilities.Position;
 
 /**
@@ -19,6 +20,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     private final BombPhysicsComponent physicsComponent;
     private final World world;
     private final long creationTime;
+    private final Sound explosionSound;
 
     /**
      * Creates the bomb entity.
@@ -33,6 +35,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
         this.physicsComponent = new BombPhysicsComponent(this);
         this.world = world;
         this.creationTime = System.currentTimeMillis();
+        this.explosionSound = this.world.getTheme().getSounds().getExplosionSound();
     }
 
     /**
@@ -51,12 +54,13 @@ public class Bomb extends AbstractStillObject implements AliveObject {
         final long actualTime = System.currentTimeMillis();
         if (actualTime - this.creationTime >= BOMB_LIFE_TIME) {
             this.physicsComponent.explosion(world);
+            this.explosionSound.play();
         }
     }
 
     /**
      * Getter to World.
-     * 
+     *
      * @return the world
      */
     public World getWorld() {

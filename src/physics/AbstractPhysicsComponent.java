@@ -2,7 +2,7 @@ package physics;
 
 import java.util.Set;
 
-import model.AbstractStillObject;
+import model.Block;
 import model.GameObject;
 
 /**
@@ -31,5 +31,5 @@ public abstract class AbstractPhysicsComponent extends PhysicComponentImpl {
      * Method to check any wall collision.
      * @param walls : walls on which to check the collision
      */
-    public abstract void checkWallsCollisions(Set<AbstractStillObject> walls);
+    public abstract void checkWallsCollisions(Set<Block> walls);
 }
