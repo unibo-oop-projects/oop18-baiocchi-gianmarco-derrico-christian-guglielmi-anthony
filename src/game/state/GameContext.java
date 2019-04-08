@@ -17,10 +17,8 @@ public class GameContext {
     private final GameOverState gameOver;
     private final WinningState winner;
     private final InfoState info;
-    private final PauseState pause;
-
     /**
-     * 
+     *
      */
     public GameContext() {
         this.currentState = Optional.empty();
@@ -29,12 +27,11 @@ public class GameContext {
         this.gameOver = new GameOverState();
         this.winner = new WinningState();
         this.info = new InfoState();
-        this.pause = new PauseState();
     }
 
     /**
      * A getter to get the current game state.
-     * 
+     *
      * @return the current game state
      */
     public GameState getCurrentState() {
@@ -43,7 +40,7 @@ public class GameContext {
 
     /**
      * A setter to set the new game state.
-     * 
+     *
      * @param newState the new game state to set
      */
     public void setNewState(final GameState newState) {
@@ -96,15 +93,7 @@ public class GameContext {
     }
 
     /**
-     * @return the pause
-     */
-    public PauseState getPause() {
-        setNewState(pause);
-        return pause;
-    }
-
-    /**
-     * 
+     *
      * @param folder the theme folder.
      * @return the running state.
      */
