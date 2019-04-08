@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import game.theme.FlameSprites;
 import graphics.FlameBombGraphicsComponent;
 import graphics.GraphicsComponent;
+import physics.FlamePhysicsComponent;
 import utilities.Position;
 
 /**
@@ -12,9 +13,10 @@ import utilities.Position;
  */
 public class Flame extends AbstractStillObject implements AliveObject {
 
-    private static final int FLAME_LIFE_TIME = 500;
+    private static final int FLAME_LIFE_TIME = 200;
 
     private final GraphicsComponent graphicComponent;
+    private final FlamePhysicsComponent physicsComponent;
     private final Bomb bomb;
     private final long creationTime;
 
@@ -28,6 +30,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
     public Flame(final Position position, final FlameSprites flameSprite, final Bomb bomb) {
         super(false, false, position);
         this.graphicComponent = new FlameBombGraphicsComponent(flameSprite, this);
+        this.physicsComponent = new FlamePhysicsComponent(this);
         this.bomb = bomb;
         this.creationTime = System.currentTimeMillis();
     }
@@ -50,5 +53,13 @@ public class Flame extends AbstractStillObject implements AliveObject {
         if (actualTime - this.creationTime >= FLAME_LIFE_TIME) {
             world.removeObject(this);
         }
+        this.physicsComponent.toString();
+    }
+
+    /**
+     * @return the bomb
+     */
+    public Bomb getBomb() {
+        return bomb;
     }
 }

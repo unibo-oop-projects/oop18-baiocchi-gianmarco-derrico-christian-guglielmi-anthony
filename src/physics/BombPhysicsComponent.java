@@ -1,8 +1,9 @@
 package physics;
 
 
-import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 
 import game.theme.FlameSprites;
 import graphics.SpriteSheet;
@@ -18,7 +19,7 @@ import utilities.Position;
  */
 public class BombPhysicsComponent extends AbstractPhysicsComponent {
 
-    private final Set<Flame> flames;
+    private final BlockingQueue<Flame> flames;
     private final double xPosition;
     private final double yPosition;
     private final Bomb bomb;
@@ -31,7 +32,7 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
         this.xPosition = this.getObject().getPosition().getX();
         this.yPosition = this.getObject().getPosition().getY();
         this.bomb = entity; 
-        this.flames = new HashSet<>();
+        this.flames = new LinkedBlockingQueue<>();
     }
 
     @Override
@@ -51,7 +52,6 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
         createFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite); //right
         createFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite); // left
         world.addFlames(flames);
-        System.out.println(world.getFlames());
         world.removeObject(this.getObject());
     }
 

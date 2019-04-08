@@ -94,7 +94,7 @@ public interface World {
      * Gets all flames that are in the world.
      * @return all flames
      */
-    Set<Flame> getFlames();
+    Collection<Flame> getFlames();
 
     /**
      * Gets the graph that has been built by the free positions.
@@ -113,7 +113,7 @@ public interface World {
      * Adds the flames in the world.
      * @param flames : the set of flames to add
      */
-    void addFlames(Set<Flame> flames);
+    void addFlames(Collection<Flame> flames);
 
     /**
      * Remove a game object from the world.

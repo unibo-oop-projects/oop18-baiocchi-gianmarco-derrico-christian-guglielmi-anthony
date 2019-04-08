@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -52,7 +53,7 @@ public class WorldImpl implements World {
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
     private final BlockingQueue<Bomb> bombs;
-    private final Set<Flame> flames;
+    private final BlockingQueue<Flame> flames;
     private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
@@ -72,7 +73,7 @@ public class WorldImpl implements World {
         this.freeTiles = new HashSet<>();
         this.enemies = new HashSet<>();
         this.bombs = new ArrayBlockingQueue<>(N_BOMBS);
-        this.flames = new HashSet<>();
+        this.flames = new LinkedBlockingQueue<>();
         this.pickableObjects = new HashSet<>();
         this.music = this.theme.getSounds().getMusicSound();
         this.createLevel();
@@ -291,8 +292,8 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public Set<Flame> getFlames() {
-        return Collections.unmodifiableSet(this.flames);
+    public Collection<Flame> getFlames() {
+        return Collections.unmodifiableCollection(this.flames);
     }
 
     /**
@@ -408,7 +409,7 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public void addFlames(final Set<Flame> flames) {
+    public void addFlames(final Collection<Flame> flames) {
         this.flames.addAll(flames);
     }
 
