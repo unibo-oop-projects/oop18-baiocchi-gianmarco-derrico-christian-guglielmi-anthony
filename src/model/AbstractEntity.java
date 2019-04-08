@@ -30,6 +30,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     private Direction direction;
     private double spaceX;
     private double spaceY;
+    private final World world;
 
     /**
      * Creates AbstractEntity.
@@ -37,10 +38,11 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      * @param solid : a boolean value that says if entity is solid or not.
      * @param breakable : a boolean value that says if entity is breakable or not.
      */
-    public AbstractEntity(final Position position, final boolean solid, final boolean breakable) {
+    public AbstractEntity(final Position position, final boolean solid, final boolean breakable, final World world) {
         super(solid, breakable, position);
         this.direction = Direction.STOP;
         this.commandQueue = new ArrayBlockingQueue<Command>(1000);
+        this.world = world;
     }
 
     /**
@@ -142,6 +144,14 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     @Override
     public void addCommand(final Command cmd) {
         this.commandQueue.add(cmd);
+    }
+
+    /**
+     * Gets the world.
+     * @return world that contains {@code AbstractEntity}
+     */
+    public World getWorld() {
+        return this.world;
     }
 
     /**
