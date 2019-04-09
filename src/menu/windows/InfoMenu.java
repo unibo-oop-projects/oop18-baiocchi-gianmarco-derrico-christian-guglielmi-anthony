@@ -24,7 +24,7 @@ public class InfoMenu extends GameFrameImpl {
     private static final double IMAGE_SCALE = 0.6;
 
     /**
-     *  It builds the info windows with back button on bottom,
+     *  It builds the info window with back button on bottom,
      *  info label on top, and a little game description in the center.
      */
     public InfoMenu() {
