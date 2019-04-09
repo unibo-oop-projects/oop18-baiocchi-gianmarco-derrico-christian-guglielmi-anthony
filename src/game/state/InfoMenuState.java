@@ -24,4 +24,12 @@ public class InfoMenuState implements GameState {
     public void runState() {
         this.info.setVisible(true);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void closeFrameState() {
+        this.info.dispose();
+    }
 }

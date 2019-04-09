@@ -5,7 +5,6 @@ import java.io.IOException;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.ImageIcon;
-import javax.swing.JFrame;
 
 import menu.components.AbstractGameButton;
 import menu.mouselisteners.ThemeMouseListener;
@@ -22,21 +21,14 @@ public abstract class AbstractThemeMenuButton extends AbstractGameButton {
     private static final long serialVersionUID = 1L;
     private static final String FOLDER = "/ChooseThemeMenu";
 
-    private final JFrame frame;
-
     /**
      * Constructor that sets the theme menu button with the image, size, mouselistener and
      * actionlistener.
-     * @param frame to close when button is pressed
      */
-    public AbstractThemeMenuButton(final JFrame frame) {
+    public AbstractThemeMenuButton() {
         super();
-        this.frame = frame;
         this.setBorderPainted(false);
-        this.addActionListener(a -> {
-            this.frame.dispose();
-            this.chooseTheme();
-        });
+        this.addActionListener(a -> this.chooseTheme());
     }
 
     /**

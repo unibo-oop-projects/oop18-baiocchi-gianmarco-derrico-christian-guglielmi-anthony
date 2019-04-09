@@ -13,7 +13,7 @@ import utilities.Position;
 public class PlayerInputComponent extends AbstractInputComponent {
 
     private static final int PIXEL_PER_SECOND = 4 * SpriteSheet.SPRITE_SIZE_IN_GAME;
-    private static final int INITIAL_LIMIT_BOMB = 1;
+    private static final int INITIAL_LIMIT_BOMB = 2;
 
     private final Player player;
     private final int limit;

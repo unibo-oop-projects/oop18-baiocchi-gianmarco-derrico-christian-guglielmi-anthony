@@ -25,7 +25,7 @@ public class SonicButtonImpl extends AbstractThemeMenuButton {
      * @param frame to close when button is pressed
      */
     public SonicButtonImpl(final JFrame frame) {
-        super(frame);
+        super();
         final int buttonSize = frame.getWidth() / BUTTON_PROPORTION_SIZE;
         final ImageIcon sonic = new ImageIcon(new ImageIcon(
                                 this.getClass().getResource(FOLDER + "/sonic.png"))

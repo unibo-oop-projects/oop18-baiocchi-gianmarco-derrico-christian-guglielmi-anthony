@@ -24,4 +24,12 @@ public class ChooseThemeState implements GameState {
     public void runState() {
         this.themeMenu.setVisible(true);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void closeFrameState() {
+        this.themeMenu.dispose();
+    }
 }

@@ -19,27 +19,43 @@ import model.WorldImpl;
 public class RunningState implements GameState {
 
     private Theme theme;
+    private final GameRunning gameRunning;
+    private final GameEngine controller;
 
     /**
      * Constructor.
      * @param folder : the directory where there is the theme
      */
     public RunningState(final String folder) {
-        try {
-            this.theme = new ThemeImpl(folder);
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-            e.printStackTrace();
-        }
+        this.theme = loadTheme(folder);
+        final World world = new WorldImpl(this.theme);
+        //TODO instead 1 it has to be WorldImpl.N_POWERUPS
+        this.gameRunning = new GameRunning(world.getCanvas(), 1);
+        controller = new GameEngineImpl(world);
     }
     /**
      * {@inheritDoc}
      */
     @Override
     public void runState() {
-        final World world = new WorldImpl(this.theme);
-        //TODO instead 1 it has to be WorldImpl.N_POWERUPS
-        new GameRunning(world.getCanvas(), 1);
-        final GameEngine controller = new GameEngineImpl(world);
-        controller.startLoop();
+        this.gameRunning.setVisible(true);
+        this.controller.startLoop();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void closeFrameState() {
+        this.gameRunning.dispose();
+    }
+
+    private Theme loadTheme(final String folder) {
+        try {
+            theme = new ThemeImpl(folder);
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
+        }
+        return theme;
     }
 }

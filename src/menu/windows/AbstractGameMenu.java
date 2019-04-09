@@ -41,7 +41,7 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
         final JPanel eastInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
         this.southPanel = new GamePanelImpl(new BorderLayout());
         this.northPanel = new GamePanelImpl(backgroundImage);
-        drawComponentInPanel(westInternalSouthPanel, new MainMenuButton(this), DISTANCE_BUTTON);
+        drawComponentInPanel(westInternalSouthPanel, new MainMenuButton(), DISTANCE_BUTTON);
         drawComponentInPanel(eastInternalSouthPanel, new ExitButton(), DISTANCE_BUTTON);
         this.southPanel.add(westInternalSouthPanel, BorderLayout.WEST);
         this.southPanel.add(eastInternalSouthPanel, BorderLayout.EAST);

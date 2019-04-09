@@ -16,7 +16,7 @@ public class GameContext {
     private final ChooseThemeState chooseTheme;
     private final GameOverState gameOver;
     private final WinningState winner;
-    private final InfoState info;
+    private final InfoMenuState info;
     /**
      *
      */
@@ -26,7 +26,7 @@ public class GameContext {
         this.chooseTheme = new ChooseThemeState();
         this.gameOver = new GameOverState();
         this.winner = new WinningState();
-        this.info = new InfoState();
+        this.info = new InfoMenuState();
     }
 
     /**
@@ -49,6 +49,7 @@ public class GameContext {
 
         if (!currentStateName.equals(newStateName)) {
             changeState(newState);
+            newState.runState();
         }
     }
 
@@ -87,7 +88,7 @@ public class GameContext {
     /**
      * @return the info
      */
-    public InfoState getInfo() {
+    public InfoMenuState getInfo() {
         setNewState(info);
         return info;
     }
@@ -103,14 +104,10 @@ public class GameContext {
         return running;
     }
 
-//    /**
-//     * @param currentState the currentState to set
-//     */
-//    public void setCurrentState(final Optional<GameState> currentState) {
-//        this.currentState = currentState;
-//    }
-
     private void changeState(final GameState newState) {
+        if (this.currentState.isPresent()) {
+            this.currentState.get().closeFrameState();
+        }
         this.currentState = Optional.of(newState);
         newState.runState();
     }

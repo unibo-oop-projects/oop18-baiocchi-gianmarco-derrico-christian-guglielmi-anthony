@@ -25,7 +25,7 @@ public class SoraButtonImpl extends AbstractThemeMenuButton {
      * @param frame to close when button is pressed
      */
     public SoraButtonImpl(final JFrame frame) {
-        super(frame);
+        super();
         final int buttonSize = frame.getWidth() / BUTTON_PROPORTION_SIZE;
         final ImageIcon sora = new ImageIcon(new ImageIcon(
                                this.getClass().getResource(FOLDER + "/sora.png"))

@@ -33,7 +33,7 @@ public class InfoMenu extends GameFrameImpl {
         final JPanel center = new GamePanelImpl(IMG_URL, IMAGE_SCALE);
         final JPanel south = new GamePanelImpl();
         north.add(new InfoLabel());
-        south.add(new BackButtonImpl(this));
+        south.add(new BackButtonImpl());
         this.getContentPane().add(north, BorderLayout.NORTH);
         this.getContentPane().add(center, BorderLayout.CENTER);
         this.getContentPane().add(south, BorderLayout.SOUTH);
@@ -41,6 +41,5 @@ public class InfoMenu extends GameFrameImpl {
         this.setResizable(false);
         this.pack();
         this.setFrameInCenter(this.getWidth(), this.getHeight());
-        this.setVisible(true);
     }
 }
