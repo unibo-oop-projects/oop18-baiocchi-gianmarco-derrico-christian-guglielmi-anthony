@@ -48,6 +48,7 @@ public class RunningState implements GameState {
     @Override
     public void closeFrameState() {
         this.gameRunning.dispose();
+        this.theme.getSounds().getMusicSound().stop();
     }
 
     private Theme loadTheme(final String folder) {
