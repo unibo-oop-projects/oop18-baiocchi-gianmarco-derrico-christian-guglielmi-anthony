@@ -5,8 +5,6 @@ import java.awt.BorderLayout;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 
-import game.engine.GameEngine;
-
 /**
  * This class models a {@link JDialog} shown when {@link GameEngine} is paused.
  */

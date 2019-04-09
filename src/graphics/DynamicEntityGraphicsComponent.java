@@ -100,6 +100,10 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
         this.updateFrame = this.updateFrame >= COUNTER_FRAME_LIMITER ? 0 : this.updateFrame;
     }
 
+    /**
+     * Gets the entity's container.
+     * @return the reference to the container.
+     */
     public AbstractEntity getEntity() {
         return this.entity;
     }

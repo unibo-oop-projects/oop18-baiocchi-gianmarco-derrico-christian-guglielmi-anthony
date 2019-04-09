@@ -5,7 +5,6 @@ import java.awt.Color;
 import javax.swing.JDialog;
 
 import menu.components.AbstractGameButton;
-import menu.windows.GamePauseDialog;
 
 /**
  * This class models the Resume Button.

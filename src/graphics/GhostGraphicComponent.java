@@ -4,8 +4,6 @@ import java.awt.Graphics2D;
 
 import game.theme.AbstractEntitySprites;
 import model.AbstractEntity;
-import model.Block;
-import model.GhostEnemy;
 import utilities.Position;
 
 /**
