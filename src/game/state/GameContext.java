@@ -17,6 +17,7 @@ public class GameContext {
     private final GameOverState gameOver;
     private final WinningState winner;
     private final InfoMenuState info;
+    private Optional<RunningState> runningState;
     /**
      *
      */
@@ -27,6 +28,7 @@ public class GameContext {
         this.gameOver = new GameOverState();
         this.winner = new WinningState();
         this.info = new InfoMenuState();
+        this.runningState = Optional.empty();
     }
 
     /**
@@ -99,9 +101,9 @@ public class GameContext {
      * @return the running state.
      */
     public RunningState getRunning(final String folder) {
-        final RunningState running = new RunningState(folder);
-        setNewState(running);
-        return running;
+        runningState = Optional.of(new RunningState(folder));
+        setNewState(runningState.get());
+        return runningState.get();
     }
 
     private void changeState(final GameState newState) {
@@ -110,5 +112,8 @@ public class GameContext {
         }
         this.currentState = Optional.of(newState);
         newState.runState();
+        if (newState.equals(gameOver)) {
+            this.runningState.get().stopLoop();
+        }
     }
 }

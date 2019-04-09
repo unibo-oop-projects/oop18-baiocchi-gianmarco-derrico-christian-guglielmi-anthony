@@ -58,4 +58,11 @@ public class RunningState implements GameState {
         }
         return theme;
     }
+
+    /**
+     * It stops the game cycle.
+     */
+    protected void stopLoop() {
+        this.controller.stopLoop();
+    }
 }
