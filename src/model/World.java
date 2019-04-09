@@ -46,7 +46,7 @@ public interface World {
      * Gets all objects that are in game.
      * @return all game object.
      */
-    Set<GameObject> getAllGameObjects();
+    Set<? extends GameObject> getAllGameObjects();
 
     /**
      * Gets all blocks.

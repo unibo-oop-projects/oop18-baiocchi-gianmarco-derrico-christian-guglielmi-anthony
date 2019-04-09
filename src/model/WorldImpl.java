@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
-import java.util.TreeSet;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -236,8 +235,8 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public Set<GameObject> getAllGameObjects() {
-        final Set<GameObject> allGameObjects = new TreeSet<>();
+    public Set<? extends GameObject> getAllGameObjects() {
+        final Set<GameObject> allGameObjects = new HashSet<>();
         allGameObjects.addAll(this.blocks);
         allGameObjects.addAll(this.pickableObjects);
         allGameObjects.addAll(this.enemies);

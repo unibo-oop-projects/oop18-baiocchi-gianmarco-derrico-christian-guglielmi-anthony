@@ -66,4 +66,13 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     public World getWorld() {
         return this.world;
     }
+
+    /**
+     * 
+     * 
+     * @return the physicsComponent
+     */
+    public BombPhysicsComponent getPhysicsComponent() {
+        return physicsComponent;
+    }
 }

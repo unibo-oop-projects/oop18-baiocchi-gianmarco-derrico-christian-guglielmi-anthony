@@ -51,9 +51,9 @@ public class Flame extends AbstractStillObject implements AliveObject {
         final World world = this.bomb.getWorld();
         final long actualTime = System.currentTimeMillis();
         if (actualTime - this.creationTime >= FLAME_LIFE_TIME) {
+            this.physicsComponent.checksCollisions(world.getAllGameObjects());
             world.removeObject(this);
         }
-        this.physicsComponent.toString();
     }
 
     /**
