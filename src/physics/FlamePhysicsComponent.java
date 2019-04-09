@@ -2,7 +2,6 @@ package physics;
 
 import java.util.Set;
 
-import model.Block;
 import model.Flame;
 import model.GameObject;
 import model.World;
@@ -24,11 +23,11 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
     }
 
     @Override
-    public final void checkWallsCollisions(final Set<Block> walls) {
+    public final void checksCollisions(final Set<? extends GameObject> objects) {
         final World world = this.entity.getBomb().getWorld();
-        walls.stream().filter(wall -> wall.isBreakable())
-                      .filter(breakableWall -> breakableWall.getBounds().intersects(this.getBounds()))
-                      .forEach(wallToErase -> world.getBlocks().remove(wallToErase));
+        objects.stream().filter(object -> object.isBreakable())
+                      .filter(a -> a.getBounds().intersects(this.getBounds()))
+                      .forEach(objectToErase -> world.getBlocks().remove(objectToErase));
     }
 
 }

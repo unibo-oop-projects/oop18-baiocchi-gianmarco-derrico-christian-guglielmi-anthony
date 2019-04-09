@@ -7,9 +7,9 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 import game.theme.FlameSprites;
 import graphics.SpriteSheet;
-import model.Block;
 import model.Bomb;
 import model.Flame;
+import model.GameObject;
 import model.World;
 import utilities.Position;
 
@@ -36,7 +36,7 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
     }
 
     @Override
-    public void checkWallsCollisions(final Set<Block> walls) {
+    public void checksCollisions(final Set<? extends GameObject> walls) {
     }
 
     /**

@@ -39,7 +39,7 @@ public class Player extends AbstractEntity {
     @Override
     public void update(final long elapsedTime) {
         this.move(elapsedTime);
-        this.physics.checkWallsCollisions(super.getWorld().getBlocks());
+        this.physics.checksCollisions(super.getWorld().getBlocks());
     }
 
     /**
