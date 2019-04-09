@@ -1,7 +1,5 @@
 package menu.buttons;
 
-import javax.swing.JFrame;
-
 import main.GameMain;
 import menu.components.GameButtonImpl;
 
@@ -21,15 +19,12 @@ public class NewGameButton extends GameButtonImpl {
     private static final String START = "NEW GAME";
 
     /**
-     * Creates a "new game" button with his frame reference.
-     * 
-     * @param frame 
+     * Creates a "new game" button.
      */
-    public NewGameButton(final JFrame frame) {
+    public NewGameButton() {
         super(START);
         super.addActionListener(l -> {
-            GameMain.GAME_STATE.getGameContext().getChooseTheme().runState();
-            frame.dispose();
+            GameMain.GAME_STATE.getGameContext().getChooseTheme();
         });
     }
 }

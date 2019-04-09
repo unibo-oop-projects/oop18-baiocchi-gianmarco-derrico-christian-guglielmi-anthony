@@ -23,4 +23,11 @@ public class GameOverState implements GameState {
         this.gameOver.setVisible(true);
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void closeFrameState() {
+        this.gameOver.dispose();
+    }
 }

@@ -1,7 +1,5 @@
 package menu.buttons;
 
-import javax.swing.JFrame;
-
 import main.GameMain;
 import menu.components.GameButtonImpl;
 
@@ -20,15 +18,12 @@ public class InfoButton extends GameButtonImpl {
     private static final String INFO = "INFO";
 
     /**
-     * Creates a "info" button with his frame reference.
-     * 
-     * @param frame the where the button is used.
+     * Creates a "info" button.
      */
-    public InfoButton(final JFrame frame) {
+    public InfoButton() {
         super(INFO);
         super.addActionListener(l -> {
-            GameMain.GAME_STATE.getGameContext().getWinner().runState();
-            frame.dispose();
+            GameMain.GAME_STATE.getGameContext().getInfo();
         });
     }
 }

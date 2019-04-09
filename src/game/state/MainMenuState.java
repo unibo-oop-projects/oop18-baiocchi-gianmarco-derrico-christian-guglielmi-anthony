@@ -22,4 +22,11 @@ public class MainMenuState implements GameState {
     public void runState() {
         this.mainMenu.setVisible(true);
     }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void closeFrameState() {
+        this.mainMenu.dispose();
+    }
 }

@@ -1,7 +1,5 @@
 package menu.theme.buttons;
 
-import javax.swing.JFrame;
-
 import menu.buttons.MainMenuButton;
 
 /**
@@ -18,10 +16,9 @@ public class BackButtonImpl extends MainMenuButton {
     /**
      * Builds a button to back in the main menu window starting
      * from theme menu.
-     * @param frame to close when the button is pressed
      */
-    public BackButtonImpl(final JFrame frame) {
-        super(frame);
+    public BackButtonImpl() {
+        super();
         this.setText("BACK");
     }
 }

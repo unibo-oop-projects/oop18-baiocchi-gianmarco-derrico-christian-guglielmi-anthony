@@ -26,7 +26,7 @@ public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
      * @param frame to close when button is pressed
      */
     public SaintSeiyaButtonImpl(final JFrame frame) {
-        super(frame);
+        super();
         final int buttonSize = frame.getWidth() / BUTTON_PROPORTION_SIZE;
         final ImageIcon saintSeiya = new ImageIcon(new ImageIcon(
                                  this.getClass().getResource(FOLDER + "/saintSeiya.png"))
@@ -48,6 +48,5 @@ public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
     @Override
     public void chooseTheme() {
         GameMain.GAME_STATE.getGameContext().getRunning("/SaintSeiyaTheme");
-//        StateController.getGameContext().setNewState(new RunningState("/SaintSeiyaTheme"));
     }
 }

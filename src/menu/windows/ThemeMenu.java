@@ -43,7 +43,6 @@ public class ThemeMenu extends GameFrameImpl {
         super.pack();
         super.setResizable(false);
         super.setFrameInCenter(this.getWidth(), this.getHeight());
-//        super.setVisible(true);
     }
 
     private void drawFrame() {
@@ -56,7 +55,7 @@ public class ThemeMenu extends GameFrameImpl {
         final JPanel eastInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
 
         drawComponentInPanel(northPanel, new ChooseThemeLabelImpl(), DISTANCE_LABEL);
-        drawComponentInPanel(westInternalSouthPanel, new BackButtonImpl(this), DISTANCE_BUTTON);
+        drawComponentInPanel(westInternalSouthPanel, new BackButtonImpl(), DISTANCE_BUTTON);
         drawComponentInPanel(eastInternalSouthPanel, new ExitButton(), DISTANCE_BUTTON);
 
         westCenterPanel.add(new SoraButtonImpl(this), BorderLayout.NORTH);

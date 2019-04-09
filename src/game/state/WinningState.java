@@ -25,4 +25,12 @@ public class WinningState implements GameState {
         this.menuWinning.setVisible(true);
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void closeFrameState() {
+        this.menuWinning.dispose();
+    }
+
 }

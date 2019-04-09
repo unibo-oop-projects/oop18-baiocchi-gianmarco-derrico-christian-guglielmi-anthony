@@ -7,7 +7,6 @@ import java.awt.Insets;
 import java.net.URL;
 
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import menu.buttons.ExitButton;
@@ -63,17 +62,13 @@ public class GameMenuMain extends AbstractGameFrame {
 //        super.setVisible(true);
     }
 
-    private JFrame getFrame() {
-        return this;
-    }
-
     private void drawButtonInPanel(final JPanel panel) {
         final GridBagConstraints cnst = new GridBagConstraints();
         final JPanel n = new GamePanelImpl();
         final JPanel c = new GamePanelImpl();
         final JPanel s = new GamePanelImpl();
-        final JButton startGame = new NewGameButton(getFrame());
-        final JButton optionGame = new InfoButton(getFrame());
+        final JButton startGame = new NewGameButton();
+        final JButton optionGame = new InfoButton();
         final JButton exitGame = new ExitButton();
         n.add(startGame);
         c.add(optionGame);
