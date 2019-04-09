@@ -118,6 +118,7 @@ public interface World {
     /**
      * Remove a game object from the world.
      * @param object : the object to remove
+     * @param <X> : object's type to remove
      */
-    void removeObject(GameObject object);
+    <X extends GameObject> void removeObject(X object);
 }

@@ -341,11 +341,12 @@ public class WorldImpl implements World {
         });
         return graph;
     }
+
     /**
      * {@inheritDoc}
      */
     @Override
-    public void removeObject(final GameObject object) {
+    public <X extends GameObject> void removeObject(final X object) {
         if (this.blocks.contains(object)) {
             this.blocks.remove(object);
             this.freeTiles.add(object.getPosition());
