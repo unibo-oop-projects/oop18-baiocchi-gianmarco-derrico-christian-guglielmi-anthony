@@ -1,0 +1,73 @@
+package model;
+
+import java.awt.Graphics2D;
+import java.awt.geom.Rectangle2D;
+
+import game.theme.EnemySprites;
+import graphics.DynamicEntityGraphicsComponent;
+import graphics.Sprite;
+import input.EnemyInputComponent;
+import input.SmartInputComponent;
+import physics.EnemyPhysicsComponent;
+import utilities.Position;
+
+/**
+ * This class realizes the smartest enemy of the game, it follows the {@link Player}, if there's a path between them.
+ */
+public class SmartEnemy extends AbstractEntity {
+
+    private final DynamicEntityGraphicsComponent gfxSmartEnemy;
+    private final EnemyInputComponent smartInputComponent;
+    private final EnemyPhysicsComponent physicsSmartEnemyComponent;
+
+    /**
+     * Builds {@code SmartEnemy}.
+     * @param position : enemy's {@link Position}.
+     * @param solid : indicates "solidity" of enemies.
+     * @param breakable : indicates that this enemy can be killed by {@link Bomb}.
+     * @param sprites : enemy's {@link Sprite}.
+     * @param world : {@link World} that contains {@code SmartEnemy}.
+     */
+    public SmartEnemy(final Position position, final boolean solid, final boolean breakable, final EnemySprites sprites, final World world) {
+        super(position, solid, breakable, world);
+        this.gfxSmartEnemy = new DynamicEntityGraphicsComponent(this, sprites);
+        this.smartInputComponent = new SmartInputComponent(this);
+        this.physicsSmartEnemyComponent = new EnemyPhysicsComponent(this);
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void update(final long elapsedTime) {
+        super.move(elapsedTime);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void processInput() {
+        this.smartInputComponent.generateCommand();
+        if (this.getPosition().isCentered()) {
+            super.processInput();
+        }
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void render(final Graphics2D g) {
+        this.gfxSmartEnemy.render(g);
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public Rectangle2D getBounds() {
+        return this.physicsSmartEnemyComponent.getBounds();
+    }
+
+}
