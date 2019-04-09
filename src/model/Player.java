@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Graphics2D;
+import java.awt.geom.Rectangle2D;
 
 import game.theme.PlayerSprites;
 import graphics.DynamicEntityGraphicsComponent;
@@ -55,5 +56,13 @@ public class Player extends AbstractEntity {
      */
     public PlayerInputComponent getInput() {
         return this.input;
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public Rectangle2D getBounds() {
+        return this.physics.getBounds();
     }
 }

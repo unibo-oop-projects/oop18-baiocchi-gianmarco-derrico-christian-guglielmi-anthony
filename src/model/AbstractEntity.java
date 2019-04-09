@@ -50,9 +50,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      * {@inheritDoc}
      */
     @Override
-    public Rectangle2D.Double getBounds() {
-        return null;
-    }
+    public abstract Rectangle2D getBounds();
 
     /**
      * to be added Dynamic Obj.

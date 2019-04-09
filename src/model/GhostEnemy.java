@@ -1,12 +1,15 @@
 package model;
 
 import java.awt.Graphics2D;
+import java.awt.geom.Rectangle2D;
 
 import game.theme.EnemySprites;
 import graphics.GhostGraphicComponent;
 import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.IaBalloomComponent;
+import physics.PhysicComponent;
+import physics.PhysicComponentImpl;
 import utilities.Position;
 
 /**
@@ -20,6 +23,7 @@ public class GhostEnemy extends AbstractEntity {
     private static final int MILLISECONDS_BETWEEN_COMMAND = 1000;
     private final EnemyInputComponent iaInputComponent;
     private final GraphicsComponent gfxEnemyComponent;
+    private final PhysicComponent phyEnemyComponent;
     private long timer;
 
     /**
@@ -34,6 +38,7 @@ public class GhostEnemy extends AbstractEntity {
         super(position, solid, breakable, world);
         this.iaInputComponent = new IaBalloomComponent(this);
         this.gfxEnemyComponent = new GhostGraphicComponent(this, sprites);
+        this.phyEnemyComponent = new PhysicComponentImpl(this);
         this.timer = System.currentTimeMillis();
     }
 
@@ -71,5 +76,13 @@ public class GhostEnemy extends AbstractEntity {
 
     private boolean enemyTimerClock(final long time) {
         return System.currentTimeMillis() - time >= MILLISECONDS_BETWEEN_COMMAND;
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public Rectangle2D getBounds() {
+        return this.phyEnemyComponent.getBounds();
     }
 }
