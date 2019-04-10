@@ -4,13 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.AbstractEntity;
-import model.SmartEnemy;
 import physics.Direction;
 
 /**
  * This realizes {@link EnemyInputComponent}.
- * It determines the {@link SmartEnemy}'s behavior: a path of {@link Direction} is calculated
- * and used in order to guide the {@link SmartEnemy}.
+ * It determines the SmartEnemy's behavior: a path of {@link Direction} is calculated
+ * and used in order to guide the SmartEnemy.
  */
 public class SmartInputComponent extends AbstractInputComponent implements EnemyInputComponent {
 

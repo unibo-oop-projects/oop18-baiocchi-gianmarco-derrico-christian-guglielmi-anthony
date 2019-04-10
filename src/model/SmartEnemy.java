@@ -5,7 +5,6 @@ import java.awt.geom.Rectangle2D;
 
 import game.theme.EnemySprites;
 import graphics.DynamicEntityGraphicsComponent;
-import graphics.Sprite;
 import input.EnemyInputComponent;
 import input.SmartInputComponent;
 import physics.EnemyPhysicsComponent;
@@ -25,7 +24,7 @@ public class SmartEnemy extends AbstractEntity {
      * @param position : enemy's {@link Position}.
      * @param solid : indicates "solidity" of enemies.
      * @param breakable : indicates that this enemy can be killed by {@link Bomb}.
-     * @param sprites : enemy's {@link Sprite}.
+     * @param sprites : enemy's {@link EnemySprites}.
      * @param world : {@link World} that contains {@code SmartEnemy}.
      */
     public SmartEnemy(final Position position, final boolean solid, final boolean breakable, final EnemySprites sprites, final World world) {
@@ -40,7 +39,7 @@ public class SmartEnemy extends AbstractEntity {
      */
     @Override
     public void update(final long elapsedTime) {
-        super.move(elapsedTime);
+        this.physicsSmartEnemyComponent.move(elapsedTime);
     }
 
     /**

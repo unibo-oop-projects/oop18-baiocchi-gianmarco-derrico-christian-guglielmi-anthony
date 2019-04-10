@@ -8,12 +8,8 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import game.engine.GameEngineImpl;
-import graphics.SpriteSheet;
 import input.Command;
 import physics.Direction;
-import utilities.FrameSizeUtils;
-import utilities.Pair;
 import utilities.Position;
 
 /**
@@ -22,11 +18,7 @@ import utilities.Position;
  */
 public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
-    private static final double MILLISECONDS_TO_SECONDS = 0.001;
-    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
-    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private final Queue<Command> commandQueue;
-    private Position previousPos;
     private Direction direction;
     private double spaceX;
     private double spaceY;
@@ -53,51 +45,35 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     public abstract Rectangle2D getBounds();
 
     /**
-     * to be added Dynamic Obj.
-     * @param nValue : new value for spaceX.
+     * {@inheritDoc}
      */
+    @Override
     public void setSpaceX(final double nValue) {
         this.spaceX = nValue;
     }
 
     /**
-     * to be added to Dynamic Obj!!!!
-     * @param spaceY : new value for spaceY.
+     * {@inheritDoc}
      */
+    @Override
     public void setSpaceY(final double spaceY) {
         this.spaceY = spaceY;
     }
 
     /**
-     * to be added to DynamicObj!!!!
-     * @return spaceX.
+     * {@inheritDoc}
      */
+    @Override
     public double getSpaceX() {
         return this.spaceX;
     }
 
     /**
-     * to be added DynamicObj interface!!!!!
-     * @return spaceY.
+     * {@inheritDoc}
      */
+    @Override
     public double getSpaceY() {
         return this.spaceY;
-    }
-
-    private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time) {
-        double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
-        double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
-        if (this.previousPos.getX() + deltaX >= UPPER_BOUND) {
-            deltaX = UPPER_BOUND - previousPos.getX();
-        } else if (this.previousPos.getX() + deltaX <= LOWER_BOUND) {
-            deltaX = LOWER_BOUND - previousPos.getX();
-        }
-        if (this.previousPos.getY() + deltaY >= UPPER_BOUND) {
-            deltaY = UPPER_BOUND - this.previousPos.getY();
-        } else if (this.previousPos.getY() + deltaY <= LOWER_BOUND) {
-            deltaY = LOWER_BOUND - this.previousPos.getY();
-        }
-        return new Pair<>(deltaX, deltaY);
     }
 
     /**
@@ -108,24 +84,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         IntStream.range(0, this.commandQueue.size())
                  .mapToObj(c -> this.commandQueue.poll())
                  .forEach(command -> command.execute());
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void move(final long elapsedTime) {
-        this.previousPos = super.getPosition();
-        final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
-        double velX = 0;
-        double velY = 0;
-        if (time > 0) {
-            velX = spaceX / time;
-            velY = spaceY / time;
-        }
-        final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time);
-        super.getPosition().setX(super.getPosition().getX() + deltas.getFirst());
-        super.getPosition().setY(super.getPosition().getY() + deltas.getSecond());
     }
 
     /**

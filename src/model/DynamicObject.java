@@ -19,9 +19,26 @@ public interface DynamicObject extends AliveObject {
     void addCommand(Command cmd);
 
     /**
-     * Makes the entity move to an other {@link Position}.
-     * @param elapsedTime : passed time between two frames.
+     * Sets the new x movement.
+     * @param spaceX : distance to run along x
      */
-    void move(long elapsedTime);
+    void setSpaceX(double spaceX);
 
+    /**
+     * Sets the new y movement.
+     * @param spaceY : distance to run along y
+     */
+    void setSpaceY(double spaceY);
+
+    /**
+     * Gets the space x.
+     * @return distance to run along x
+     */
+    double getSpaceX();
+
+    /**
+     * Gets the space y.
+     * @return distance to run along y
+     */
+    double getSpaceY();
 }

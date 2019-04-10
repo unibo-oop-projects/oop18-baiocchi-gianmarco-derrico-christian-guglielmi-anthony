@@ -38,6 +38,7 @@ public class RunningState implements GameState {
      */
     @Override
     public void runState() {
+        this.theme.getSounds().getMusicSound().play();
         this.gameRunning.setVisible(true);
         this.controller.startLoop();
     }

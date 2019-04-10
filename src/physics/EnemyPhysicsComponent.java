@@ -1,5 +1,8 @@
 package physics;
 
+import java.util.Set;
+
+import model.AbstractEntity;
 import model.GameObject;
 
 /**
@@ -12,8 +15,14 @@ public class EnemyPhysicsComponent extends AbstractDynamicPhysicsComponent {
      * Builds {@code EnemyPhysicsComponent}.
      * @param entity : enemy that gets the {@link PhysicComponent}.
      */
-    public EnemyPhysicsComponent(final GameObject entity) {
+    public EnemyPhysicsComponent(final AbstractEntity entity) {
         super(entity);
+    }
+
+    @Override
+    public void checksCollisions(final Set<? extends GameObject> walls) {
+        // TODO Auto-generated method stub
+
     }
 
 }
