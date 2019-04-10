@@ -3,22 +3,15 @@ package game.maps;
 import java.util.Set;
 
 import model.Block;
-import utilities.Position;
 
 /**
- * Class that represents a game map supplied casually.
+ * Interface to models any still blocks layout in the game map.
  */
 public interface GameMap {
 
     /**
-     * Gets free positions on the game map.
-     * @return free positions
+     * Gets the block map layout.
+     * @return map still blocks layout generated casually between three types.
      */
-    Set<Position> getFreePositions();
-
-    /**
-     * Gets blocks supplied casually (between three choices).
-     * @return unbreakable block to build a game map
-     */
-    Set<Block> getRandomUnbreakableBlocksLayout();
+    Set<Block> getMapLayout();
 }
