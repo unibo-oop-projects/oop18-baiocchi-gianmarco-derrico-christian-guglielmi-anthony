@@ -85,18 +85,18 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     }
 
     private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time) {
-        double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
-        double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
-        if (this.previousPos.getX() + deltaX >= UPPER_BOUND) {
-            deltaX = UPPER_BOUND - previousPos.getX();
-        } else if (this.previousPos.getX() + deltaX <= LOWER_BOUND) {
-            deltaX = LOWER_BOUND - previousPos.getX();
-        }
-        if (this.previousPos.getY() + deltaY >= UPPER_BOUND) {
-            deltaY = UPPER_BOUND - this.previousPos.getY();
-        } else if (this.previousPos.getY() + deltaY <= LOWER_BOUND) {
-            deltaY = LOWER_BOUND - this.previousPos.getY();
-        }
+        final double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
+        final double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
+//        if (this.previousPos.getX() + deltaX >= UPPER_BOUND) {
+//            deltaX = UPPER_BOUND - previousPos.getX();
+//        } else if (this.previousPos.getX() + deltaX <= LOWER_BOUND) {
+//            deltaX = LOWER_BOUND - previousPos.getX();
+//        }
+//        if (this.previousPos.getY() + deltaY >= UPPER_BOUND) {
+//            deltaY = UPPER_BOUND - this.previousPos.getY();
+//        } else if (this.previousPos.getY() + deltaY <= LOWER_BOUND) {
+//            deltaY = LOWER_BOUND - this.previousPos.getY();
+//        }
         return new Pair<>(deltaX, deltaY);
     }
 
