@@ -1,6 +1,7 @@
 package game.engine;
 
 import game.theme.Theme;
+import model.BalloomEnemy;
 import model.Block;
 import model.Door;
 import model.GhostEnemy;
@@ -36,7 +37,15 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      * {@inheritDoc}
      */
     @Override
-    public GhostEnemy createBalloomEnemy(final Position position, final World world) {
+    public BalloomEnemy createBalloomEnemy(final Position position, final World world) {
+        return new BalloomEnemy(position, true, true, this.theme.getSprites().getEnemySprite(), world);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public GhostEnemy createGhostEnemy(final Position position, final World world) {
         return new GhostEnemy(position, true, true, this.theme.getSprites().getGhost(), world);
     }
 

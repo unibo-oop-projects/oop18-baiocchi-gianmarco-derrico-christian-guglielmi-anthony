@@ -1,5 +1,6 @@
 package game.engine;
 
+import model.BalloomEnemy;
 import model.Block;
 import model.Door;
 import model.GhostEnemy;
@@ -14,7 +15,7 @@ import utilities.Position;
 public interface GameObjectFactory {
 
     /**
-     * Create the player.
+     * Creates the player.
      * @param position : player's position.
      * @param world : the world where to add the player
      * @return a new player
@@ -22,36 +23,44 @@ public interface GameObjectFactory {
     Player createPlayer(Position position, World world);
 
     /**
-     * Create a BalloomEnemy.
+     * Creates a BalloomEnemy.
      * @param position : enemy's position
      * @param world : the world where to add the balloom enemy
      * @return a new BalloomEnemy
      */
-    GhostEnemy createBalloomEnemy(Position position, World world);
+    BalloomEnemy createBalloomEnemy(Position position, World world);
 
     /**
-     * Create an unbreakable block.
+     * Creates a GhostEnemy.
+     * @param position : enemy's position
+     * @param world : the world where to add the ghost enemy
+     * @return a new GhostEnemy
+     */
+    GhostEnemy createGhostEnemy(Position position, World world);
+
+    /**
+     * Creates an unbreakable block.
      * @param position : block's position
      * @return a new unbreakable Block
      */
     Block createUnbreakableBlock(Position position);
 
     /**
-     * Create a breakable block.
+     * Creates a breakable block.
      * @param position : block's position
      * @return a new breakable Block
      */
     Block createBreakableBlock(Position position);
 
     /**
-     * Create a door.
+     * Creates a door.
      * @param position : door's position
      * @return a new Door
      */
     Door createDoor(Position position);
 
     /**
-     * Create a key.
+     * Creates a key.
      * @param position : key's position
      * @return a new Key
      */

@@ -16,8 +16,8 @@ import java.util.stream.IntStream;
 
 import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
-import game.maps.GameMap;
-import game.maps.GameRandomMapImpl;
+import game.maps.MapGenerator;
+import game.maps.MapGeneratorImpl;
 import game.state.GameContext;
 import game.theme.Theme;
 import graphics.SpriteSheet;
@@ -49,7 +49,7 @@ public class WorldImpl implements World {
     private static final int N_BOMBS = 5;
     private final Theme theme;
     private final GameObjectFactory factory;
-    private final GameMap map;
+    private final MapGenerator map;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
@@ -71,7 +71,7 @@ public class WorldImpl implements World {
         this.theme = theme;
         this.gameContext = gameContext;
         this.factory = new GameObjectFactoryImpl(this.theme);
-        this.map = new GameRandomMapImpl(this.factory);
+        this.map = new MapGeneratorImpl(this.factory);
         this.blocks = new HashSet<>();
         this.freeTiles = new HashSet<>();
         this.enemies = new HashSet<>();
@@ -188,7 +188,8 @@ public class WorldImpl implements World {
                                                  .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                                                  .collect(Collectors.toSet());
         final Set<DynamicObject> ballomEnemies = positions.stream()
-                                                          .map(i -> this.factory.createBalloomEnemy(
+                                                          .limit(N_ENEMIES - 3)
+                                                          .map(i -> this.factory.createGhostEnemy(
                                                                               this.freeTiles.stream()
                                                                                             .filter(p ->
                                                                                                 !this.getSafeZone().stream()
@@ -197,6 +198,17 @@ public class WorldImpl implements World {
                                                                                              .collect(Collectors.toList())
                                                                                              .get(i), this))
                                                           .collect(Collectors.toSet());
+        ballomEnemies.addAll(positions.stream()
+                                      .skip(N_ENEMIES - 3)
+                                      .map(i -> this.factory.createBalloomEnemy(
+                                                          this.freeTiles.stream()
+                                                                        .filter(p ->
+                                                                            !this.getSafeZone().stream()
+                                                                                       .filter(q -> q.compareTo(p))
+                                                                                       .findFirst().isPresent())
+                                                                         .collect(Collectors.toList())
+                                                                         .get(i), this))
+                                      .collect(Collectors.toSet()));
         this.enemies.addAll(ballomEnemies);
     }
 

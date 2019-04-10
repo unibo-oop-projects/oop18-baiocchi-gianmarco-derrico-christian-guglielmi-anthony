@@ -5,11 +5,9 @@ import java.util.Set;
 
 import game.theme.AbstractEntitySprites;
 import model.AbstractEntity;
-import model.BalloomEnemy;
 import model.Block;
 import model.Bomb;
 import model.GameObject;
-import model.GhostEnemy;
 import utilities.Position;
 
 /**
