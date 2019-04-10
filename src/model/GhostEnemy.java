@@ -8,8 +8,7 @@ import graphics.GhostGraphicComponent;
 import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.IaBalloomComponent;
-import physics.PhysicComponent;
-import physics.PhysicComponentImpl;
+import physics.EnemyPhysicsComponent;
 import utilities.Position;
 
 /**
@@ -23,7 +22,7 @@ public class GhostEnemy extends AbstractEntity {
     private static final int MILLISECONDS_BETWEEN_COMMAND = 1000;
     private final EnemyInputComponent iaInputComponent;
     private final GraphicsComponent gfxEnemyComponent;
-    private final PhysicComponent phyEnemyComponent;
+    private final EnemyPhysicsComponent phyEnemyComponent;
     private long timer;
 
     /**
@@ -38,7 +37,7 @@ public class GhostEnemy extends AbstractEntity {
         super(position, solid, breakable, world);
         this.iaInputComponent = new IaBalloomComponent(this);
         this.gfxEnemyComponent = new GhostGraphicComponent(this, sprites);
-        this.phyEnemyComponent = new PhysicComponentImpl(this);
+        this.phyEnemyComponent = new EnemyPhysicsComponent(this);
         this.timer = System.currentTimeMillis();
     }
 
@@ -47,7 +46,7 @@ public class GhostEnemy extends AbstractEntity {
     **/
     @Override
     public void update(final long elapsedTime) {
-        this.move(elapsedTime);
+        this.phyEnemyComponent.move(elapsedTime);
     }
 
     /**
