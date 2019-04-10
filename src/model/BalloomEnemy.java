@@ -1,7 +1,6 @@
 package model;
 
 import game.theme.EnemySprites;
-import graphics.Sprite;
 import physics.EnemyPhysicsComponent;
 import utilities.Position;
 
@@ -18,7 +17,7 @@ public class BalloomEnemy extends GhostEnemy {
      * @param position : Enemy's position
      * @param solid : indicates "solidity" of enemy
      * @param breakable : indicates that enemy can be killed by {@link Bomb}
-     * @param sprites : enemy {@link Sprite}.
+     * @param sprites : enemy {@link EnemySprites}.
      * @param world : {@link World} where enemy is.
      */
     public BalloomEnemy(final Position position, final boolean solid, final boolean breakable, final EnemySprites sprites, final World world) {
