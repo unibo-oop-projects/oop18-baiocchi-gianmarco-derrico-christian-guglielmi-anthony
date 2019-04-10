@@ -65,7 +65,9 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
      * @param g : the component that draws the images
      */
     private void renderAllObjects(final Graphics2D g) {
-        this.world.getKey().get().render(g);
+        if (this.world.getKey().isPresent()) {
+            this.world.getKey().get().render(g);
+        }
         this.world.getDoor().render(g);
         this.world.getBlocks().forEach(b -> b.render(g));
         this.world.getEnemies().forEach(e -> e.render(g));
