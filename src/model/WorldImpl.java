@@ -18,6 +18,7 @@ import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
 import game.maps.GameMap;
 import game.maps.GameRandomMapImpl;
+import game.state.GameContext;
 import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
@@ -59,13 +60,16 @@ public class WorldImpl implements World {
     private Optional<PickableObject> key;
     private Player player;
     private final WorldGraphicComponentImpl graphicComponent;
+    private final GameContext gameContext;
 
     /**
      * Constructor.
      * @param theme : the theme of the sprites
+     * @param gameContext the game context handler.
      */
-    public WorldImpl(final Theme theme) {
+    public WorldImpl(final Theme theme, final GameContext gameContext) {
         this.theme = theme;
+        this.gameContext = gameContext;
         this.factory = new GameObjectFactoryImpl(this.theme);
         this.map = new GameRandomMapImpl(this.factory);
         this.blocks = new HashSet<>();
@@ -339,6 +343,13 @@ public class WorldImpl implements World {
                                                        .forEach(q -> graph.addEdge(p, q, Direction.UP));
         });
         return graph;
+    }
+
+    /**
+     * @return the gameContext
+     */
+    public GameContext getGameContext() {
+        return this.gameContext;
     }
 
     /**

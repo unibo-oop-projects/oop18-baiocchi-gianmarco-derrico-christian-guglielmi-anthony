@@ -3,6 +3,7 @@ package menu.windows;
 import java.awt.Image;
 import java.net.URL;
 
+import game.state.GameContext;
 import menu.components.GameImgIcon;
 
 /**
@@ -26,9 +27,10 @@ public class GameMenuWinning extends AbstractGameMenu {
 
     /**
      * Constructor.
+     * @param gameContext the game context handler. 
      */
-    public GameMenuWinning() {
-        super(new GameImgIcon(IMAGE_URL_WINNING, SCALE, Image.SCALE_SMOOTH));
+    public GameMenuWinning(final GameContext gameContext) {
+        super(gameContext, new GameImgIcon(IMAGE_URL_WINNING, SCALE, Image.SCALE_SMOOTH));
     }
 
 }

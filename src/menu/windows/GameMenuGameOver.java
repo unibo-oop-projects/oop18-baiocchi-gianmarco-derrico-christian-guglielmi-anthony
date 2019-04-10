@@ -3,6 +3,7 @@ package menu.windows;
 import java.awt.Image;
 import java.net.URL;
 
+import game.state.GameContext;
 import menu.components.GameImgIcon;
 
 /**
@@ -25,8 +26,9 @@ public class GameMenuGameOver extends AbstractGameMenu {
 
     /**
      * Creates a new GameMenuGameOver frame with default settings.
+     * @param gameContext the game context handler. 
      */
-    public GameMenuGameOver() {
-        super(new GameImgIcon(IMG_URL_GAME_OVER, SCALE, Image.SCALE_DEFAULT));
+    public GameMenuGameOver(final GameContext gameContext) {
+        super(gameContext, new GameImgIcon(IMG_URL_GAME_OVER, SCALE, Image.SCALE_DEFAULT));
     }
 }

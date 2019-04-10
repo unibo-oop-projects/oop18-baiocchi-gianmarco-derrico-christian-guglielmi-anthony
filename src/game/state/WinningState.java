@@ -11,9 +11,10 @@ public class WinningState implements GameState {
 
     /**
      * Creates a WinningState.
+     * @param gameContext the game context handler. 
      */
-    public WinningState() {
-        this.menuWinning = new GameMenuWinning();
+    public WinningState(final GameContext gameContext) {
+        this.menuWinning = new GameMenuWinning(gameContext);
     }
 
     /**

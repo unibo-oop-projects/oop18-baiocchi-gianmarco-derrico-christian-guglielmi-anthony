@@ -6,6 +6,7 @@ import java.awt.GridBagLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
+import game.state.GameContext;
 import menu.buttons.ExitButton;
 import menu.buttons.MainMenuButton;
 import menu.components.GameFrameImpl;
@@ -34,14 +35,15 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
      * Creates a new GameMenuGameOver frame with default settings and specified background image.
      * 
      * @param backgroundImage the background image to be load.
+     * @param gameContext the game context handler. 
      */
-    public AbstractGameMenu(final ImageIcon backgroundImage) {
+    public AbstractGameMenu(final GameContext gameContext, final ImageIcon backgroundImage) {
         super(new BorderLayout());
         final JPanel westInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
         final JPanel eastInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
         this.southPanel = new GamePanelImpl(new BorderLayout());
         this.northPanel = new GamePanelImpl(backgroundImage);
-        drawComponentInPanel(westInternalSouthPanel, new MainMenuButton(), DISTANCE_BUTTON);
+        drawComponentInPanel(westInternalSouthPanel, new MainMenuButton(gameContext), DISTANCE_BUTTON);
         drawComponentInPanel(eastInternalSouthPanel, new ExitButton(), DISTANCE_BUTTON);
         this.southPanel.add(westInternalSouthPanel, BorderLayout.WEST);
         this.southPanel.add(eastInternalSouthPanel, BorderLayout.EAST);

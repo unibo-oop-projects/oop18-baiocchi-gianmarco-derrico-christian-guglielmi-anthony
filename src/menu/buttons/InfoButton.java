@@ -1,6 +1,6 @@
 package menu.buttons;
 
-import main.GameMain;
+import game.state.GameContext;
 import menu.components.GameButtonImpl;
 
 /**
@@ -19,11 +19,11 @@ public class InfoButton extends GameButtonImpl {
 
     /**
      * Creates a "info" button.
+     * 
+     * @param gameContext the game context handler. 
      */
-    public InfoButton() {
+    public InfoButton(final GameContext gameContext) {
         super(INFO);
-        super.addActionListener(l -> {
-            GameMain.GAME_STATE.getGameContext().getInfo();
-        });
+        super.addActionListener(l -> gameContext.getInfo());
     }
 }

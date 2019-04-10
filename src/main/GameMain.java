@@ -1,6 +1,6 @@
 package main;
 
-import game.state.GameStateController;
+import game.state.GameContext;
 
 /**
  * This class contains the main method. This is the launcher class for Bomberman game.
@@ -10,7 +10,6 @@ public final class GameMain {
 
     /**
      */
-    public static final GameStateController GAME_STATE = new GameStateController(); 
 
     private GameMain() {
     }
@@ -21,6 +20,6 @@ public final class GameMain {
      * @param args not used
      */
     public static void main(final String... args) {
-        GAME_STATE.getGameContext().getMainMenu().runState();
+        new GameContext().getMainMenu();
     }
 }

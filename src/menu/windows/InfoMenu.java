@@ -6,6 +6,7 @@ import java.net.URL;
 
 import javax.swing.JPanel;
 
+import game.state.GameContext;
 import menu.components.GameFrameImpl;
 import menu.components.GamePanelImpl;
 import menu.theme.buttons.BackButtonImpl;
@@ -26,14 +27,15 @@ public class InfoMenu extends GameFrameImpl {
     /**
      *  It builds the info window with back button on bottom,
      *  info label on top, and a little game description in the center.
+     *  @param gameContext the game context handler.
      */
-    public InfoMenu() {
+    public InfoMenu(final GameContext gameContext) {
         super(new BorderLayout());
         final JPanel north = new GamePanelImpl();
         final JPanel center = new GamePanelImpl(IMG_URL, IMAGE_SCALE);
         final JPanel south = new GamePanelImpl();
         north.add(new InfoLabel());
-        south.add(new BackButtonImpl());
+        south.add(new BackButtonImpl(gameContext));
         this.getContentPane().add(north, BorderLayout.NORTH);
         this.getContentPane().add(center, BorderLayout.CENTER);
         this.getContentPane().add(south, BorderLayout.SOUTH);

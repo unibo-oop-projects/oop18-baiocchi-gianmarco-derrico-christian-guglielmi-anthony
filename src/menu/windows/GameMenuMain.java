@@ -9,6 +9,7 @@ import java.net.URL;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import game.state.GameContext;
 import menu.buttons.ExitButton;
 import menu.buttons.InfoButton;
 import menu.buttons.NewGameButton;
@@ -41,14 +42,15 @@ public class GameMenuMain extends AbstractGameFrame {
 
     /**
      * Creates a new GameMenuStart frame with default settings.
+     * @param gameContext the game context handler.
      */
-    public GameMenuMain() {
+    public GameMenuMain(final GameContext gameContext) {
         super();
         final JPanel eastPanel = new GamePanelImpl(new BorderLayout());
         final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST, SCALE_IMG_WEST);
         final JPanel internalJpanel = new GamePanelImpl(new GridBagLayout());
 
-        drawButtonInPanel(internalJpanel);
+        drawButtonInPanel(gameContext, internalJpanel);
         eastPanel.add(new GameLabelImpl(IMG_URL_EAST, SCALE_IMG_EAST), BorderLayout.NORTH);
         eastPanel.add(internalJpanel, BorderLayout.CENTER);
 
@@ -62,13 +64,13 @@ public class GameMenuMain extends AbstractGameFrame {
 //        super.setVisible(true);
     }
 
-    private void drawButtonInPanel(final JPanel panel) {
+    private void drawButtonInPanel(final GameContext gameContext, final JPanel panel) {
         final GridBagConstraints cnst = new GridBagConstraints();
         final JPanel n = new GamePanelImpl();
         final JPanel c = new GamePanelImpl();
         final JPanel s = new GamePanelImpl();
-        final JButton startGame = new NewGameButton();
-        final JButton optionGame = new InfoButton();
+        final JButton startGame = new NewGameButton(gameContext);
+        final JButton optionGame = new InfoButton(gameContext);
         final JButton exitGame = new ExitButton();
         n.add(startGame);
         c.add(optionGame);

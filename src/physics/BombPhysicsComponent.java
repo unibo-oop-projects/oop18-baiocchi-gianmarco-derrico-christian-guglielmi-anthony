@@ -76,5 +76,4 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
                 .map(block -> block.getPosition()).collect(Collectors.toList());
         return breakableBlocks.contains(flamePosition);
     }
-
 }

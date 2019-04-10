@@ -1,6 +1,6 @@
 package menu.buttons;
 
-import main.GameMain;
+import game.state.GameContext;
 import menu.components.GameButtonImpl;
 
 /**
@@ -20,11 +20,11 @@ public class NewGameButton extends GameButtonImpl {
 
     /**
      * Creates a "new game" button.
+     * 
+     * @param gameContext the game context handler. 
      */
-    public NewGameButton() {
+    public NewGameButton(final GameContext gameContext) {
         super(START);
-        super.addActionListener(l -> {
-            GameMain.GAME_STATE.getGameContext().getChooseTheme();
-        });
+        super.addActionListener(l -> gameContext.getChooseTheme());
     }
 }

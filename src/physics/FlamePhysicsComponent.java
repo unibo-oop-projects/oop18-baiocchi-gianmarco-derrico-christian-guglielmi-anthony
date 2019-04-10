@@ -6,11 +6,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import main.GameMain;
 import model.Bomb;
 import model.Flame;
 import model.GameObject;
-import model.Player;
 import model.World;
 
 /**
@@ -34,7 +32,7 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
     public final void checksCollisions(final Set<? extends GameObject> objects) {
         final World world = this.entity.getBomb().getWorld();
         detonateBomb(world.getBombs(), world);
-        killPlayer(world.getPlayer());
+        killPlayer(world);
         removeBurntObjects(getBurntObjectWithoutBombs(objects, world).iterator(), world);
     }
 
@@ -58,9 +56,9 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
         }
     }
 
-    private void killPlayer(final Player player) {
-        if (this.getBounds().intersects(player.getBounds())) {
-            GameMain.GAME_STATE.getGameContext().getGameOver();
+    private void killPlayer(final World world) {
+        if (this.getBounds().intersects(world.getPlayer().getBounds())) {
+            world.getGameContext().getGameOver();
         }
     }
 }

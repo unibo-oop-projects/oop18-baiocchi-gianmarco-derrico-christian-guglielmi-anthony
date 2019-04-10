@@ -24,11 +24,12 @@ public class RunningState implements GameState {
 
     /**
      * Constructor.
+     * @param gameContext the game context handler.
      * @param folder : the directory where there is the theme
      */
-    public RunningState(final String folder) {
+    public RunningState(final GameContext gameContext, final String folder) {
         this.theme = loadTheme(folder);
-        final World world = new WorldImpl(this.theme);
+        final World world = new WorldImpl(this.theme, gameContext);
         //TODO instead 1 it has to be WorldImpl.N_POWERUPS
         this.gameRunning = new GameRunning(world.getCanvas(), 1);
         controller = new GameEngineImpl(world);

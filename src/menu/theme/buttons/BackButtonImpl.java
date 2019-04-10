@@ -1,5 +1,6 @@
 package menu.theme.buttons;
 
+import game.state.GameContext;
 import menu.buttons.MainMenuButton;
 
 /**
@@ -16,9 +17,11 @@ public class BackButtonImpl extends MainMenuButton {
     /**
      * Builds a button to back in the main menu window starting
      * from theme menu.
+     * 
+     * @param gameContext the game context handler.
      */
-    public BackButtonImpl() {
-        super();
+    public BackButtonImpl(final GameContext gameContext) {
+        super(gameContext);
         this.setText("BACK");
     }
 }

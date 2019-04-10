@@ -10,11 +10,12 @@ public class ChooseThemeState implements GameState {
     private final ThemeMenu themeMenu;
 
     /**
-     * 
+     * Creates a ChooseThemeState.
+     * @param gameContext the game context handler. 
      */
-    public ChooseThemeState() {
+    public ChooseThemeState(final GameContext gameContext) {
         super();
-        this.themeMenu = new ThemeMenu();
+        this.themeMenu = new ThemeMenu(gameContext);
     }
 
     /**

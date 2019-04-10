@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 
+import game.state.GameContext;
 import game.theme.Theme;
 import utilities.Graph;
 import utilities.Position;
@@ -101,6 +102,12 @@ public interface World {
      * @return free positions graph
      */
     Graph getFreePositionsGraph();
+
+    /**
+     * Gets the game context handler.
+     * @return the game context handler.
+     */
+    GameContext getGameContext();
 
     /**
      * Adds a bomb in the world.

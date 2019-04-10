@@ -23,11 +23,11 @@ public class GameContext {
      */
     public GameContext() {
         this.currentState = Optional.empty();
-        this.mainMenu = new MainMenuState();
-        this.chooseTheme = new ChooseThemeState();
-        this.gameOver = new GameOverState();
-        this.winner = new WinningState();
-        this.info = new InfoMenuState();
+        this.mainMenu = new MainMenuState(this);
+        this.chooseTheme = new ChooseThemeState(this);
+        this.gameOver = new GameOverState(this);
+        this.winner = new WinningState(this);
+        this.info = new InfoMenuState(this);
         this.runningState = Optional.empty();
     }
 
@@ -101,7 +101,7 @@ public class GameContext {
      * @return the running state.
      */
     public RunningState getRunning(final String folder) {
-        runningState = Optional.of(new RunningState(folder));
+        runningState = Optional.of(new RunningState(this, folder));
         setNewState(runningState.get());
         return runningState.get();
     }

@@ -11,10 +11,12 @@ public class MainMenuState implements GameState {
 
     /**
      * Creates a MainMenuState.
+     * @param gameContext the game context handler.
      */
-    public MainMenuState() {
-        this.mainMenu = new GameMenuMain();
+    public MainMenuState(final GameContext gameContext) {
+        this.mainMenu = new GameMenuMain(gameContext);
     }
+
     /**
      * {@inheritDoc}
      */

@@ -1,6 +1,6 @@
 package menu.buttons;
 
-import main.GameMain;
+import game.state.GameContext;
 import menu.components.GameButtonImpl;
 
 /**
@@ -20,11 +20,10 @@ public class MainMenuButton extends GameButtonImpl {
     /**
      * Creates a "main menu" button.
      * 
+     * @param gameContext the game context handler. 
      */
-    public MainMenuButton() {
+    public MainMenuButton(final GameContext gameContext) {
         super(MAIN_MENU);
-        super.addActionListener(l -> {
-            GameMain.GAME_STATE.getGameContext().getMainMenu();
-        });
+        super.addActionListener(l -> gameContext.getMainMenu());
     }
 }

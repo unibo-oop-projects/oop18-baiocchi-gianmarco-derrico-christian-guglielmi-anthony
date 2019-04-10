@@ -11,10 +11,11 @@ public class InfoMenuState implements GameState {
 
     /**
      * Creates the infoMenuState.
+     * @param gameContext the game context handler. 
      */
-    public InfoMenuState() {
+    public InfoMenuState(final GameContext gameContext) {
         super();
-        this.info = new InfoMenu();
+        this.info = new InfoMenu(gameContext);
     }
 
     /**

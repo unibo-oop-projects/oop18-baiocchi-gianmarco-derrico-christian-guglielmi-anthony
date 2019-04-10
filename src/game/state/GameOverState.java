@@ -11,9 +11,10 @@ public class GameOverState implements GameState {
 
     /**
      * Creates a GameOverState.
+     * @param gameContext the game context handler. 
      */
-    public GameOverState() {
-        this.gameOver = new GameMenuGameOver();
+    public GameOverState(final GameContext gameContext) {
+        this.gameOver = new GameMenuGameOver(gameContext);
     }
     /**
      * {@inheritDoc}
