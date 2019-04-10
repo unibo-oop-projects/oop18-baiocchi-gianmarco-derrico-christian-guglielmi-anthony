@@ -1,9 +1,15 @@
 package graphics;
 
 import java.awt.Graphics2D;
+import java.util.Set;
 
 import game.theme.AbstractEntitySprites;
 import model.AbstractEntity;
+import model.BalloomEnemy;
+import model.Block;
+import model.Bomb;
+import model.GameObject;
+import model.GhostEnemy;
 import utilities.Position;
 
 /**
@@ -25,16 +31,25 @@ public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
      */
     @Override
     public void render(final Graphics2D graphics) {
-        if (!super.getEntity()
-                  .getWorld()
-                  .getBlocks()
-                  .stream()
-                  .map(b -> b.getPosition())
-                  .anyMatch(p -> p.equals(new Position(super.getEntity()
-                                                            .getPosition()
-                                                            .setInTile(super.getEntity().getPosition()))))) {
+        final Set<? extends GameObject> obj = super.getEntity().getWorld().getAllGameObjects();
+        if (!obj.stream()
+               .filter(o -> o.getClass().equals(Bomb.class) || o.getClass().equals(Block.class))
+               .map(m -> m.getPosition())
+               .anyMatch(p -> p.equals(new Position(super.getEntity()
+                                                         .getPosition()
+                                                         .setInTile(super.getEntity().getPosition()))))) {
             super.render(graphics);
         }
+//)
+//        if (super.getEntity()
+//                  .getWorld()
+//                  .get
+//                  .stream()
+//                  .anyMatch(p -> p.equals(new Position(super.getEntity()
+//                                                            .getPosition()
+//                                                            .setInTile(super.getEntity().getPosition()))))) {
+//            super.render(graphics);
+//        }
     }
 
 }
