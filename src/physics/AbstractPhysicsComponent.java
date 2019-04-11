@@ -17,6 +17,7 @@ public abstract class AbstractPhysicsComponent extends PhysicComponentImpl {
         super(entity);
     }
 
+
     /**
      * Check a generic collision with this entity.
      * @param tile : object which to check the collision
