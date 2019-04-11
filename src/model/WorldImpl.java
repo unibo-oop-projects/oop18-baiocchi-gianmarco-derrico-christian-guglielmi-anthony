@@ -4,6 +4,7 @@ import java.awt.Canvas;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -45,7 +46,10 @@ public class WorldImpl implements World {
     private static final int END_SAFE_ZONE = 3;
     private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 4;
     private static final int MIN_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
-    private static final int N_ENEMIES = 5;
+    private static final int N_GHOST_ENEMY = 2;
+    private static final int N_BALLOM_ENEMY = 2;
+    private static final int N_SMART_ENEMY = 2;
+    private static final int N_ENEMIES = N_GHOST_ENEMY + N_BALLOM_ENEMY + N_SMART_ENEMY;
     private static final int N_BOMBS = 5;
     private final Theme theme;
     private final GameObjectFactory factory;
@@ -182,13 +186,12 @@ public class WorldImpl implements World {
      * Initializations of enemies.
      */
     private void initilizeEnemies() {
-        //TODO create other kinds of enemies
         final Random r = new Random();
         final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
                                                  .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                                                  .collect(Collectors.toSet());
         final Set<DynamicObject> ballomEnemies = positions.stream()
-                                                          .limit(N_ENEMIES - 3)
+                                                          .limit(N_GHOST_ENEMY)
                                                           .map(i -> this.factory.createGhostEnemy(
                                                                               this.freeTiles.stream()
                                                                                             .filter(p ->
@@ -199,8 +202,19 @@ public class WorldImpl implements World {
                                                                                              .get(i), this))
                                                           .collect(Collectors.toSet());
         ballomEnemies.addAll(positions.stream()
-                                      .skip(N_ENEMIES - 3)
+                                      .skip(N_BALLOM_ENEMY)
                                       .map(i -> this.factory.createBalloomEnemy(
+                                                          this.freeTiles.stream()
+                                                                        .filter(p ->
+                                                                            !this.getSafeZone().stream()
+                                                                                       .filter(q -> q.compareTo(p))
+                                                                                       .findFirst().isPresent())
+                                                                         .collect(Collectors.toList())
+                                                                         .get(i), this))
+                                      .collect(Collectors.toSet()));
+        ballomEnemies.addAll(positions.stream()
+                                      .skip(N_ENEMIES - N_SMART_ENEMY)
+                                      .map(i -> this.factory.createSmartEnemy(
                                                           this.freeTiles.stream()
                                                                         .filter(p ->
                                                                             !this.getSafeZone().stream()
@@ -331,29 +345,49 @@ public class WorldImpl implements World {
     @Override
     public Graph getFreePositionsGraph() {
         final Graph graph = new GraphImpl();
-        this.freeTiles.forEach(p -> {
-                                        graph.addNode(p);
-                                        this.freeTiles.stream()
-                                                      .filter(q -> !q.compareTo(p))
-                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                  p.getX()) == 0)
-                                                      .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getX()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getY()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getY()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.UP));
-        });
+//        this.freeTiles.forEach(p -> {
+//                                        graph.addNode(p);
+//                                        this.freeTiles.stream()
+//                                                      .filter(q -> !q.compareTo(p))
+//                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME,
+//                                                                                  p.getX()) == 0)
+//                                                      .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
+//                                        this.freeTiles.stream()
+//                                                       .filter(q -> !q.compareTo(p))
+//                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME,
+//                                                                                   p.getX()) == 0)
+//                                                       .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
+//                                        this.freeTiles.stream()
+//                                                       .filter(q -> !q.compareTo(p))
+//                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME,
+//                                                                                   p.getY()) == 0)
+//                                                       .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
+//                                        this.freeTiles.stream()
+//                                                       .filter(q -> !q.compareTo(p))
+//                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME,
+//                                                                                   p.getY()) == 0)
+//                                                       .forEach(q -> graph.addEdge(p, q, Direction.UP));
+//        });
+        final Iterator<Position> it = this.freeTiles.stream().collect(Collectors.toList()).iterator();
+        while (it.hasNext()) {
+            final Position p = it.next();
+            graph.addNode(p);
+            final Iterator<Position> it2 = this.freeTiles.stream().collect(Collectors.toList()).iterator();
+            while (it2.hasNext()) {
+                if (!it2.next().equals(p)) {
+                    final Position q = it.next();
+                    if (Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getX()) == 0) {
+                        graph.addEdge(p, q, Direction.RIGHT);
+                    } else if (Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getX()) == 0) {
+                        graph.addEdge(p, q, Direction.LEFT);
+                    } else if (Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()) == 0) {
+                        graph.addEdge(p, q, Direction.DOWN);
+                    } else if (Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()) == 0) {
+                        graph.addEdge(p, q, Direction.UP);
+                    }
+                }
+            }
+        }
         return graph;
     }
 
