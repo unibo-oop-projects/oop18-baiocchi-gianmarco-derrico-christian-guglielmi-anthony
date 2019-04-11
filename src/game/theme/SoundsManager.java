@@ -14,7 +14,6 @@ import sounds.SoundImpl;
 public class SoundsManager {
 
     private Sound explosion;
-    private Sound walking;
     private Sound music;
     private Sound door;
 
@@ -29,20 +28,11 @@ public class SoundsManager {
     public SoundsManager(final String folder) {
         try {
             this.explosion = new SoundImpl("/explosion.wav");
-            this.walking = new SoundImpl("/running.wav");
             this.music = new SoundImpl(folder + "/music.wav");
             this.door = new SoundImpl("/door.wav");
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             e.printStackTrace();
         }
-    }
-
-    /**
-     * Getter for walking sound.
-     * @return walking sound
-     */
-    public Sound getWalkingSound() {
-        return this.walking;
     }
 
     /**
