@@ -89,6 +89,17 @@ public class GraphImpl implements Graph {
         return Collections.emptyList();
     }
 
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public String toString() {
+        final StringBuilder string = new StringBuilder();
+        this.graph.keySet().forEach(a -> string.append("Vertex " + a.toString() + " -> "
+                                                        + this.getNeighbours(a.getPosition()) + "\n"));
+        return string.toString();
+    }
+
     private Direction getDirection(final Vertex source, final Vertex destination) {
         return this.graph.get(source).get(destination);
     }
