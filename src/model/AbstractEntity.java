@@ -83,19 +83,19 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         return this.spaceY;
     }
 
-    private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time) {
-        final double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
-        final double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
-//        if (this.previousPos.getX() + deltaX >= UPPER_BOUND) {
-//            deltaX = UPPER_BOUND - previousPos.getX();
-//        } else if (this.previousPos.getX() + deltaX <= LOWER_BOUND) {
-//            deltaX = LOWER_BOUND - previousPos.getX();
-//        }
-//        if (this.previousPos.getY() + deltaY >= UPPER_BOUND) {
-//            deltaY = UPPER_BOUND - this.previousPos.getY();
-//        } else if (this.previousPos.getY() + deltaY <= LOWER_BOUND) {
-//            deltaY = LOWER_BOUND - this.previousPos.getY();
-//        }
+    private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time, final Position previousPos) {
+        double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
+        double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
+        if (previousPos.getX() + deltaX >= UPPER_BOUND) {
+            deltaX = UPPER_BOUND - previousPos.getX();
+        } else if (previousPos.getX() + deltaX <= LOWER_BOUND) {
+            deltaX = LOWER_BOUND - previousPos.getX();
+        }
+        if (previousPos.getY() + deltaY >= UPPER_BOUND) {
+            deltaY = UPPER_BOUND - previousPos.getY();
+        } else if (previousPos.getY() + deltaY <= LOWER_BOUND) {
+            deltaY = LOWER_BOUND - previousPos.getY();
+        }
         return new Pair<>(deltaX, deltaY);
     }
 
@@ -114,8 +114,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      */
     @Override
     public void move(final long elapsedTime) {
-        //this.previousPos = super.getPosition();
-        //final Position previousPos = super.getPosition();
+        final Position previousPos = super.getPosition();
         final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
         double velX = 0;
         double velY = 0;
@@ -123,7 +122,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
             velX = spaceX / time;
             velY = spaceY / time;
         }
-        final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time);
+        final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time, previousPos);
         super.getPosition().setX(super.getPosition().getX() + deltas.getFirst());
         super.getPosition().setY(super.getPosition().getY() + deltas.getSecond());
     }

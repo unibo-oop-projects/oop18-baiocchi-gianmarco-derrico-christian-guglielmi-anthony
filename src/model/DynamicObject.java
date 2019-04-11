@@ -41,4 +41,10 @@ public interface DynamicObject extends AliveObject {
      * @return distance to run along y
      */
     double getSpaceY();
+
+    /**
+     * Makes {@link DynamicObject} to move.
+     * @param elapsedTime : time between two frames.
+     */
+    void move(long elapsedTime);
 }

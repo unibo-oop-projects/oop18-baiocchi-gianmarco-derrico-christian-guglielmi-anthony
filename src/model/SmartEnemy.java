@@ -39,7 +39,7 @@ public class SmartEnemy extends AbstractEntity {
      */
     @Override
     public void update(final long elapsedTime) {
-        //this.physicsSmartEnemyComponent.move(elapsedTime);
+        this.move(elapsedTime);
     }
 
     /**

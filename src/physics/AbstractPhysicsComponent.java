@@ -28,8 +28,8 @@ public abstract class AbstractPhysicsComponent extends PhysicComponentImpl {
     }
 
     /**
-     * Method to check any wall collision.
-     * @param walls : walls on which to check the collision
+     * Method to check any collision.
+     * @param objects : objects entity can collide with.
      */
-    public abstract void checksCollisions(Set<? extends GameObject> walls);
+    public abstract void checksCollisions(Set<? extends GameObject> objects);
 }

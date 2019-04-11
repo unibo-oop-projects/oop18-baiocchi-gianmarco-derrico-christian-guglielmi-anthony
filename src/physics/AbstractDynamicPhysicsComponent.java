@@ -12,9 +12,9 @@ import model.GameObject;
  */
 public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsComponent {
 
-    private static final int POSITION_ADJUSTMENT = 0;
-    private static final int HEIGHT_ADJUSTMENT = 0;
-    private static final int WIDTH_ADJUSTMENT = 0;
+    private static final int POSITION_ADJUSTMENT = 10;
+    private static final int HEIGHT_ADJUSTMENT = 5;
+    private static final int WIDTH_ADJUSTMENT = 20;
 
     /**
      * Constructor.

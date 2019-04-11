@@ -46,7 +46,7 @@ public class GhostEnemy extends AbstractEntity {
     **/
     @Override
     public void update(final long elapsedTime) {
-        //this.phyEnemyComponent.move(elapsedTime);
+        this.move(elapsedTime);
     }
 
     /**
