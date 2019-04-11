@@ -3,7 +3,7 @@ package model;
 /**
  * This is a functional interface, created for the propriety of any pickable object.
  */
-public interface PowerUPAction {
+public interface PowerUpAction {
 
     /**
      * execute the object's propriety.
