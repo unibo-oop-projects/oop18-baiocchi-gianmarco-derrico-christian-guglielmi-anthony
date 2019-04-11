@@ -34,10 +34,9 @@ public class SoundImpl implements Sound {
      */
     @Override
     public void play() {
-        if (!this.clip.isRunning()) {
-            this.clip.setFramePosition(FIRST_SONG_FRAME);
-            this.clip.start();
-        }
+        this.clip.stop();
+        this.clip.setFramePosition(FIRST_SONG_FRAME);
+        this.clip.start();
     }
 
     /**
