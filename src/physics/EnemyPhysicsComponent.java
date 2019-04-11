@@ -6,7 +6,7 @@ import model.AbstractEntity;
  * This class realizes {@link PhysicComponent} for all the enemies in the game.
  *
  */
-public class EnemyPhysicsComponent extends AbstractDynamicPhysicsComponent {
+public class EnemyPhysicsComponent extends DynamicPhysicsComponent {
 
     /**
      * Builds {@code EnemyPhysicsComponent}.

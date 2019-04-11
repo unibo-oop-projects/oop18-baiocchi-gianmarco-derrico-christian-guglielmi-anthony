@@ -7,7 +7,8 @@ import game.theme.PlayerSprites;
 import graphics.DynamicEntityGraphicsComponent;
 import graphics.GraphicsComponent;
 import input.PlayerInputComponent;
-import physics.PlayerPhysicsComponent;
+import input.PlayerInputComponentImpl;
+import physics.DynamicPhysicsComponent;
 import utilities.Position;
 
 /**
@@ -17,7 +18,7 @@ public class Player extends AbstractEntity {
 
     private final PlayerInputComponent input;
     private final GraphicsComponent gfx;
-    private final PlayerPhysicsComponent physics;
+    private final DynamicPhysicsComponent physics;
 
     /**
      * Constructor.
@@ -29,9 +30,9 @@ public class Player extends AbstractEntity {
      */
     public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites, final World world) {
         super(position, solid, breakable, world);
-        this.input = new PlayerInputComponent(this);
+        this.input = new PlayerInputComponentImpl(this);
         this.gfx = new DynamicEntityGraphicsComponent(this, sprites);
-        this.physics = new PlayerPhysicsComponent(this);
+        this.physics = new DynamicPhysicsComponent(this);
     }
 
     /**

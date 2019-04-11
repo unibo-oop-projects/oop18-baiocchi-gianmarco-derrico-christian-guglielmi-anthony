@@ -10,7 +10,7 @@ import model.GameObject;
 /**
  * Class to manage any dynamic entity physics.
  */
-public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsComponent {
+public class DynamicPhysicsComponent extends AbstractPhysicsComponent {
 
     private static final int POSITION_ADJUSTMENT = 10;
     private static final int HEIGHT_ADJUSTMENT = 5;
@@ -20,7 +20,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * Constructor.
      * @param entity : to manage its physics
      */
-    public AbstractDynamicPhysicsComponent(final DynamicObject entity) {
+    public DynamicPhysicsComponent(final DynamicObject entity) {
         super(entity);
     }
 
