@@ -2,6 +2,7 @@ package model;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
+import java.util.Optional;
 
 import game.theme.PlayerSprites;
 import graphics.DynamicEntityGraphicsComponent;
@@ -19,13 +20,15 @@ public class Player extends AbstractEntity {
     private final PlayerInputComponent input;
     private final GraphicsComponent gfx;
     private final DynamicPhysicsComponent physics;
+    private final Optional<PickableObject> key;
+    private final Door door;
 
     /**
      * Constructor.
      * @param position : set player position
      * @param solid : set if it's solid or not
      * @param breakable : set if it's breakable or not
-     * @param sprites : object that contains every player's srptie
+     * @param sprites : object that contains every player's sprite
      * @param world : world reference
      */
     public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites, final World world) {
@@ -33,6 +36,8 @@ public class Player extends AbstractEntity {
         this.input = new PlayerInputComponentImpl(this);
         this.gfx = new DynamicEntityGraphicsComponent(this, sprites);
         this.physics = new DynamicPhysicsComponent(this);
+        this.key = world.getKey();
+        this.door = world.getDoor();
     }
 
     /**
@@ -42,6 +47,7 @@ public class Player extends AbstractEntity {
     public void update(final long elapsedTime) {
         this.move(elapsedTime);
         this.physics.checksCollisions(super.getWorld().getBlocks());
+        this.checkKey();
     }
 
     /**
@@ -65,5 +71,12 @@ public class Player extends AbstractEntity {
     @Override
     public Rectangle2D getBounds() {
         return this.physics.getBounds();
+    }
+
+    private void checkKey() {
+        if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
+            this.door.open();
+            this.getWorld().removeObject(this.key.get());
+        }
     }
 }
