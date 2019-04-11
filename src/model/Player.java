@@ -17,10 +17,10 @@ import utilities.Position;
  */
 public class Player extends AbstractEntity {
 
-    private final PlayerInputComponentImpl input;
+    private final PlayerInputComponent input;
     private final GraphicsComponent gfx;
     private final DynamicPhysicsComponent physics;
-    private final Optional<PickableObject> key;
+    private Optional<PickableObject> key;
     private final Door door;
 
     /**
@@ -77,6 +77,7 @@ public class Player extends AbstractEntity {
         if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
             this.door.open();
             this.getWorld().removeObject(this.key.get());
+            this.key = Optional.empty();
         }
     }
 }
