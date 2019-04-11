@@ -17,7 +17,7 @@ import utilities.Position;
  */
 public class Player extends AbstractEntity {
 
-    private final PlayerInputComponent input;
+    private final PlayerInputComponentImpl input;
     private final GraphicsComponent gfx;
     private final DynamicPhysicsComponent physics;
     private final Optional<PickableObject> key;
