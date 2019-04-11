@@ -12,7 +12,6 @@ import model.GameObject;
  */
 public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsComponent {
 
-    private static final double MILLISECONDS_TO_SECONDS = 0.001;
     private static final int POSITION_ADJUSTMENT = 0;
     private static final int HEIGHT_ADJUSTMENT = 0;
     private static final int WIDTH_ADJUSTMENT = 0;
