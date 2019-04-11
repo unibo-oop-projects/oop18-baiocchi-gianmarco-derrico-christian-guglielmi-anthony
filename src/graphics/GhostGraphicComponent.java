@@ -5,19 +5,17 @@ import java.util.Set;
 
 import game.theme.AbstractEntitySprites;
 import model.AbstractEntity;
-import model.Block;
-import model.Bomb;
 import model.GameObject;
 import utilities.Position;
 
 /**
- * This class realizes the {@link GraphicsComponent} for {@link GhostEnemy}.
+ * This class realizes the {@link GraphicsComponent} for Ghost Enemy.
  */
 public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
 
     /**
      * Builds {@code GhostGraphicComponent}.
-     * @param entity : {@link GhostEnemy} to draw.
+     * @param entity : GhostEnemy to draw.
      * @param sprites : Ghost sprite images.
      */
     public GhostGraphicComponent(final AbstractEntity entity, final AbstractEntitySprites sprites) {
@@ -25,29 +23,20 @@ public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
     }
 
     /**
-     * Renders {@link BalloomEnemy} only if they are not on a {@link Block}.
+     * Renders BalloomEnemy only if they are not on a Block or a Bomb.
      */
     @Override
     public void render(final Graphics2D graphics) {
         final Set<? extends GameObject> obj = super.getEntity().getWorld().getAllGameObjects();
         if (!obj.stream()
-               .filter(o -> o.getClass().equals(Bomb.class) || o.getClass().equals(Block.class))
+               .filter(o -> super.getEntity().getWorld().getBombs().contains(o)
+                       || super.getEntity().getWorld().getBlocks().contains(o))
                .map(m -> m.getPosition())
                .anyMatch(p -> p.equals(new Position(super.getEntity()
                                                          .getPosition()
                                                          .setInTile(super.getEntity().getPosition()))))) {
             super.render(graphics);
         }
-//)
-//        if (super.getEntity()
-//                  .getWorld()
-//                  .get
-//                  .stream()
-//                  .anyMatch(p -> p.equals(new Position(super.getEntity()
-//                                                            .getPosition()
-//                                                            .setInTile(super.getEntity().getPosition()))))) {
-//            super.render(graphics);
-//        }
     }
 
 }
