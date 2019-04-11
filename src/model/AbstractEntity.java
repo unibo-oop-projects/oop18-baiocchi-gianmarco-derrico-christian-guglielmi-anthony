@@ -9,10 +9,8 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import game.engine.GameEngineImpl;
-import graphics.SpriteSheet;
 import input.Command;
 import physics.Direction;
-import utilities.FrameSizeUtils;
 import utilities.Pair;
 import utilities.Position;
 
@@ -23,10 +21,10 @@ import utilities.Position;
 public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
     private static final double MILLISECONDS_TO_SECONDS = 0.001;
-    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (0 * SpriteSheet.SPRITE_SIZE_IN_GAME);
-    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
+//    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (0 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+//    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private final Queue<Command> commandQueue;
-    private Position previousPos;
+//    private Position previousPos;
     private Direction direction;
     private double spaceX;
     private double spaceY;
@@ -115,7 +113,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      */
     @Override
     public void move(final long elapsedTime) {
-        this.previousPos = super.getPosition();
+        //this.previousPos = super.getPosition();
         final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
         double velX = 0;
         double velY = 0;

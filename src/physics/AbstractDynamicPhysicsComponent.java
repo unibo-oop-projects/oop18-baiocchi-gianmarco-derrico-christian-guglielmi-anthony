@@ -20,7 +20,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * @param entity : to manage its physics
      */
     public AbstractDynamicPhysicsComponent(final GameObject entity) {
-        super(entity);
+        //super(entity);
     }
 
     /**
