@@ -5,7 +5,7 @@ import model.Player;
 /**
  * Player physics component.
  */
-public class PlayerPhysicsComponent extends AbstractDynamicPhysicsComponent {
+public class PlayerPhysicsComponent extends DynamicPhysicsComponent {
 
     /**
      * Constructor.
