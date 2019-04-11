@@ -8,10 +8,12 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import game.engine.GameEngineImpl;
 import graphics.SpriteSheet;
 import input.Command;
 import physics.Direction;
 import utilities.FrameSizeUtils;
+import utilities.Pair;
 import utilities.Position;
 
 /**
@@ -23,7 +25,10 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     private static final double MILLISECONDS_TO_SECONDS = 0.001;
     private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
     private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
+//    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (0 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+//    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private final Queue<Command> commandQueue;
+//    private Position previousPos;
     private Direction direction;
     private double spaceX;
     private double spaceY;
@@ -81,8 +86,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         return this.spaceY;
     }
 
-<<<<<<< HEAD
-=======
     private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time) {
         final double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
         final double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
@@ -99,7 +102,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         return new Pair<>(deltaX, deltaY);
     }
 
->>>>>>> feature2
     /**
      * {@inheritDoc}.
      */
@@ -108,6 +110,25 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         IntStream.range(0, this.commandQueue.size())
                  .mapToObj(c -> this.commandQueue.poll())
                  .forEach(command -> command.execute());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void move(final long elapsedTime) {
+        //this.previousPos = super.getPosition();
+        //final Position previousPos = super.getPosition();
+        final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
+        double velX = 0;
+        double velY = 0;
+        if (time > 0) {
+            velX = spaceX / time;
+            velY = spaceY / time;
+        }
+        final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time);
+        super.getPosition().setX(super.getPosition().getX() + deltas.getFirst());
+        super.getPosition().setY(super.getPosition().getY() + deltas.getSecond());
     }
 
     /**
