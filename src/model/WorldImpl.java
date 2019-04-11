@@ -345,29 +345,30 @@ public class WorldImpl implements World {
     @Override
     public Graph getFreePositionsGraph() {
         final Graph graph = new GraphImpl();
-//        this.freeTiles.forEach(p -> {
-//                                        graph.addNode(p);
-//                                        this.freeTiles.stream()
-//                                                      .filter(q -> !q.compareTo(p))
-//                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-//                                                                                  p.getX()) == 0)
-//                                                      .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
-//                                        this.freeTiles.stream()
-//                                                       .filter(q -> !q.compareTo(p))
-//                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-//                                                                                   p.getX()) == 0)
-//                                                       .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
-//                                        this.freeTiles.stream()
-//                                                       .filter(q -> !q.compareTo(p))
-//                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-//                                                                                   p.getY()) == 0)
-//                                                       .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
-//                                        this.freeTiles.stream()
-//                                                       .filter(q -> !q.compareTo(p))
-//                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-//                                                                                   p.getY()) == 0)
-//                                                       .forEach(q -> graph.addEdge(p, q, Direction.UP));
-//        });
+        this.freeTiles.forEach(p -> {
+                                        graph.addNode(p);
+                                        this.freeTiles.stream()
+                                                      .filter(q -> !q.compareTo(p))
+                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                                  p.getX()) == 0)
+                                                      .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
+                                        this.freeTiles.stream()
+                                                       .filter(q -> !q.compareTo(p))
+                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                                   p.getX()) == 0)
+                                                       .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
+                                        this.freeTiles.stream()
+                                                       .filter(q -> !q.compareTo(p))
+                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                                   p.getY()) == 0)
+                                                       .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
+                                        this.freeTiles.stream()
+                                                       .filter(q -> !q.compareTo(p))
+                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                                   p.getY()) == 0)
+                                                       .forEach(q -> graph.addEdge(p, q, Direction.UP));
+        });
+        System.out.println(graph);
         final Iterator<Position> it = this.freeTiles.stream().collect(Collectors.toList()).iterator();
         while (it.hasNext()) {
             final Position p = it.next();
@@ -394,6 +395,7 @@ public class WorldImpl implements World {
     /**
      * @return the gameContext
      */
+    @Override
     public GameContext getGameContext() {
         return this.gameContext;
     }
