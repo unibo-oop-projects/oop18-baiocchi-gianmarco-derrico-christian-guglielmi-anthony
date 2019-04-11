@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import game.theme.DoorSprite;
 import graphics.DoorGraphicComponent;
 import graphics.GraphicsComponent;
+import sounds.Sound;
 import utilities.Position;
 
 /**
@@ -14,16 +15,19 @@ public class Door extends AbstractStillObject {
 
     private boolean unlocked;
     private final GraphicsComponent graphicComponent;
+    private final Sound openDoorSound;
 
     /**
      * Constructor.
      * @param position : door's position
      * @param doorSprite : door's sprites
+     * @param openDoorSound : opening door sound
      */
-    public Door(final Position position, final DoorSprite doorSprite) {
+    public Door(final Position position, final DoorSprite doorSprite, final Sound openDoorSound) {
         super(true, false, position);
         this.unlocked = false;
         this.graphicComponent = new DoorGraphicComponent(this, doorSprite);
+        this.openDoorSound = openDoorSound;
     }
 
     /**
@@ -31,6 +35,7 @@ public class Door extends AbstractStillObject {
      */
     public void open() {
         this.unlocked = true;
+        this.openDoorSound.play();
     }
 
     /**

@@ -70,7 +70,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public Door createDoor(final Position position) {
-        return new Door(position, this.theme.getSprites().getDoorSprite());
+        return new Door(position, this.theme.getSprites().getDoorSprite(), this.theme.getSounds().getDoorSound());
     }
 
     /**
