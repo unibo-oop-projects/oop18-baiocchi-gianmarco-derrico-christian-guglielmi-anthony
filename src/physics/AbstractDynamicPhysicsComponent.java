@@ -20,7 +20,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * @param entity : to manage its physics
      */
     public AbstractDynamicPhysicsComponent(final GameObject entity) {
-        //super(entity);
+        super(entity);
     }
 
     /**
@@ -28,6 +28,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      */
     @Override
     public void checksCollisions(final Set<? extends GameObject> set) {
+        //COMMIT
         set.forEach(wall -> {
             if (wall.getBounds().intersects(this.getTopBound())) {
                 super.getObject().getPosition().setY(wall.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME);
@@ -46,6 +47,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * @return a rectangle to check a higher bound collision
      */
     public Rectangle2D getTopBound() {
+        //COMMIT
         return new Rectangle2D.Double(super.getObject().getPosition().getX() + POSITION_ADJUSTMENT,
                                       super.getObject().getPosition().getY(),
                                       SpriteSheet.SPRITE_SIZE_IN_GAME - WIDTH_ADJUSTMENT,
@@ -57,6 +59,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * @return a rectangle to check a lower bound collision
      */
     public Rectangle2D getLowerBound() {
+        //COMMIT
         return new Rectangle2D.Double(super.getObject().getPosition().getX() + POSITION_ADJUSTMENT,
                                       super.getObject().getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME
                                                                              - HEIGHT_ADJUSTMENT,
@@ -69,6 +72,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * @return a rectangle to check a left bound collision
      */
     public Rectangle2D getLeftBound() {
+        //COMMIT
         return new Rectangle2D.Double(super.getObject().getPosition().getX(),
                                       super.getObject().getPosition().getY() + POSITION_ADJUSTMENT,
                                       HEIGHT_ADJUSTMENT,
@@ -80,6 +84,7 @@ public abstract class AbstractDynamicPhysicsComponent extends AbstractPhysicsCom
      * @return a rectangle to check a right bound collision
      */
     public Rectangle2D getRightBound() {
+        //COMMIT
         return new Rectangle2D.Double(super.getObject().getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME
                                                                              - HEIGHT_ADJUSTMENT,
                                       super.getObject().getPosition().getY() + POSITION_ADJUSTMENT,
