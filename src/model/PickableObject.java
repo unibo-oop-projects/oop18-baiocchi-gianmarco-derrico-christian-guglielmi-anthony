@@ -12,7 +12,7 @@ import utilities.Position;
  */
 public class PickableObject extends AbstractStillObject {
 
-    private final PowerUPAction action;
+    private final PowerUpAction action;
     private final GraphicsComponent graphicComponent;
 
     /**
@@ -21,7 +21,7 @@ public class PickableObject extends AbstractStillObject {
      * @param action : the propriety of the object
      * @param sprite : the sprite of the object
      */
-    public PickableObject(final Position position, final PowerUPAction action,
+    public PickableObject(final Position position, final PowerUpAction action,
             final Sprite sprite) {
         super(true, false, position);
         this.action = action;
@@ -32,7 +32,7 @@ public class PickableObject extends AbstractStillObject {
      * Getter for the propriety action of the object.
      * @return pickable object's propriety action
      */
-    public PowerUPAction getAction() {
+    public PowerUpAction getAction() {
         return this.action;
     }
 
