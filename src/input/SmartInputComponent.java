@@ -22,6 +22,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
      */
     public SmartInputComponent(final AbstractEntity entity) {
         super(entity);
+        this.getEntity().getWorld().getFreePositionsGraph();
     }
 
     /**
@@ -53,7 +54,13 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
                                                                .getWorld()
                                                                .getPlayer()
                                                                .getPosition());
-        super.createCommand(list.remove(0), PIXEL_ON_SECOND * this.difficultyLevel);
+        System.out.println(list);
+        System.out.println(super.getEntity().getPosition());
+        if (!list.isEmpty()) {
+            super.createCommand(list.remove(0), PIXEL_ON_SECOND * this.difficultyLevel);
+        } else {
+            super.createCommand(Direction.STOP, 0);
+        }
     }
 
 }

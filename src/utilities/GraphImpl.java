@@ -54,8 +54,8 @@ public class GraphImpl implements Graph {
      */
     @Override
     public void addEdge(final Position source, final Position destination, final Direction dir) {
-        final Vertex sNode = this.createVertex(source);
-        final Vertex dNode = this.createVertex(destination);
+        final Vertex sNode = this.getVertex(source);
+        final Vertex dNode = this.getVertex(destination);
         this.graph.get(sNode).put(dNode, dir);
     }
 
@@ -75,14 +75,16 @@ public class GraphImpl implements Graph {
             if (current.equals(destination)) {
                 return current.getPath();
             } else {
-                this.getNeighbours(current.getPosition())
-                    .stream()
-                    .filter(n -> n.getColor().equals(Color.WHITE))
-                    .forEach(v -> {
-                             v.setColor(Color.GREY);
-                             v.setPrevious(current);
-                             queue.add(v);
-                    });
+                final List<Vertex> list = this.getNeighbours(current.getPosition());
+                if (!list.isEmpty()) {
+                    list.stream()
+                        .filter(n -> n.getColor().equals(Color.WHITE))
+                        .forEach(v -> {
+                            v.setColor(Color.GREY);
+                            v.setPrevious(current);
+                            queue.add(v);
+                        });
+                   }
                 current.setColor(Color.BLACK);
             }
         }

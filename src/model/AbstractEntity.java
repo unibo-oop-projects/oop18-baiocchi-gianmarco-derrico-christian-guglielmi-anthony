@@ -9,10 +9,8 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import game.engine.GameEngineImpl;
-import graphics.SpriteSheet;
 import input.Command;
 import physics.Direction;
-import utilities.FrameSizeUtils;
 import utilities.Pair;
 import utilities.Position;
 
@@ -23,8 +21,6 @@ import utilities.Position;
 public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
     private static final double MILLISECONDS_TO_SECONDS = 0.001;
-    private static final int UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
-    private static final int LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private final Queue<Command> commandQueue;
     private Direction direction;
     private double spaceX;
@@ -86,15 +82,15 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time, final Position previousPos) {
         double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
         double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
-        if (previousPos.getX() + deltaX >= UPPER_BOUND) {
-            deltaX = UPPER_BOUND - previousPos.getX();
-        } else if (previousPos.getX() + deltaX <= LOWER_BOUND) {
-            deltaX = LOWER_BOUND - previousPos.getX();
+        if (previousPos.getX() + deltaX >= WorldImpl.SCENE_UPPER_BOUND) {
+            deltaX = WorldImpl.SCENE_UPPER_BOUND - previousPos.getX();
+        } else if (previousPos.getX() + deltaX <= WorldImpl.SCENE_LOWER_BOUND) {
+            deltaX = WorldImpl.SCENE_LOWER_BOUND - previousPos.getX();
         }
-        if (previousPos.getY() + deltaY >= UPPER_BOUND) {
-            deltaY = UPPER_BOUND - previousPos.getY();
-        } else if (previousPos.getY() + deltaY <= LOWER_BOUND) {
-            deltaY = LOWER_BOUND - previousPos.getY();
+        if (previousPos.getY() + deltaY >= WorldImpl.SCENE_UPPER_BOUND) {
+            deltaY = WorldImpl.SCENE_UPPER_BOUND - previousPos.getY();
+        } else if (previousPos.getY() + deltaY <= WorldImpl.SCENE_LOWER_BOUND) {
+            deltaY = WorldImpl.SCENE_LOWER_BOUND - previousPos.getY();
         }
         return new Pair<>(deltaX, deltaY);
     }

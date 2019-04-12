@@ -1,10 +1,10 @@
 package model;
 
 import java.awt.Canvas;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -27,6 +27,7 @@ import physics.Direction;
 import utilities.FrameSizeUtils;
 import utilities.Graph;
 import utilities.GraphImpl;
+import utilities.Pair;
 import utilities.Position;
 
 /**
@@ -42,6 +43,14 @@ public class WorldImpl implements World {
      *
      */
     public static final int UPPER_BOUND = FrameSizeUtils.NUM_TILES - 1;
+    /**
+     *
+     */
+    public static final int SCENE_UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+    /**
+     *
+     */
+    public static final int SCENE_LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int START_SAFE_ZONE = LOWER_BOUND;
     private static final int END_SAFE_ZONE = 3;
     private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 4;
@@ -345,50 +354,32 @@ public class WorldImpl implements World {
     @Override
     public Graph getFreePositionsGraph() {
         final Graph graph = new GraphImpl();
+        final int upperLimit = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
         this.freeTiles.forEach(p -> {
-                                        graph.addNode(p);
-                                        this.freeTiles.stream()
-                                                      .filter(q -> !q.compareTo(p))
-                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                  p.getX()) == 0)
-                                                      .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getX()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getY()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getY()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.UP));
+           if (!graph.containsNode(p)) {
+               graph.addNode(p);
+           }
+           final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
+                new Pair<>(new Position(p.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.RIGHT),
+                new Pair<>(new Position(p.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.LEFT),
+                new Pair<>(new Position(p.getX(), p.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.DOWN),
+                new Pair<>(new Position(p.getX(), p.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.UP)));
+           adiax.stream()
+                .filter(t -> !this.blocks
+                                  .stream()
+                                  .map(a -> a.getPosition())
+                                  .collect(Collectors.toList())
+                                  .contains(t.getFirst()) && (t.getFirst().getX() != 0
+                                                          && t.getFirst().getX() != upperLimit
+                                                          && t.getFirst().getY() != 0
+                                                          && t.getFirst().getY() != upperLimit))
+           .forEach(n -> {
+               if (!graph.containsNode(n.getFirst())) {
+                   graph.addNode(n.getFirst());
+               }
+               graph.addEdge(p, n.getFirst(), n.getSecond());
+           });
         });
-        System.out.println(graph);
-        final Iterator<Position> it = this.freeTiles.stream().collect(Collectors.toList()).iterator();
-        while (it.hasNext()) {
-            final Position p = it.next();
-            graph.addNode(p);
-            final Iterator<Position> it2 = this.freeTiles.stream().collect(Collectors.toList()).iterator();
-            while (it2.hasNext()) {
-                if (!it2.next().equals(p)) {
-                    final Position q = it.next();
-                    if (Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getX()) == 0) {
-                        graph.addEdge(p, q, Direction.RIGHT);
-                    } else if (Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getX()) == 0) {
-                        graph.addEdge(p, q, Direction.LEFT);
-                    } else if (Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()) == 0) {
-                        graph.addEdge(p, q, Direction.DOWN);
-                    } else if (Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()) == 0) {
-                        graph.addEdge(p, q, Direction.UP);
-                    }
-                }
-            }
-        }
         return graph;
     }
 
