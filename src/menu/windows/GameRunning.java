@@ -2,20 +2,14 @@ package menu.windows;
 
 import java.awt.BorderLayout;
 import java.awt.Canvas;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.GridBagLayout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
 import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import menu.buttons.ExitButton;
-import menu.buttons.ResumeButton;
 import menu.components.AbstractGameButton;
 import menu.components.AbstractGameFrame;
 import menu.components.GameButtonImpl;
@@ -33,10 +27,8 @@ public class GameRunning extends AbstractGameFrame {
      */
     private static final long serialVersionUID = 1L;
     private static final int PANEL_SIZE = 100;
-    private static final int HALF_SIZE = 2;
     private final Canvas canvas;
     private final JLabel timer;
-    private final JDialog dialog;
     private final List<JButton> pickableObjects;
 
     /**
@@ -46,36 +38,12 @@ public class GameRunning extends AbstractGameFrame {
      */
     public GameRunning(final Canvas canvas, final int nPickableObjects) {
         super();
-        this.dialog = new GamePauseDialog(this);
-        this.dialog.setLocationRelativeTo(this);
-        this.dialog.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-        final JPanel northDialog = new GamePausePanel(new GridBagLayout());
-        final JPanel centerDialog = new GamePausePanel(new GridBagLayout());
-        final JButton resume = new ResumeButton(this.dialog);
-        final JLabel pauseLabel = new PauseMenuLabel();
-        final JButton exit = new ExitButton();
-        exit.setForeground(Color.black);
-        northDialog.add(pauseLabel);
-        centerDialog.add(resume);
-        centerDialog.add(exit);
-        this.dialog.add(northDialog, BorderLayout.NORTH);
-        this.dialog.add(centerDialog, BorderLayout.CENTER);
-        this.dialog.setSize(new Dimension((int) (this.getSize().getHeight()),
-                                          (int) (this.getSize().getWidth() / HALF_SIZE)));
         this.canvas = canvas;
         this.timer = new GameLabelImpl();
         this.initializeTimer();
         this.pickableObjects = new ArrayList<>(nPickableObjects);
         IntStream.range(0, nPickableObjects)
                  .mapToObj(n -> new GameButtonImpl())
-                 .peek(b -> {
-                     b.setText("PAUSA");
-                     b.addActionListener(e -> {
-                         this.dialog.setVisible(true);
-                         this.dialog.setLocationRelativeTo(this);
-                         this.dialog.requestFocus();
-                     });
-                 })
                  .forEach(b -> this.pickableObjects.add(b));
         final JPanel northPanel = new GamePanelImpl(new BorderLayout());
         this.drawComponentInPanel(northPanel);
