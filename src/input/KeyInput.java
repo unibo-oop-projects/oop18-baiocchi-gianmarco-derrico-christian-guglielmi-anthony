@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.Optional;
 
+import game.state.GameContext;
 import model.Player;
 import physics.Direction;
 
@@ -13,13 +14,16 @@ import physics.Direction;
 public class KeyInput implements KeyListener {
 
     private final Player player;
+    private final GameContext context;
 
     /**
      * Constructor takes player reference.
      * @param player to move
+     * @param context controller used to set state Pause.
      */
-    public KeyInput(final Player player) {
+    public KeyInput(final Player player, final GameContext context) {
         this.player = player;
+        this.context = context;
     }
 
     /**
@@ -47,6 +51,8 @@ public class KeyInput implements KeyListener {
             this.player.getInput().dropBomb(this.player.getPosition());
             way = Optional.empty();
             break;
+        case KeyEvent.VK_P:
+            this.context.getPause();
         default:
             way = Optional.ofNullable(Direction.STOP);
             break;

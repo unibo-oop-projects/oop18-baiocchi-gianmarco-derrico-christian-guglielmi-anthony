@@ -39,7 +39,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.unbreakableBlock = theme.getSprites().getWallSprite();
         final int canvasSize = FrameSizeUtils.NUM_TILES * SpriteSheet.SPRITE_SIZE_IN_GAME;
         super.setPreferredSize(new Dimension(canvasSize, canvasSize));
-        super.addKeyListener(new KeyInput(this.world.getPlayer()));
+        super.addKeyListener(new KeyInput(world.getPlayer(), world.getGameContext()));
     }
 
     /**

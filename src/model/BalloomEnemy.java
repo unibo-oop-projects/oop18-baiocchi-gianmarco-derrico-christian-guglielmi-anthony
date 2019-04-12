@@ -1,5 +1,7 @@
 package model;
 
+import java.util.stream.Collectors;
+
 import game.theme.EnemySprites;
 import physics.EnemyPhysicsComponent;
 import utilities.Position;
@@ -31,7 +33,12 @@ public class BalloomEnemy extends GhostEnemy {
      @Override
      public void update(final long elapsedTime) {
          super.update(elapsedTime);
-         this.balloomPhysicComponent.checksCollisions(super.getWorld().getBlocks());
+         this.balloomPhysicComponent.checksCollisions(super.getWorld()
+                                                           .getAllGameObjects()
+                                                           .stream()
+                                                           .filter(o -> this.getWorld().getBombs().contains(o)
+                                                                        || this.getWorld().getBlocks().contains(o))
+                                                           .collect(Collectors.toSet()));
      }
 
 }
