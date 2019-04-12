@@ -400,7 +400,6 @@ public class WorldImpl implements World {
         if (this.flames != null) {
             this.flames.forEach(e -> e.update(elapsedTime));
         }
-        this.checkWinGame();
     }
 
     /**
@@ -434,11 +433,5 @@ public class WorldImpl implements World {
     public void processInput() {
         this.player.processInput();
         this.enemies.forEach(e -> e.processInput());
-    }
-
-    private void checkWinGame() {
-        if (this.player.getBounds().intersects(this.door.getBounds()) && this.door.isOpen()) {
-            this.gameContext.getGameOver();
-        }
     }
 }
