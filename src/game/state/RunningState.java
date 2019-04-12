@@ -33,6 +33,7 @@ public class RunningState implements GameState {
         //TODO instead 1 it has to be WorldImpl.N_POWERUPS
         this.gameRunning = new GameRunning(world.getCanvas(), 1);
         controller = new GameEngineImpl(world);
+        this.controller.startLoop();
     }
     /**
      * {@inheritDoc}
@@ -40,8 +41,17 @@ public class RunningState implements GameState {
     @Override
     public void runState() {
         this.theme.getSounds().getMusicSound().play();
+        this.controller.setUpdatable();
         this.gameRunning.setVisible(true);
+        this.gameRunning.setEnabled(true);
+    }
+
+    /**
+     * Closes {@link GameRunning}.
+     */
+    public void disposeFrame() {
         this.controller.startLoop();
+        this.gameRunning.dispose();
     }
 
     /**
@@ -49,7 +59,8 @@ public class RunningState implements GameState {
      */
     @Override
     public void closeFrameState() {
-        this.gameRunning.dispose();
+        this.gameRunning.setEnabled(false);
+        this.controller.unsetUpdatable();
         this.theme.getSounds().getMusicSound().stop();
     }
 
