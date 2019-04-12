@@ -7,15 +7,18 @@ import model.World;
  *
  */
 public class GameEngineImpl extends Thread implements GameEngine {
+
     /**
      * Current game frames per second.
      */
     public static final int FPS = 60;
     private static final int SECOND = 1000;
     private static final int PERIOD = SECOND / FPS;
-    private boolean running;
+    private volatile boolean running;
+    private volatile boolean updatable;
     private final World world;
     private Thread thread;
+
     /**
      * Builds game engine with reference to {@link World}.
      * @param world : scene that contains environments and game objects.
@@ -23,16 +26,18 @@ public class GameEngineImpl extends Thread implements GameEngine {
     public GameEngineImpl(final World world) {
         super();
         this.world = world;
+        this.running = false;
+        this.updatable = true;
     }
 
     /**
      * {@inheritDoc}.
      */
     @Override
-    public void startLoop() {
+    public synchronized void startLoop() {
         if (!this.running) {
             this.running = true;
-            this.thread = new Thread(this);
+            this.thread = new Thread(this, "loop");
             this.thread.start();
         }
     }
@@ -41,7 +46,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
      * {@inheritDoc}.
      */
     @Override
-    public void stopLoop() {
+    public synchronized void stopLoop() {
         if (this.running) {
             this.running = false;
             try {
@@ -64,9 +69,11 @@ public class GameEngineImpl extends Thread implements GameEngine {
             currentFrameTime = System.currentTimeMillis();
             elapsed = currentFrameTime - lastFrameTime;
             lastFrameTime = currentFrameTime;
-            this.processInput();
-            this.update(elapsed);
-            this.render();
+            if (this.updatable) {
+                this.processInput();
+                this.update(elapsed);
+                this.render();
+            }
             final long dTime = System.currentTimeMillis() - currentFrameTime;
             this.waitNextFrame(dTime);
         }
@@ -83,6 +90,22 @@ public class GameEngineImpl extends Thread implements GameEngine {
 
     private void render() {
         this.world.render();
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void setUpdatable() {
+        this.updatable = true;
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void unsetUpdatable() {
+        this.updatable = false;
     }
 
     private void waitNextFrame(final long deltaTime) {
