@@ -112,7 +112,7 @@ public class GameContext {
         }
         this.currentState = Optional.of(newState);
         newState.runState();
-        if (newState.equals(gameOver)) {
+        if (newState.equals(gameOver) || newState.equals(winner)) {
             this.runningState.get().stopLoop();
         }
     }
