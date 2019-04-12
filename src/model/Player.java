@@ -3,7 +3,9 @@ package model;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
+import game.engine.GameEngineImpl;
 import game.theme.PlayerSprites;
 import graphics.DynamicEntityGraphicsComponent;
 import graphics.GraphicsComponent;
@@ -17,11 +19,16 @@ import utilities.Position;
  */
 public class Player extends AbstractEntity {
 
-    private final PlayerInputComponentImpl input;
+    private static final int DOOR_DELAY = GameEngineImpl.FPS / 3;
+
+    private final PlayerInputComponent input;
     private final GraphicsComponent gfx;
     private final DynamicPhysicsComponent physics;
-    private final Optional<PickableObject> key;
+    private Optional<PickableObject> key;
     private final Door door;
+    private int doorDelay;
+    private boolean isOnBomb;
+    private int droppedBombs;
 
     /**
      * Constructor.
@@ -38,6 +45,9 @@ public class Player extends AbstractEntity {
         this.physics = new DynamicPhysicsComponent(this);
         this.key = world.getKey();
         this.door = world.getDoor();
+        this.doorDelay = 0;
+        this.isOnBomb = false;
+        this.droppedBombs = 0;
     }
 
     /**
@@ -48,6 +58,8 @@ public class Player extends AbstractEntity {
         this.move(elapsedTime);
         this.physics.checksCollisions(super.getWorld().getBlocks());
         this.checkKey();
+        this.checkWinGame();
+        this.checkBombCollisions();
     }
 
     /**
@@ -77,6 +89,40 @@ public class Player extends AbstractEntity {
         if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
             this.door.open();
             this.getWorld().removeObject(this.key.get());
+            this.key = Optional.empty();
+        }
+    }
+
+    private void checkReleaseBomb() {
+        if (this.getWorld().getBombs().stream().filter(a -> this.physics.checkGenericCollision(a)).count() == 0) {
+            this.isOnBomb = true;
+        }
+    }
+
+    private void checkBombCollisions() {
+        if (this.getWorld().getBombs().size() == 0
+            || this.droppedBombs < this.getWorld().getBombs().size()) {
+            this.isOnBomb = false;
+        }
+        if (this.isOnBomb) {
+            this.physics.checksCollisions(this.getWorld().getBombs().stream().collect(Collectors.toSet()));
+        }
+        this.updateDropped();
+        this.checkReleaseBomb();
+    }
+
+    private void updateDropped() {
+        this.droppedBombs = this.getWorld().getBombs().size();
+    }
+
+    private void checkWinGame() {
+        if (this.door.isOpen() && this.physics.checkGenericCollision(door)) {
+            this.doorDelay++;
+        } else if (this.doorDelay > 0) {
+            this.doorDelay = 0;
+        }
+        if (this.doorDelay >= DOOR_DELAY) {
+            this.getWorld().getGameContext().getWinner();
         }
     }
 }

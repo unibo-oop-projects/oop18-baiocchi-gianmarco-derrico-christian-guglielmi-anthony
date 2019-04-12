@@ -53,7 +53,7 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
     public void dropBomb(final Position position) {
         final World world = this.player.getWorld();
         if (world.getBombs().size() < limit) {
-        world.addBomb(new Bomb(position.setInTile(position), world.getTheme().getSprites().getBomb(), world));
+            world.addBomb(new Bomb(position.setInTile(position), world.getTheme().getSprites().getBomb(), world));
         }
     }
 }
