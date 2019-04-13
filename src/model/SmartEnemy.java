@@ -19,7 +19,6 @@ public class SmartEnemy extends AbstractEntity {
     private final DynamicEntityGraphicsComponent gfxSmartEnemy;
     private final EnemyInputComponent smartInputComponent;
     private final EnemyPhysicsComponent physicsSmartEnemyComponent;
-    private int timeTot;
 
     /**
      * Builds {@code SmartEnemy}.
