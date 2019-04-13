@@ -97,8 +97,8 @@ public class Position {
         if (obj != null && this.getClass().equals(obj.getClass())) {
             other = Optional.of((Position) obj);
         }
-        return (other.isPresent()) ? (Math.round(this.getX()) / sprDim == Math.round(other.get().getX()) / sprDim
-                && Math.round(this.getY()) / sprDim == Math.round(other.get().getY()) / sprDim) : false;
+        return (other.isPresent()) ? Math.round(this.getX() / sprDim) == Math.round(other.get().getX() / sprDim)
+                && Math.round(this.getY() / sprDim) == Math.round(other.get().getY() / sprDim) : false;
     }
 
     /*
@@ -115,8 +115,8 @@ public class Position {
      * @return a boolean that indicates if position is the center of a tile.
      */
     public boolean isCentered() {
-        return Math.round(this.x % SpriteSheet.SPRITE_SIZE_IN_GAME) == 0
-                && Math.round(this.y % SpriteSheet.SPRITE_SIZE_IN_GAME) == 0;
+        return Math.round(this.x) % (SpriteSheet.SPRITE_SIZE_IN_GAME) == 0
+               && Math.round(this.y) % (SpriteSheet.SPRITE_SIZE_IN_GAME) == 0;
     }
 
     /**

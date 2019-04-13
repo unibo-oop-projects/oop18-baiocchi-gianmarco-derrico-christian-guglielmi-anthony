@@ -29,9 +29,7 @@ public class GraphImpl implements Graph {
     }
 
     private Vertex createVertex(final Position position) {
-        final Vertex node = this.new Vertex();
-        node.setPosition(position);
-        return node;
+        return new Vertex(position);
     }
 
     /**
@@ -56,8 +54,8 @@ public class GraphImpl implements Graph {
      */
     @Override
     public void addEdge(final Position source, final Position destination, final Direction dir) {
-        final Vertex sNode = this.createVertex(source);
-        final Vertex dNode = this.createVertex(destination);
+        final Vertex sNode = this.getVertex(source);
+        final Vertex dNode = this.getVertex(destination);
         this.graph.get(sNode).put(dNode, dir);
     }
 
@@ -77,18 +75,31 @@ public class GraphImpl implements Graph {
             if (current.equals(destination)) {
                 return current.getPath();
             } else {
-                this.getNeighbours(current.getPosition())
-                    .stream()
-                    .filter(n -> n.getColor().equals(Color.WHITE))
-                    .forEach(v -> {
-                             v.setColor(Color.GREY);
-                             v.setPrevious(current);
-                             queue.add(v);
-                    });
+                final List<Vertex> list = this.getNeighbours(current.getPosition());
+                if (!list.isEmpty()) {
+                    list.stream()
+                        .filter(n -> n.getColor().equals(Color.WHITE))
+                        .forEach(v -> {
+                            v.setColor(Color.GREY);
+                            v.setPrevious(current);
+                            queue.add(v);
+                        });
+                   }
                 current.setColor(Color.BLACK);
             }
         }
         return Collections.emptyList();
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public String toString() {
+        final StringBuilder string = new StringBuilder();
+        this.graph.keySet().forEach(a -> string.append("Vertex " + a.toString() + " -> "
+                                                        + this.getNeighbours(a.getPosition()) + "\n"));
+        return string.toString();
     }
 
     private Direction getDirection(final Vertex source, final Vertex destination) {
@@ -112,9 +123,13 @@ public class GraphImpl implements Graph {
 
     private class Vertex {
 
-        private Position position;
+        private final Position position;
         private Vertex previous;
         private Color color;
+
+        Vertex(final Position position) {
+            this.position = position;
+        }
 
         private void setColor(final Color color) {
             this.color = color;
@@ -130,10 +145,6 @@ public class GraphImpl implements Graph {
 
         private Vertex getPrevious() {
             return this.previous;
-        }
-
-        private void setPosition(final Position position) {
-            this.position = position;
         }
 
         private Position getPosition() {
@@ -167,6 +178,11 @@ public class GraphImpl implements Graph {
             }
             GraphImpl.this.getVertexes().forEach(v -> v.setPrevious(null));
             return directionPath;
+        }
+
+        @Override
+        public String toString() {
+            return this.position.toString();
         }
     }
 }

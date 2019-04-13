@@ -6,6 +6,7 @@ import model.Door;
 import model.GhostEnemy;
 import model.PickableObject;
 import model.Player;
+import model.SmartEnemy;
 import model.World;
 import utilities.Position;
 
@@ -37,6 +38,14 @@ public interface GameObjectFactory {
      * @return a new GhostEnemy
      */
     GhostEnemy createGhostEnemy(Position position, World world);
+
+    /**
+     * Creates a SmartEnemy.
+     * @param position : enemy's position
+     * @param world : the world where to add the smart enemy
+     * @return a new SmartEnemy
+     */
+    SmartEnemy createSmartEnemy(Position position, World world);
 
     /**
      * Creates an unbreakable block.

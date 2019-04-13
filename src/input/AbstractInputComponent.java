@@ -56,6 +56,7 @@ public abstract class AbstractInputComponent implements InputComponent {
                 });
                 break;
         }
+        this.getEntity().setDirection(direction);
     }
 
     /**

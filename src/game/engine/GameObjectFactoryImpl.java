@@ -7,6 +7,7 @@ import model.Door;
 import model.GhostEnemy;
 import model.PickableObject;
 import model.Player;
+import model.SmartEnemy;
 import model.World;
 import utilities.Position;
 
@@ -53,6 +54,14 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      * {@inheritDoc}
      */
     @Override
+    public SmartEnemy createSmartEnemy(final Position position, final World world) {
+        return new SmartEnemy(position, true, true, this.theme.getSprites().getSmartEnemy(), world);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public Block createUnbreakableBlock(final Position position) {
         return new Block(false, position, this.theme.getSprites().getWallSprite());
     }
@@ -81,4 +90,5 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
         //TODO p.getKey() in PowerUpAction input!
         return new PickableObject(position, player -> player.getPosition(), this.theme.getSprites().getKeySprite());
     }
+
 }

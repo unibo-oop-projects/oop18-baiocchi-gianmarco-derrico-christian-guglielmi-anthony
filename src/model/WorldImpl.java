@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Canvas;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -26,6 +27,7 @@ import physics.Direction;
 import utilities.FrameSizeUtils;
 import utilities.Graph;
 import utilities.GraphImpl;
+import utilities.Pair;
 import utilities.Position;
 
 /**
@@ -41,11 +43,22 @@ public class WorldImpl implements World {
      *
      */
     public static final int UPPER_BOUND = FrameSizeUtils.NUM_TILES - 1;
+    /**
+     *
+     */
+    public static final int SCENE_UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+    /**
+     *
+     */
+    public static final int SCENE_LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int START_SAFE_ZONE = LOWER_BOUND;
     private static final int END_SAFE_ZONE = 3;
     private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 3;
     private static final int MIN_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
-    private static final int N_ENEMIES = 5;
+    private static final int N_GHOST_ENEMY = 2;
+    private static final int N_BALLOM_ENEMY = 2;
+    private static final int N_SMART_ENEMY = 2;
+    private static final int N_ENEMIES = N_GHOST_ENEMY + N_BALLOM_ENEMY + N_SMART_ENEMY;
     private static final int N_BOMBS = 5;
     private final Theme theme;
     private final GameObjectFactory factory;
@@ -182,13 +195,13 @@ public class WorldImpl implements World {
      * Initializations of enemies.
      */
     private void initilizeEnemies() {
-        //TODO create other kinds of enemies
         final Random r = new Random();
         final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
                                                  .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                                                  .collect(Collectors.toSet());
+        //final Set<DynamicObject> ballomEnemies = new HashSet<>();
         final Set<DynamicObject> ballomEnemies = positions.stream()
-                                                          .limit(N_ENEMIES - 3)
+                                                          .limit(N_GHOST_ENEMY)
                                                           .map(i -> this.factory.createGhostEnemy(
                                                                               this.freeTiles.stream()
                                                                                             .filter(p ->
@@ -199,8 +212,19 @@ public class WorldImpl implements World {
                                                                                              .get(i), this))
                                                           .collect(Collectors.toSet());
         ballomEnemies.addAll(positions.stream()
-                                      .skip(N_ENEMIES - 3)
+                                      .skip(N_BALLOM_ENEMY)
                                       .map(i -> this.factory.createBalloomEnemy(
+                                                          this.freeTiles.stream()
+                                                                        .filter(p ->
+                                                                            !this.getSafeZone().stream()
+                                                                                       .filter(q -> q.compareTo(p))
+                                                                                       .findFirst().isPresent())
+                                                                         .collect(Collectors.toList())
+                                                                         .get(i), this))
+                                      .collect(Collectors.toSet()));
+        ballomEnemies.addAll(positions.stream()
+                                      .skip(N_ENEMIES - N_SMART_ENEMY)
+                                      .map(i -> this.factory.createSmartEnemy(
                                                           this.freeTiles.stream()
                                                                         .filter(p ->
                                                                             !this.getSafeZone().stream()
@@ -331,28 +355,31 @@ public class WorldImpl implements World {
     @Override
     public Graph getFreePositionsGraph() {
         final Graph graph = new GraphImpl();
+        final int upperLimit = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
         this.freeTiles.forEach(p -> {
-                                        graph.addNode(p);
-                                        this.freeTiles.stream()
-                                                      .filter(q -> !q.compareTo(p))
-                                                      .filter(q -> Double.compare(q.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                  p.getX()) == 0)
-                                                      .forEach(q -> graph.addEdge(p, q, Direction.RIGHT));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getX()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.LEFT));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getY()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.DOWN));
-                                        this.freeTiles.stream()
-                                                       .filter(q -> !q.compareTo(p))
-                                                       .filter(q -> Double.compare(q.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                                   p.getY()) == 0)
-                                                       .forEach(q -> graph.addEdge(p, q, Direction.UP));
+           if (!graph.containsNode(p)) {
+               graph.addNode(p);
+           }
+           final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
+                new Pair<>(new Position(p.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.RIGHT),
+                new Pair<>(new Position(p.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.LEFT),
+                new Pair<>(new Position(p.getX(), p.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.DOWN),
+                new Pair<>(new Position(p.getX(), p.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.UP)));
+           adiax.stream()
+                .filter(t -> !this.blocks
+                                  .stream()
+                                  .map(a -> a.getPosition())
+                                  .collect(Collectors.toList())
+                                  .contains(t.getFirst()) && (t.getFirst().getX() != 0
+                                                          && t.getFirst().getX() != upperLimit
+                                                          && t.getFirst().getY() != 0
+                                                          && t.getFirst().getY() != upperLimit))
+           .forEach(n -> {
+               if (!graph.containsNode(n.getFirst())) {
+                   graph.addNode(n.getFirst());
+               }
+               graph.addEdge(p, n.getFirst(), n.getSecond());
+           });
         });
         return graph;
     }
