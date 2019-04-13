@@ -199,7 +199,6 @@ public class WorldImpl implements World {
         final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
                                                  .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                                                  .collect(Collectors.toSet());
-        //final Set<DynamicObject> ballomEnemies = new HashSet<>();
         final Set<DynamicObject> ballomEnemies = positions.stream()
                                                           .limit(N_GHOST_ENEMY)
                                                           .map(i -> this.factory.createGhostEnemy(
