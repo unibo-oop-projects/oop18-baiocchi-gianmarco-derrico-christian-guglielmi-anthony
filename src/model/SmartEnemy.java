@@ -50,8 +50,8 @@ public class SmartEnemy extends AbstractEntity {
      */
     @Override
     public void processInput() {
-        this.smartInputComponent.generateCommand();
         if (this.getPosition().isCentered()) {
+            this.smartInputComponent.generateCommand();
             super.processInput();
         }
     }

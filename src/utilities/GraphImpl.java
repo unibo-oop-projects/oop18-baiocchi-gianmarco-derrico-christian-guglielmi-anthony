@@ -63,9 +63,9 @@ public class GraphImpl implements Graph {
      * {@inheritDoc}.
      */
     @Override
-    public List<Direction> search(final Position s, final Position t) {
+    public List<Direction> search(final Position s, final Position d) {
         final Vertex source = this.getVertex(s);
-        final Vertex destination = this.getVertex(t);
+        final Vertex destination = this.getVertex(d);
         this.getVertexes().forEach(a -> a.setColor(Color.WHITE));
         final Queue<Vertex> queue = new LinkedList<>();
         source.setColor(Color.GREY);
@@ -75,17 +75,15 @@ public class GraphImpl implements Graph {
             if (current.equals(destination)) {
                 return current.getPath();
             } else {
-                final List<Vertex> list = this.getNeighbours(current.getPosition());
-                if (!list.isEmpty()) {
-                    list.stream()
+                    this.getNeighbours(current.getPosition())
+                        .stream()
                         .filter(n -> n.getColor().equals(Color.WHITE))
                         .forEach(v -> {
                             v.setColor(Color.GREY);
                             v.setPrevious(current);
                             queue.add(v);
                         });
-                   }
-                current.setColor(Color.BLACK);
+                    current.setColor(Color.BLACK);
             }
         }
         return Collections.emptyList();

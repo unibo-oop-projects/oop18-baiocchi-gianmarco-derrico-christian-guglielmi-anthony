@@ -74,7 +74,8 @@ public class WorldImpl implements World {
     private Player player;
     private final WorldGraphicComponentImpl graphicComponent;
     private final GameContext gameContext;
-    private Graph graph;
+    private final
+    Graph graph;
 
     /**
      * Constructor.
@@ -95,8 +96,8 @@ public class WorldImpl implements World {
         this.pickableObjects = new HashSet<>();
         this.createLevel();
         this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
+        this.graph = new GraphImpl();
         this.createGraph();
-        System.out.println(this.graph);
     }
 
     private void createLevel() {
@@ -351,8 +352,8 @@ public class WorldImpl implements World {
     @Override
     public <X extends GameObject> void removeObject(final X object) {
         if (this.blocks.contains(object)) {
-            this.blocks.remove(object);
             this.freeTiles.add(new Position(object.getPosition()));
+            this.blocks.remove(object);
             this.createGraph();
         } else if (this.pickableObjects.contains(object)) {
             this.pickableObjects.remove(object);
@@ -369,7 +370,6 @@ public class WorldImpl implements World {
     }
 
     private void addEdges(final Position position) {
-        final int upperLimit = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
         final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
                 new Pair<>(new Position(position.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, position.getY()),
                         Direction.RIGHT),
@@ -380,14 +380,8 @@ public class WorldImpl implements World {
                 new Pair<>(new Position(position.getX(), position.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME),
                         Direction.UP)));
         adiax.stream().filter(
-                t -> !this.blocks.stream()
-                                 .map(a -> a.getPosition())
-                                 .collect(Collectors.toList())
-                                 .contains(t.getFirst())
-                                 && (t.getFirst().getX() != 0
-                                 && t.getFirst().getX() != upperLimit
-                                 && t.getFirst().getY() != 0
-                                 && t.getFirst().getY() != upperLimit))
+                t -> this.freeTiles.stream()
+                                   .anyMatch(p -> p.equals(t.getFirst())))
                 .forEach(n -> {
                     if (!graph.containsNode(n.getFirst())) {
                         graph.addNode(n.getFirst());
@@ -448,29 +442,12 @@ public class WorldImpl implements World {
     }
 
     private void createGraph() {
-        this.graph = new GraphImpl();
-//        final int upperLimit = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
         this.freeTiles.forEach(p -> {
-            if (!this.graph.containsNode(p)) {
-                this.graph.addNode(p);
+            final Position pos = new Position(p);
+            if (!this.graph.containsNode(pos)) {
+                this.graph.addNode(pos);
             }
-            this.addEdges(p);
-//            final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
-//                    new Pair<>(new Position(p.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.RIGHT),
-//                    new Pair<>(new Position(p.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.LEFT),
-//                    new Pair<>(new Position(p.getX(), p.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.DOWN),
-//                    new Pair<>(new Position(p.getX(), p.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.UP)));
-//            adiax.stream()
-//                    .filter(t -> !this.blocks.stream().map(a -> a.getPosition()).collect(Collectors.toList())
-//                            .contains(t.getFirst())
-//                            && (t.getFirst().getX() != 0 && t.getFirst().getX() != upperLimit
-//                                    && t.getFirst().getY() != 0 && t.getFirst().getY() != upperLimit))
-//                    .forEach(n -> {
-//                        if (!this.graph.containsNode(n.getFirst())) {
-//                            this.graph.addNode(n.getFirst());
-//                        }
-//                        this.graph.addEdge(p, n.getFirst(), n.getSecond());
-//                    });
+            this.addEdges(pos);
         });
     }
 }

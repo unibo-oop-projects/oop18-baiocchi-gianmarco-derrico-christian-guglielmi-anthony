@@ -13,7 +13,7 @@ import physics.Direction;
  */
 public class SmartInputComponent extends AbstractInputComponent implements EnemyInputComponent {
 
-    private static final double PIXEL_ON_SECOND = 2 * 50;
+    private static final double PIXEL_ON_SECOND = 1 * 50;
     private int difficultyLevel = 1;
 
     /**
@@ -22,7 +22,6 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
      */
     public SmartInputComponent(final AbstractEntity entity) {
         super(entity);
-        this.getEntity().getWorld().getFreePositionsGraph();
     }
 
     /**
