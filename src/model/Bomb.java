@@ -14,13 +14,13 @@ import utilities.Position;
  */
 public class Bomb extends AbstractStillObject implements AliveObject {
 
-    private static final int BOMB_LIFE_TIME = 3500;
+    private static final int BOMB_LIFE_TIME = 3000;
 
     private final GraphicsComponent graphicComponent;
     private final BombPhysicsComponent physicsComponent;
     private final World world;
-    private final long creationTime;
     private final Sound explosionSound;
+    private int elapsedTime;
 
     /**
      * Creates the bomb entity.
@@ -34,8 +34,8 @@ public class Bomb extends AbstractStillObject implements AliveObject {
         this.graphicComponent = new FlameBombGraphicsComponent(bombSprite, this);
         this.physicsComponent = new BombPhysicsComponent(this);
         this.world = world;
-        this.creationTime = System.currentTimeMillis();
         this.explosionSound = this.world.getTheme().getSounds().getExplosionSound();
+        this.elapsedTime = 0;
     }
 
     /**
@@ -51,8 +51,9 @@ public class Bomb extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void update(final long elapsedTime) {
-        final long actualTime = System.currentTimeMillis();
-        if (actualTime - this.creationTime >= BOMB_LIFE_TIME) {
+        this.elapsedTime += elapsedTime;
+        if (this.elapsedTime >= BOMB_LIFE_TIME) {
+            System.out.println(this.elapsedTime);
             this.physicsComponent.explosion(world);
             this.explosionSound.play();
         }
