@@ -40,18 +40,9 @@ public class RunningState implements GameState {
      */
     @Override
     public void runState() {
-        this.theme.getSounds().getMusicSound().play();
         this.controller.setUpdatable();
         this.gameRunning.setVisible(true);
         this.gameRunning.setEnabled(true);
-    }
-
-    /**
-     * Closes {@link GameRunning}.
-     */
-    public void disposeFrame() {
-        this.controller.startLoop();
-        this.gameRunning.dispose();
     }
 
     /**
@@ -77,6 +68,7 @@ public class RunningState implements GameState {
      * It stops the game cycle.
      */
     protected void stopLoop() {
+        this.gameRunning.dispose();
         this.controller.stopLoop();
     }
 }
