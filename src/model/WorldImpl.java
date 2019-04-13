@@ -74,10 +74,12 @@ public class WorldImpl implements World {
     private Player player;
     private final WorldGraphicComponentImpl graphicComponent;
     private final GameContext gameContext;
+    private Graph graph;
 
     /**
      * Constructor.
-     * @param theme : the theme of the sprites
+     *
+     * @param theme       : the theme of the sprites
      * @param gameContext the game context handler.
      */
     public WorldImpl(final Theme theme, final GameContext gameContext) {
@@ -93,6 +95,8 @@ public class WorldImpl implements World {
         this.pickableObjects = new HashSet<>();
         this.createLevel();
         this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
+        this.createGraph();
+        System.out.println(this.graph);
     }
 
     private void createLevel() {
@@ -117,9 +121,7 @@ public class WorldImpl implements World {
      */
     private void initializeUnbreakableBlocks() {
         this.map.getRandomUnbreakableBlocksLayout().forEach(b -> this.blocks.add(b));
-        this.freeTiles.removeAll(this.blocks.stream()
-                                            .map(b -> b.getPosition())
-                                            .collect(Collectors.toSet()));
+        this.freeTiles.removeAll(this.blocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
     }
 
     /**
@@ -129,24 +131,13 @@ public class WorldImpl implements World {
         final Random r = new Random();
         final int nBreakableBlocks = r.nextInt(MAX_BREAKABLE_BLOCKS - MIN_BREAKABLE_BLOCKS) + MIN_BREAKABLE_BLOCKS;
         final Set<Block> breakableBlocks = IntStream.range(0, nBreakableBlocks)
-                                                    .mapToObj(i -> r.nextInt(this.freeTiles.size()
-                                                                    - this.getSafeZone().size()))
-                                                    .map(i -> this.factory.createBreakableBlock(
-                                                                   this.freeTiles.stream()
-                                                                                 .filter(p ->
-                                                                                         !this.getSafeZone()
-                                                                                              .stream()
-                                                                                              .filter(q ->
-                                                                                                      q.compareTo(p))
-                                                                                              .findFirst()
-                                                                                              .isPresent())
-                                                                                 .collect(Collectors.toList())
-                                                                                 .get(i)))
-                                                    .collect(Collectors.toSet());
+                .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
+                .map(i -> this.factory.createBreakableBlock(this.freeTiles.stream()
+                        .filter(p -> !this.getSafeZone().stream().filter(q -> q.compareTo(p)).findFirst().isPresent())
+                        .collect(Collectors.toList()).get(i)))
+                .collect(Collectors.toSet());
         this.blocks.addAll(breakableBlocks);
-        this.freeTiles.removeAll(breakableBlocks.stream()
-                                                .map(b -> b.getPosition())
-                                                .collect(Collectors.toSet()));
+        this.freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
     }
 
     /**
@@ -154,14 +145,10 @@ public class WorldImpl implements World {
      */
     private void initializeKey() {
         final Random r = new Random();
-        this.key = Optional.of(this.factory.createKey(this.getBlocks().stream()
-                                                                      .filter(b -> b.isBreakable())
-                                                                      .collect(Collectors.toList())
-                                                                      .get(r.nextInt(this.blocks.stream()
-                                                                                                .filter(b -> b.isBreakable())
-                                                                                                .collect(Collectors.toSet())
-                                                                                                .size()))
-                                                                      .getPosition()));
+        this.key = Optional.of(this.factory.createKey(this.getBlocks().stream().filter(b -> b.isBreakable())
+                .collect(Collectors.toList())
+                .get(r.nextInt(this.blocks.stream().filter(b -> b.isBreakable()).collect(Collectors.toSet()).size()))
+                .getPosition()));
         this.pickableObjects.add(this.key.get());
     }
 
@@ -170,15 +157,10 @@ public class WorldImpl implements World {
      */
     private void initializeDoor() {
         final Random r = new Random();
-        final List<Position> freeBreakableBlocks = this.getBlocks().stream()
-                                                                   .filter(b -> b.isBreakable())
-                                                                   .map(b -> b.getPosition())
-                                                                   .filter(p ->
-                                                                           !this.pickableObjects.stream()
-                                                                                           .map(o -> o.getPosition())
-                                                                                           .filter(o -> o.compareTo(p))
-                                                                                           .findAny().isPresent())
-                                                                   .collect(Collectors.toList());
+        final List<Position> freeBreakableBlocks = this.getBlocks().stream().filter(b -> b.isBreakable())
+                .map(b -> b.getPosition()).filter(p -> !this.pickableObjects.stream().map(o -> o.getPosition())
+                        .filter(o -> o.compareTo(p)).findAny().isPresent())
+                .collect(Collectors.toList());
         this.door = this.factory.createDoor(freeBreakableBlocks.get(r.nextInt(freeBreakableBlocks.size())));
     }
 
@@ -186,9 +168,8 @@ public class WorldImpl implements World {
      * Initialization of the player.
      */
     private void initializePlayer() {
-        this.player = this.factory.createPlayer(
-                                    new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                 START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME), this);
+        this.player = this.factory.createPlayer(new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME), this);
     }
 
     /**
@@ -197,8 +178,8 @@ public class WorldImpl implements World {
     private void initilizeEnemies() {
         final Random r = new Random();
         final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
-                                                 .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
-                                                 .collect(Collectors.toSet());
+                .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
+                .collect(Collectors.toSet());
         final Set<DynamicObject> ballomEnemies = new HashSet<>();
 //        final Set<DynamicObject> ballomEnemies = positions.stream()
 //                                                          .limit(N_GHOST_ENEMY)
@@ -222,33 +203,32 @@ public class WorldImpl implements World {
 //                                                                         .collect(Collectors.toList())
 //                                                                         .get(i), this))
 //                                      .collect(Collectors.toSet()));
-        ballomEnemies.addAll(positions.stream()
-                                      .skip(N_ENEMIES - N_SMART_ENEMY)
-                                      .map(i -> this.factory.createSmartEnemy(
-                                                          this.freeTiles.stream()
-                                                                        .filter(p ->
-                                                                            !this.getSafeZone().stream()
-                                                                                       .filter(q -> q.compareTo(p))
-                                                                                       .findFirst().isPresent())
-                                                                         .collect(Collectors.toList())
-                                                                         .get(i), this))
-                                      .collect(Collectors.toSet()));
+        ballomEnemies
+                .addAll(positions.stream().skip(N_ENEMIES - N_SMART_ENEMY)
+                        .map(i -> this.factory
+                                .createSmartEnemy(
+                                        this.freeTiles.stream()
+                                                .filter(p -> !this.getSafeZone().stream().filter(q -> q.compareTo(p))
+                                                        .findFirst().isPresent())
+                                                .collect(Collectors.toList()).get(i),
+                                        this))
+                        .collect(Collectors.toSet()));
         this.enemies.addAll(ballomEnemies);
     }
 
     /**
-     * Get the zone where, at the start of the game, the player can start play safely.
+     * Get the zone where, at the start of the game, the player can start play
+     * safely.
+     *
      * @return the safe zone
      */
     private Set<Position> getSafeZone() {
         final Set<Position> safeZone = new HashSet<>();
         IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
-                        .mapToObj(x -> IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
-                                                .mapToObj(y ->
-                                                          new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
-                                                                       y * SpriteSheet.SPRITE_SIZE_IN_GAME))
-                                                .collect(Collectors.toSet()))
-                        .forEach(s -> safeZone.addAll(s));
+                .mapToObj(x -> IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE).mapToObj(
+                        y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                        .collect(Collectors.toSet()))
+                .forEach(s -> safeZone.addAll(s));
         return safeZone;
     }
 
@@ -280,7 +260,7 @@ public class WorldImpl implements World {
         allGameObjects.add(this.player);
         allGameObjects.add(this.door);
         if (!this.bombs.isEmpty()) {
-          allGameObjects.addAll(this.bombs);
+            allGameObjects.addAll(this.bombs);
         }
         return Collections.unmodifiableSet(allGameObjects);
     }
@@ -354,34 +334,7 @@ public class WorldImpl implements World {
      */
     @Override
     public Graph getFreePositionsGraph() {
-        final Graph graph = new GraphImpl();
-        final int upperLimit = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
-        this.freeTiles.forEach(p -> {
-           if (!graph.containsNode(p)) {
-               graph.addNode(p);
-           }
-           final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
-                new Pair<>(new Position(p.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.RIGHT),
-                new Pair<>(new Position(p.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.LEFT),
-                new Pair<>(new Position(p.getX(), p.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.DOWN),
-                new Pair<>(new Position(p.getX(), p.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.UP)));
-           adiax.stream()
-                .filter(t -> !this.blocks
-                                  .stream()
-                                  .map(a -> a.getPosition())
-                                  .collect(Collectors.toList())
-                                  .contains(t.getFirst()) && (t.getFirst().getX() != 0
-                                                          && t.getFirst().getX() != upperLimit
-                                                          && t.getFirst().getY() != 0
-                                                          && t.getFirst().getY() != upperLimit))
-           .forEach(n -> {
-               if (!graph.containsNode(n.getFirst())) {
-                   graph.addNode(n.getFirst());
-               }
-               graph.addEdge(p, n.getFirst(), n.getSecond());
-           });
-        });
-        return graph;
+        return this.graph;
     }
 
     /**
@@ -399,7 +352,8 @@ public class WorldImpl implements World {
     public <X extends GameObject> void removeObject(final X object) {
         if (this.blocks.contains(object)) {
             this.blocks.remove(object);
-            this.freeTiles.add(object.getPosition());
+            this.freeTiles.add(new Position(object.getPosition()));
+            this.createGraph();
         } else if (this.pickableObjects.contains(object)) {
             this.pickableObjects.remove(object);
             if (this.key.isPresent() && this.key.get().equals(object)) {
@@ -412,6 +366,34 @@ public class WorldImpl implements World {
         } else if (this.flames.contains(object)) {
             this.flames.remove(object);
         }
+    }
+
+    private void addEdges(final Position position) {
+        final int upperLimit = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
+        final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
+                new Pair<>(new Position(position.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, position.getY()),
+                        Direction.RIGHT),
+                new Pair<>(new Position(position.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, position.getY()),
+                        Direction.LEFT),
+                new Pair<>(new Position(position.getX(), position.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME),
+                        Direction.DOWN),
+                new Pair<>(new Position(position.getX(), position.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME),
+                        Direction.UP)));
+        adiax.stream().filter(
+                t -> !this.blocks.stream()
+                                 .map(a -> a.getPosition())
+                                 .collect(Collectors.toList())
+                                 .contains(t.getFirst())
+                                 && (t.getFirst().getX() != 0
+                                 && t.getFirst().getX() != upperLimit
+                                 && t.getFirst().getY() != 0
+                                 && t.getFirst().getY() != upperLimit))
+                .forEach(n -> {
+                    if (!graph.containsNode(n.getFirst())) {
+                        graph.addNode(n.getFirst());
+                    }
+                    graph.addEdge(position, n.getFirst(), n.getSecond());
+                });
     }
 
     /**
@@ -463,5 +445,32 @@ public class WorldImpl implements World {
     public void processInput() {
         this.player.processInput();
         this.enemies.forEach(e -> e.processInput());
+    }
+
+    private void createGraph() {
+        this.graph = new GraphImpl();
+//        final int upperLimit = FrameSizeUtils.getEdgeLength() - SpriteSheet.SPRITE_SIZE_IN_GAME;
+        this.freeTiles.forEach(p -> {
+            if (!this.graph.containsNode(p)) {
+                this.graph.addNode(p);
+            }
+            this.addEdges(p);
+//            final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
+//                    new Pair<>(new Position(p.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.RIGHT),
+//                    new Pair<>(new Position(p.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, p.getY()), Direction.LEFT),
+//                    new Pair<>(new Position(p.getX(), p.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.DOWN),
+//                    new Pair<>(new Position(p.getX(), p.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME), Direction.UP)));
+//            adiax.stream()
+//                    .filter(t -> !this.blocks.stream().map(a -> a.getPosition()).collect(Collectors.toList())
+//                            .contains(t.getFirst())
+//                            && (t.getFirst().getX() != 0 && t.getFirst().getX() != upperLimit
+//                                    && t.getFirst().getY() != 0 && t.getFirst().getY() != upperLimit))
+//                    .forEach(n -> {
+//                        if (!this.graph.containsNode(n.getFirst())) {
+//                            this.graph.addNode(n.getFirst());
+//                        }
+//                        this.graph.addEdge(p, n.getFirst(), n.getSecond());
+//                    });
+        });
     }
 }
