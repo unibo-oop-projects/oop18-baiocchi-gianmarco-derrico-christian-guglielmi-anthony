@@ -42,6 +42,7 @@ public class InfoMenu extends GameFrameImpl {
         this.setBackground(Color.BLACK);
         this.setResizable(false);
         this.pack();
-        this.setFrameInCenter(this.getWidth(), this.getHeight());
+        super.setLocationRelativeTo(null);
     }
+
 }

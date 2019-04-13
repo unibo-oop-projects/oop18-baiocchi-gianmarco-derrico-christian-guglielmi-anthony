@@ -52,7 +52,7 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
         this.getContentPane().add(southPanel, BorderLayout.SOUTH);
         super.pack();
         super.setResizable(false);
-        super.setFrameInCenter(this.getWidth(), this.getHeight());
+        super.setLocationRelativeTo(null);
     }
 
     /**
@@ -70,4 +70,5 @@ public abstract class AbstractGameMenu extends GameFrameImpl {
     protected JPanel getSoutPanelPanel() {
         return this.southPanel; 
     }
+
 }

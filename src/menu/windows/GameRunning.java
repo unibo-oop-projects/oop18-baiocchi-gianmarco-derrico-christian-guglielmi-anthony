@@ -79,7 +79,7 @@ public class GameRunning extends AbstractGameFrame {
         super.setResizable(false);
         super.setVisible(true);
         super.pack();
-        super.setFrameInCenter(this.getWidth(), this.getHeight());
+        super.setLocationRelativeTo(null);
         this.canvas.requestFocus();
     }
 
@@ -91,4 +91,5 @@ public class GameRunning extends AbstractGameFrame {
         this.timer.setFont(new GameFont().getDefaultGameFont());
         this.timer.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
     }
+
 }

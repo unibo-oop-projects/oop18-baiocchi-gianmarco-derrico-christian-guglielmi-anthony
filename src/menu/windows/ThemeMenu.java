@@ -46,7 +46,7 @@ public class ThemeMenu extends GameFrameImpl {
         super.setSize(this.getWidth(), this.getWidth());
         super.pack();
         super.setResizable(false);
-        super.setFrameInCenter(this.getWidth(), this.getHeight());
+        super.setLocationRelativeTo(null);
     }
 
     private void drawFrame() {
@@ -72,4 +72,5 @@ public class ThemeMenu extends GameFrameImpl {
         centerPanel.add(westCenterPanel, BorderLayout.WEST);
         centerPanel.add(eastCenterPanel, BorderLayout.EAST);
     }
+
 }

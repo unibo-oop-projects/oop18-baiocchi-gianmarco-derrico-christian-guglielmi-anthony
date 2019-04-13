@@ -60,8 +60,7 @@ public class GameMenuMain extends AbstractGameFrame {
         super.add(eastPanel, BorderLayout.EAST);
         super.pack();
         super.setResizable(false);
-        super.setFrameInCenter(this.getWidth(), this.getHeight());
-//        super.setVisible(true);
+        super.setLocationRelativeTo(null);
     }
 
     private void drawButtonInPanel(final GameContext gameContext, final JPanel panel) {
@@ -84,4 +83,5 @@ public class GameMenuMain extends AbstractGameFrame {
         cnst.gridy++;
         panel.add(s, cnst);
     }
+
 }

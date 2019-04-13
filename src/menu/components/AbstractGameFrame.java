@@ -26,19 +26,19 @@ public abstract class AbstractGameFrame extends JFrame {
     private static final URL IMG_URL_ICON = ClassLoader.getSystemResource("MenuComponents/Images/Icon.png");
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double SCALE = 2;
-    private final int screenWidth;
-    private final int screenHeight;
 
     /**
      * Creates a new game frame with default settings.
      */
     public AbstractGameFrame() {
         super();
-        this.screenWidth = (int) (SCREEN_SIZE.getWidth() / SCALE);
-        this.screenHeight = (int) (SCREEN_SIZE.getHeight() / SCALE);
+        final int screenWidth;
+        final int screenHeight;
+        screenWidth = (int) (SCREEN_SIZE.getWidth() / SCALE);
+        screenHeight = (int) (SCREEN_SIZE.getHeight() / SCALE);
         super.setTitle(TITLE);
         super.setIconImage(new ImageIcon(IMG_URL_ICON).getImage());
-        super.setSize(this.screenWidth, this.screenHeight);
+        super.setSize(screenWidth, screenHeight);
         super.setDefaultCloseOperation(EXIT_ON_CLOSE);
         super.setLocationByPlatform(true);
     }
@@ -53,14 +53,4 @@ public abstract class AbstractGameFrame extends JFrame {
         super.setLayout(manager);
     }
 
-    /**
-     * Sets the location of the window at the center of main monitor.
-     * 
-     * @param frameWidth the width of frame
-     * @param frameHeight the height of frame
-     */
-    protected void setFrameInCenter(final int frameWidth, final int frameHeight) {
-        super.setLocation(this.screenWidth - (int) (frameWidth / SCALE),
-                this.screenHeight - (int) (frameHeight / SCALE));
-    }
 }
