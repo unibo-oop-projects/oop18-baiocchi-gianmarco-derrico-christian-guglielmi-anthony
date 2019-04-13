@@ -54,6 +54,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
                                                                .getWorld()
                                                                .getPlayer()
                                                                .getPosition());
+        System.out.println(list);
         if (!list.isEmpty()) {
             super.createCommand(list.remove(0), PIXEL_ON_SECOND * this.difficultyLevel);
         } else {
