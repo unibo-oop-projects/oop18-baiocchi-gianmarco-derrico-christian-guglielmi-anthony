@@ -46,4 +46,12 @@ public class SoundImpl implements Sound {
     public void stop() {
         this.clip.stop();
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isPlaying() {
+        return this.clip.isRunning();
+    }
 }

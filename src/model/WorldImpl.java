@@ -392,6 +392,9 @@ public class WorldImpl implements World {
      */
     @Override
     public void update(final long elapsedTime) {
+        if (!this.theme.getSounds().getMusicSound().isPlaying()) {
+            this.theme.getSounds().getMusicSound().play();
+        }
         this.enemies.forEach(e -> e.update(elapsedTime));
         this.player.update(elapsedTime);
         if (this.bombs != null) {
