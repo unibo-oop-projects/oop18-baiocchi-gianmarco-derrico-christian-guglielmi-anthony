@@ -2,6 +2,7 @@ package model;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
+import java.util.stream.Collectors;
 
 import game.theme.EnemySprites;
 import graphics.DynamicEntityGraphicsComponent;
@@ -18,6 +19,7 @@ public class SmartEnemy extends AbstractEntity {
     private final DynamicEntityGraphicsComponent gfxSmartEnemy;
     private final EnemyInputComponent smartInputComponent;
     private final EnemyPhysicsComponent physicsSmartEnemyComponent;
+    private int timeTot;
 
     /**
      * Builds {@code SmartEnemy}.
@@ -40,6 +42,8 @@ public class SmartEnemy extends AbstractEntity {
     @Override
     public void update(final long elapsedTime) {
         this.move(elapsedTime);
+        this.checkGenericCollision();
+        this.checkPlayerCollision();
     }
 
     /**
@@ -51,6 +55,21 @@ public class SmartEnemy extends AbstractEntity {
         if (this.getPosition().isCentered()) {
             super.processInput();
         }
+    }
+
+    private void checkPlayerCollision() {
+        if (this.physicsSmartEnemyComponent.checkGenericCollision(super.getWorld().getPlayer())) {
+            super.getWorld().getGameContext().getGameOver();
+        }
+    }
+
+    private void checkGenericCollision() {
+        this.physicsSmartEnemyComponent.checksCollisions(super.getWorld()
+                                                              .getAllGameObjects()
+                                                              .stream()
+                                                              .filter(o -> super.getWorld().getBlocks().contains(o)
+                                                                      || super.getWorld().getBombs().contains(o))
+                                                              .collect(Collectors.toSet()));
     }
 
     /**
