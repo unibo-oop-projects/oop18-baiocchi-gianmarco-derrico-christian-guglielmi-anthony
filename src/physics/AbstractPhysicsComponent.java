@@ -7,7 +7,7 @@ import model.GameObject;
 /**
  * Class to manage any entity physics.
  */
-public abstract class AbstractPhysicsComponent extends PhysicComponentImpl {
+public abstract class AbstractPhysicsComponent extends PhysicComponentImpl implements CollisionPhysics {
 
     /**
      * Constructor.
@@ -17,19 +17,17 @@ public abstract class AbstractPhysicsComponent extends PhysicComponentImpl {
         super(entity);
     }
 
-
     /**
-     * Check a generic collision with this entity.
-     * @param tile : object which to check the collision
-     * @return true/false if this entity collide with the tile passed
+     * {@inheritDoc}
      */
+    @Override
     public boolean checkGenericCollision(final GameObject tile) {
         return tile.getBounds().intersects(super.getObject().getBounds());
     }
 
     /**
-     * Method to check any collision.
-     * @param objects : objects entity can collide with.
+     * {@inheritDoc}
      */
+    @Override
     public abstract void checksCollisions(Set<? extends GameObject> objects);
 }
