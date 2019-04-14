@@ -253,9 +253,9 @@ public class WorldImpl implements World {
         allGameObjects.add(this.door);
         allGameObjects.addAll(this.pickableObjects);
         allGameObjects.addAll(this.blocks);
+        allGameObjects.addAll(this.bombs);
         allGameObjects.addAll(this.enemies);
         allGameObjects.add(this.player);
-        allGameObjects.addAll(this.bombs);
         allGameObjects.addAll(this.flames);
         return Collections.unmodifiableList(allGameObjects);
     }
