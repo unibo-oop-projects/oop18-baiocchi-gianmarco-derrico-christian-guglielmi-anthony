@@ -1,7 +1,6 @@
 package model;
 
 import java.awt.Canvas;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -24,11 +23,7 @@ import game.state.GameContext;
 import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
-import physics.Direction;
 import utilities.FrameSizeUtils;
-import utilities.Graph;
-import utilities.GraphImpl;
-import utilities.Pair;
 import utilities.Position;
 
 /**
@@ -75,8 +70,6 @@ public class WorldImpl implements World {
     private Player player;
     private final WorldGraphicComponentImpl graphicComponent;
     private final GameContext gameContext;
-    private final
-    Graph graph;
 
     /**
      * Constructor.
@@ -97,8 +90,6 @@ public class WorldImpl implements World {
         this.pickableObjects = new HashSet<>();
         this.createLevel();
         this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
-        this.graph = new GraphImpl();
-        this.createGraph();
     }
 
     private void createLevel() {
@@ -316,14 +307,6 @@ public class WorldImpl implements World {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Graph getFreePositionsGraph() {
-        return this.graph;
-    }
-
-    /**
      * @return the gameContext
      */
     @Override
@@ -339,7 +322,6 @@ public class WorldImpl implements World {
         if (this.blocks.contains(object)) {
             this.freeTiles.add(new Position(object.getPosition()));
             this.blocks.remove(object);
-            this.createGraph();
         } else if (this.pickableObjects.contains(object)) {
             this.pickableObjects.remove(object);
             if (this.key.isPresent() && this.key.get().equals(object)) {
@@ -352,27 +334,6 @@ public class WorldImpl implements World {
         } else if (this.flames.contains(object)) {
             this.flames.remove(object);
         }
-    }
-
-    private void addEdges(final Position position) {
-        final Set<Pair<Position, Direction>> adiax = new HashSet<>(Arrays.asList(
-                new Pair<>(new Position(position.getX() + SpriteSheet.SPRITE_SIZE_IN_GAME, position.getY()),
-                        Direction.RIGHT),
-                new Pair<>(new Position(position.getX() - SpriteSheet.SPRITE_SIZE_IN_GAME, position.getY()),
-                        Direction.LEFT),
-                new Pair<>(new Position(position.getX(), position.getY() + SpriteSheet.SPRITE_SIZE_IN_GAME),
-                        Direction.DOWN),
-                new Pair<>(new Position(position.getX(), position.getY() - SpriteSheet.SPRITE_SIZE_IN_GAME),
-                        Direction.UP)));
-        adiax.stream().filter(
-                t -> this.freeTiles.stream()
-                                   .anyMatch(p -> p.equals(t.getFirst())))
-                .forEach(n -> {
-                    if (!graph.containsNode(n.getFirst())) {
-                        graph.addNode(n.getFirst());
-                    }
-                    graph.addEdge(position, n.getFirst(), n.getSecond());
-                });
     }
 
     /**
@@ -426,13 +387,4 @@ public class WorldImpl implements World {
         this.enemies.forEach(e -> e.processInput());
     }
 
-    private void createGraph() {
-        this.freeTiles.forEach(p -> {
-            final Position pos = new Position(p);
-            if (!this.graph.containsNode(pos)) {
-                this.graph.addNode(pos);
-            }
-            this.addEdges(pos);
-        });
-    }
 }
