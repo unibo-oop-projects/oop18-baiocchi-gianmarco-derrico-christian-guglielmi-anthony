@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -253,17 +254,16 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public Set<? extends GameObject> getAllGameObjects() {
-        final Set<GameObject> allGameObjects = new HashSet<>();
-        allGameObjects.addAll(this.blocks);
+    public List<? extends GameObject> getAllGameObjects() {
+        final List<GameObject> allGameObjects = new LinkedList<>();
+        allGameObjects.add(this.door);
         allGameObjects.addAll(this.pickableObjects);
+        allGameObjects.addAll(this.blocks);
         allGameObjects.addAll(this.enemies);
         allGameObjects.add(this.player);
-        allGameObjects.add(this.door);
-        if (!this.bombs.isEmpty()) {
-            allGameObjects.addAll(this.bombs);
-        }
-        return Collections.unmodifiableSet(allGameObjects);
+        allGameObjects.addAll(this.bombs);
+        allGameObjects.addAll(this.flames);
+        return Collections.unmodifiableList(allGameObjects);
     }
 
     /**
@@ -272,14 +272,6 @@ public class WorldImpl implements World {
     @Override
     public Set<Block> getBlocks() {
         return Collections.unmodifiableSet(this.blocks);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Set<DynamicObject> getEnemies() {
-        return Collections.unmodifiableSet(this.enemies);
     }
 
     /**
@@ -296,14 +288,6 @@ public class WorldImpl implements World {
     @Override
     public Collection<Bomb> getBombs() {
         return Collections.unmodifiableCollection(this.bombs);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Collection<Flame> getFlames() {
-        return Collections.unmodifiableCollection(this.flames);
     }
 
     /**

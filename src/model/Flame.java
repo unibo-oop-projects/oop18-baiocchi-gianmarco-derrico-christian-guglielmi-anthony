@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Graphics2D;
+import java.util.stream.Collectors;
 
 import game.theme.FlameSprites;
 import graphics.FlameBombGraphicsComponent;
@@ -51,7 +52,8 @@ public class Flame extends AbstractStillObject implements AliveObject {
         final World world = this.bomb.getWorld();
         this.elapsedTime += elapsedTime;
         if (this.elapsedTime >= FLAME_LIFE_TIME) {
-            this.physicsComponent.checksCollisions(world.getAllGameObjects());
+            this.physicsComponent.checksCollisions(world.getAllGameObjects().stream()
+                                                                            .collect(Collectors.toSet()));
             world.removeObject(this);
         }
     }
