@@ -8,10 +8,8 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import game.engine.GameEngineImpl;
 import input.Command;
 import physics.Direction;
-import utilities.Pair;
 import utilities.Position;
 
 /**
@@ -20,7 +18,6 @@ import utilities.Position;
  */
 public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
-    private static final double MILLISECONDS_TO_SECONDS = 0.001;
     private final Queue<Command> commandQueue;
     private Direction direction;
     private double spaceX;
@@ -78,22 +75,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         return this.spaceY;
     }
 
-    private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time, final Position previousPos) {
-        double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
-        double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
-        if (previousPos.getX() + deltaX >= WorldImpl.SCENE_UPPER_BOUND) {
-            deltaX = WorldImpl.SCENE_UPPER_BOUND - previousPos.getX();
-        } else if (previousPos.getX() + deltaX <= WorldImpl.SCENE_LOWER_BOUND) {
-            deltaX = WorldImpl.SCENE_LOWER_BOUND - previousPos.getX();
-        }
-        if (previousPos.getY() + deltaY >= WorldImpl.SCENE_UPPER_BOUND) {
-            deltaY = WorldImpl.SCENE_UPPER_BOUND - previousPos.getY();
-        } else if (previousPos.getY() + deltaY <= WorldImpl.SCENE_LOWER_BOUND) {
-            deltaY = WorldImpl.SCENE_LOWER_BOUND - previousPos.getY();
-        }
-        return new Pair<>(deltaX, deltaY);
-    }
-
     /**
      * {@inheritDoc}.
      */
@@ -102,24 +83,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
         IntStream.range(0, this.commandQueue.size())
                  .mapToObj(c -> this.commandQueue.poll())
                  .forEach(command -> command.execute());
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void move(final long elapsedTime) {
-        final Position previousPos = super.getPosition();
-        final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
-        double velX = 0;
-        double velY = 0;
-        if (time > 0) {
-            velX = spaceX / time;
-            velY = spaceY / time;
-        }
-        final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time, previousPos);
-        super.getPosition().setX(super.getPosition().getX() + deltas.getFirst());
-        super.getPosition().setY(super.getPosition().getY() + deltas.getSecond());
     }
 
     /**

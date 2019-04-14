@@ -45,6 +45,14 @@ public class ThemeMouseListener extends AbstractMouseListener {
         this.button.setIcon(this.noSelectionImage);
     }
 
+    /**
+     * Reset the initial image when mouse click is released.
+     */
+    @Override
+    public void mouseReleased(final MouseEvent e) {
+        this.button.setIcon(this.noSelectionImage);
+    }
+
     @Override
     public void mouseClicked(final MouseEvent e) {
     }
@@ -53,7 +61,4 @@ public class ThemeMouseListener extends AbstractMouseListener {
     public void mousePressed(final MouseEvent e) {
     }
 
-    @Override
-    public void mouseReleased(final MouseEvent e) {
-    }
 }
