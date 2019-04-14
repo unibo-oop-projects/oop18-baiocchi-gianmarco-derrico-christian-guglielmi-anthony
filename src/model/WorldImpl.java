@@ -56,8 +56,8 @@ public class WorldImpl implements World {
     private static final int END_SAFE_ZONE = 3;
     private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 3;
     private static final int MIN_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
-    private static final int N_GHOST_ENEMY = 0;
-    private static final int N_BALLOM_ENEMY = 0;
+    private static final int N_GHOST_ENEMY = 2;
+    private static final int N_BALLOM_ENEMY = 2;
     private static final int N_SMART_ENEMY = 1;
     private static final int N_ENEMIES = N_GHOST_ENEMY + N_BALLOM_ENEMY + N_SMART_ENEMY;
     private static final int N_BOMBS = 5;
@@ -182,31 +182,32 @@ public class WorldImpl implements World {
         final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
                 .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
                 .collect(Collectors.toSet());
-        final Set<DynamicObject> ballomEnemies = new HashSet<>();
-//        final Set<DynamicObject> ballomEnemies = positions.stream()
-//                                                          .limit(N_GHOST_ENEMY)
-//                                                          .map(i -> this.factory.createGhostEnemy(
-//                                                                              this.freeTiles.stream()
-//                                                                                            .filter(p ->
-//                                                                                                !this.getSafeZone().stream()
-//                                                                                                           .filter(q -> q.compareTo(p))
-//                                                                                                           .findFirst().isPresent())
-//                                                                                             .collect(Collectors.toList())
-//                                                                                             .get(i), this))
-//                                                          .collect(Collectors.toSet());
-//        ballomEnemies.addAll(positions.stream()
-//                                      .skip(N_BALLOM_ENEMY)
-//                                      .map(i -> this.factory.createBalloomEnemy(
-//                                                          this.freeTiles.stream()
-//                                                                        .filter(p ->
-//                                                                            !this.getSafeZone().stream()
-//                                                                                       .filter(q -> q.compareTo(p))
-//                                                                                       .findFirst().isPresent())
-//                                                                         .collect(Collectors.toList())
-//                                                                         .get(i), this))
-//                                      .collect(Collectors.toSet()));
+        Set<DynamicObject> ballomEnemies = new HashSet<>();
+        ballomEnemies = positions.stream()
+                                 .limit(N_GHOST_ENEMY)
+                                 .map(i -> this.factory.createGhostEnemy(
+                                                     this.freeTiles.stream()
+                                                                   .filter(p ->
+                                                                       !this.getSafeZone().stream()
+                                                                                  .filter(q -> q.compareTo(p))
+                                                                                  .findFirst().isPresent())
+                                                                    .collect(Collectors.toList())
+                                                                    .get(i), this))
+                                 .collect(Collectors.toSet());
+        ballomEnemies.addAll(positions.stream()
+                                      .skip(N_GHOST_ENEMY)
+                                      .limit(N_BALLOM_ENEMY)
+                                      .map(i -> this.factory.createBalloomEnemy(
+                                                          this.freeTiles.stream()
+                                                                        .filter(p ->
+                                                                            !this.getSafeZone().stream()
+                                                                                       .filter(q -> q.compareTo(p))
+                                                                                       .findFirst().isPresent())
+                                                                         .collect(Collectors.toList())
+                                                                         .get(i), this))
+                                      .collect(Collectors.toSet()));
         ballomEnemies
-                .addAll(positions.stream().skip(N_ENEMIES - N_SMART_ENEMY)
+                .addAll(positions.stream().skip(N_GHOST_ENEMY + N_BALLOM_ENEMY)
                         .map(i -> this.factory
                                 .createSmartEnemy(
                                         this.freeTiles.stream()
