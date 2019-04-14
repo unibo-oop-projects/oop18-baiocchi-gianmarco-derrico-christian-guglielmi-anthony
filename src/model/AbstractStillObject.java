@@ -15,12 +15,11 @@ public abstract class AbstractStillObject extends AbstractGameObject {
 
     /**
      * Constructor.
-     * @param solidity : the solidity of object's body
      * @param breakable : the possibility to break the object
      * @param position : object's position
      */
-    public AbstractStillObject(final boolean solidity, final boolean breakable, final Position position) {
-        super(solidity, breakable, position);
+    public AbstractStillObject(final boolean breakable, final Position position) {
+        super(breakable, position);
         this.physicComponent = new PhysicComponentImpl(this);
     }
 

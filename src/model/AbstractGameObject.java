@@ -8,18 +8,15 @@ import utilities.Position;
  */
 public abstract class AbstractGameObject implements GameObject {
 
-    private final boolean solidity;
     private final boolean breakable;
     private final Position position;
 
     /**
      * Constructor.
-     * @param solidity : the solidity of object's body
      * @param breakable : the possibility to break the object
      * @param position : object's position
      */
-    public AbstractGameObject(final boolean solidity, final boolean breakable, final Position position) {
-        this.solidity = solidity;
+    public AbstractGameObject(final boolean breakable, final Position position) {
         this.breakable = breakable;
         this.position = position;
     }
@@ -30,14 +27,6 @@ public abstract class AbstractGameObject implements GameObject {
     @Override
     public Position getPosition() {
         return this.position;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isSolid() {
-        return this.solidity;
     }
 
     /**

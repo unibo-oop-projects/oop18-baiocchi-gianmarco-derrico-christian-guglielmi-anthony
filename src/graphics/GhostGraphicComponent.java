@@ -2,6 +2,7 @@ package graphics;
 
 import java.awt.Graphics2D;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import game.theme.AbstractEntitySprites;
 import model.AbstractEntity;
@@ -27,7 +28,9 @@ public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
      */
     @Override
     public void render(final Graphics2D graphics) {
-        final Set<? extends GameObject> obj = super.getEntity().getWorld().getAllGameObjects();
+        final Set<? extends GameObject> obj = super.getEntity().getWorld().getAllGameObjects()
+                                                                          .stream()
+                                                                          .collect(Collectors.toSet());
         if (!obj.stream()
                .filter(o -> super.getEntity().getWorld().getBombs().contains(o)
                        || super.getEntity().getWorld().getBlocks().contains(o))

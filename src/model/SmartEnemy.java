@@ -26,13 +26,12 @@ public class SmartEnemy extends AbstractEntity {
     /**
      * Builds {@code SmartEnemy}.
      * @param position : enemy's {@link Position}.
-     * @param solid : indicates "solidity" of enemies.
      * @param breakable : indicates that this enemy can be killed by {@link Bomb}.
      * @param sprites : enemy's {@link EnemySprites}.
      * @param world : {@link World} that contains {@code SmartEnemy}.
      */
-    public SmartEnemy(final Position position, final boolean solid, final boolean breakable, final EnemySprites sprites, final World world) {
-        super(position, solid, breakable, world);
+    public SmartEnemy(final Position position, final boolean breakable, final EnemySprites sprites, final World world) {
+        super(position, breakable, world);
         this.gfxSmartEnemy = new DynamicEntityGraphicsComponent(this, sprites);
         this.smartInputComponent = new SmartInputComponent(this);
         this.physicsSmartEnemyComponent = new DynamicPhysicsComponentImpl(this);

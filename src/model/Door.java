@@ -24,7 +24,7 @@ public class Door extends AbstractStillObject {
      * @param openDoorSound : opening door sound
      */
     public Door(final Position position, final DoorSprite doorSprite, final Sound openDoorSound) {
-        super(true, false, position);
+        super(false, position);
         this.unlocked = false;
         this.graphicComponent = new DoorGraphicComponent(this, doorSprite);
         this.openDoorSound = openDoorSound;
