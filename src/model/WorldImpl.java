@@ -123,8 +123,10 @@ public class WorldImpl implements World {
     private void initializeBreakableBlocks() {
         final Random r = new Random();
         final int nBreakableBlocks = r.nextInt(MAX_BREAKABLE_BLOCKS - MIN_BREAKABLE_BLOCKS) + MIN_BREAKABLE_BLOCKS;
-        final Set<Block> breakableBlocks = IntStream.range(0, nBreakableBlocks)
+        final Set<Integer> positions = IntStream.range(0, nBreakableBlocks)
                 .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
+                .collect(Collectors.toSet());
+        final Set<Block> breakableBlocks = positions.stream()
                 .map(i -> this.factory.createBreakableBlock(this.freeTiles.stream()
                         .filter(p -> !this.getSafeZone().stream().filter(q -> q.compareTo(p)).findFirst().isPresent())
                         .collect(Collectors.toList()).get(i)))
