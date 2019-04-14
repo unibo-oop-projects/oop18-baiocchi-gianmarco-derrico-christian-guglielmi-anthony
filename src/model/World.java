@@ -8,7 +8,6 @@ import java.util.Set;
 
 import game.state.GameContext;
 import game.theme.Theme;
-import utilities.Graph;
 import utilities.Position;
 
 /**
@@ -85,12 +84,6 @@ public interface World {
      * @return the canvas of the world
      */
     Canvas getCanvas();
-
-    /**
-     * Gets the graph that has been built by the free positions.
-     * @return free positions graph
-     */
-    Graph getFreePositionsGraph();
 
     /**
      * Gets the game context handler.
