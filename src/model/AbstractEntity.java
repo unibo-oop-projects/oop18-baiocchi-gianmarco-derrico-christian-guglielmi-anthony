@@ -30,12 +30,11 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     /**
      * Creates AbstractEntity.
      * @param position : initial entity position.
-     * @param solid : a boolean value that says if entity is solid or not.
      * @param breakable : a boolean value that says if entity is breakable or not.
      * @param world : the reference to the world.
      */
-    public AbstractEntity(final Position position, final boolean solid, final boolean breakable, final World world) {
-        super(solid, breakable, position);
+    public AbstractEntity(final Position position, final boolean breakable, final World world) {
+        super(breakable, position);
         this.direction = Direction.STOP;
         this.commandQueue = new ArrayBlockingQueue<Command>(1000);
         this.world = world;

@@ -33,13 +33,12 @@ public class Player extends AbstractEntity {
     /**
      * Constructor.
      * @param position : set player position
-     * @param solid : set if it's solid or not
      * @param breakable : set if it's breakable or not
      * @param sprites : object that contains every player's sprite
      * @param world : world reference
      */
-    public Player(final Position position, final boolean solid, final boolean breakable, final PlayerSprites sprites, final World world) {
-        super(position, solid, breakable, world);
+    public Player(final Position position, final boolean breakable, final PlayerSprites sprites, final World world) {
+        super(position, breakable, world);
         this.input = new PlayerInputComponentImpl(this);
         this.gfx = new DynamicEntityGraphicsComponent(this, sprites);
         this.physics = new DynamicPhysicsComponent(this);

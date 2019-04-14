@@ -31,7 +31,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public Player createPlayer(final Position position, final World world) {
-        return new Player(position, true, true, this.theme.getSprites().getPlayerSprite(), world);
+        return new Player(position, true, this.theme.getSprites().getPlayerSprite(), world);
     }
 
     /**
@@ -39,7 +39,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public BalloomEnemy createBalloomEnemy(final Position position, final World world) {
-        return new BalloomEnemy(position, true, true, this.theme.getSprites().getEnemySprite(), world);
+        return new BalloomEnemy(position, true, this.theme.getSprites().getEnemySprite(), world);
     }
 
     /**
@@ -47,7 +47,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public GhostEnemy createGhostEnemy(final Position position, final World world) {
-        return new GhostEnemy(position, true, true, this.theme.getSprites().getGhost(), world);
+        return new GhostEnemy(position, true, this.theme.getSprites().getGhost(), world);
     }
 
     /**
@@ -55,7 +55,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public SmartEnemy createSmartEnemy(final Position position, final World world) {
-        return new SmartEnemy(position, true, true, this.theme.getSprites().getSmartEnemy(), world);
+        return new SmartEnemy(position, true, this.theme.getSprites().getSmartEnemy(), world);
     }
 
     /**

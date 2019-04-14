@@ -22,11 +22,11 @@ public interface GameObject {
      */
     Rectangle2D getBounds();
 
-    /**
-     * Check if the object is solid.
-     * @return true if the object is solid, otherwise false
-     */
-    boolean isSolid();
+//    /**
+//     * Check if the object is solid.
+//     * @return true if the object is solid, otherwise false
+//     */
+//    boolean isSolid();
 
     /**
      * Check if the object is breakable.

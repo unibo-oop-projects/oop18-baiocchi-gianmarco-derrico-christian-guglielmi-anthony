@@ -28,13 +28,12 @@ public class GhostEnemy extends AbstractEntity {
     /**
     * Creates Balloom enemy.
     * @param position : balloom enemy initial position.
-    * @param solid : says if balloom is solid or not.
     * @param breakable : says if balloom is breakable or not.
     * @param sprites : all Balloom Enemy Sprites.
     * @param world : {@link World} that contains {@code BalloomEnemy}.
     */
-    public GhostEnemy(final Position position, final boolean solid, final boolean breakable, final EnemySprites sprites, final World world) {
-        super(position, solid, breakable, world);
+    public GhostEnemy(final Position position, final boolean breakable, final EnemySprites sprites, final World world) {
+        super(position, breakable, world);
         this.iaInputComponent = new IaBalloomComponent(this);
         this.gfxEnemyComponent = new GhostGraphicComponent(this, sprites);
         this.phyEnemyComponent = new EnemyPhysicsComponent(this);
