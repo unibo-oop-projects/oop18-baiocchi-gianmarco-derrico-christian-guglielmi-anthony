@@ -3,12 +3,15 @@ package model;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import game.theme.EnemySprites;
 import graphics.DynamicEntityGraphicsComponent;
+import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.SmartInputComponent;
-import physics.EnemyPhysicsComponent;
+import physics.DynamicPhysicsComponent;
+import physics.DynamicPhysicsComponentImpl;
 import utilities.Position;
 
 /**
@@ -16,9 +19,9 @@ import utilities.Position;
  */
 public class SmartEnemy extends AbstractEntity {
 
-    private final DynamicEntityGraphicsComponent gfxSmartEnemy;
+    private final GraphicsComponent gfxSmartEnemy;
     private final EnemyInputComponent smartInputComponent;
-    private final EnemyPhysicsComponent physicsSmartEnemyComponent;
+    private final DynamicPhysicsComponent physicsSmartEnemyComponent;
 
     /**
      * Builds {@code SmartEnemy}.
@@ -32,7 +35,7 @@ public class SmartEnemy extends AbstractEntity {
         super(position, solid, breakable, world);
         this.gfxSmartEnemy = new DynamicEntityGraphicsComponent(this, sprites);
         this.smartInputComponent = new SmartInputComponent(this);
-        this.physicsSmartEnemyComponent = new EnemyPhysicsComponent(this);
+        this.physicsSmartEnemyComponent = new DynamicPhysicsComponentImpl(this);
     }
 
     /**
@@ -52,7 +55,9 @@ public class SmartEnemy extends AbstractEntity {
     public void processInput() {
         if (this.getPosition().isCentered()) {
             this.smartInputComponent.generateCommand();
-            super.processInput();
+            IntStream.range(0, this.smartInputComponent.getCommandQueue().size())
+                     .mapToObj(c -> this.smartInputComponent.getCommandQueue().poll())
+                     .forEach(command -> command.execute());
         }
     }
 

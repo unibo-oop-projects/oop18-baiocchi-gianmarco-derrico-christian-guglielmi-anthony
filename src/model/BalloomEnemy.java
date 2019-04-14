@@ -3,16 +3,17 @@ package model;
 import java.util.stream.Collectors;
 
 import game.theme.EnemySprites;
-import physics.EnemyPhysicsComponent;
+import physics.DynamicPhysicsComponent;
+import physics.DynamicPhysicsComponentImpl;
 import utilities.Position;
 
 /**
  * This class implements Balloom Enemy as an extension of {@link GhostEnemy}.
- * The enemy's behaviour is the same as {@link GhostEnemy}, but it can't overcame {@link Block}.
+ * The enemy's behavior is the same as {@link GhostEnemy}, but it can't overcame {@link Block}.
  */
 public class BalloomEnemy extends GhostEnemy {
 
-    private final EnemyPhysicsComponent balloomPhysicComponent;
+    private final DynamicPhysicsComponent balloomPhysicComponent;
 
     /**
      * Builds {@code BalloomEnemy}.
@@ -24,7 +25,7 @@ public class BalloomEnemy extends GhostEnemy {
      */
     public BalloomEnemy(final Position position, final boolean solid, final boolean breakable, final EnemySprites sprites, final World world) {
         super(position, solid, breakable, sprites, world);
-        this.balloomPhysicComponent = new EnemyPhysicsComponent(this);
+        this.balloomPhysicComponent = new DynamicPhysicsComponentImpl(this);
     }
 
     /**

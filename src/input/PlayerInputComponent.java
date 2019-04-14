@@ -6,7 +6,7 @@ import utilities.Position;
 /**
  * Interface to models any player command in the game.
  */
-public interface PlayerInputComponent {
+public interface PlayerInputComponent extends InputComponent {
 
     /**
      * It moves the player in a specific direction.

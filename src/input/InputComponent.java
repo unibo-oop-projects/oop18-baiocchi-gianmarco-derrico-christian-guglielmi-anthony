@@ -1,5 +1,7 @@
 package input;
 
+import java.util.Queue;
+
 import physics.Direction;
 
 /**
@@ -13,4 +15,10 @@ public interface InputComponent {
      * @param distance : distance that will be covered by the entity.
      */
     void createCommand(Direction direction, double distance);
+
+    /**
+     * Gets the entity command queue.
+     * @return command queue
+     */
+    Queue<Command> getCommandQueue();
 }

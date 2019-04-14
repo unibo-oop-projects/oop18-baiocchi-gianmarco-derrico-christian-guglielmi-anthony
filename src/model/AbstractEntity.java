@@ -1,14 +1,7 @@
 package model;
 
 import java.awt.geom.Rectangle2D;
-import java.util.Collections;
-import java.util.List;
-import java.util.Queue;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
-import input.Command;
 import physics.Direction;
 import utilities.Position;
 
@@ -18,7 +11,6 @@ import utilities.Position;
  */
 public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
-    private final Queue<Command> commandQueue;
     private Direction direction;
     private double spaceX;
     private double spaceY;
@@ -34,7 +26,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     public AbstractEntity(final Position position, final boolean solid, final boolean breakable, final World world) {
         super(solid, breakable, position);
         this.direction = Direction.STOP;
-        this.commandQueue = new ArrayBlockingQueue<Command>(1000);
         this.world = world;
     }
 
@@ -77,16 +68,6 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     }
 
     /**
-     * {@inheritDoc}.
-     */
-    @Override
-    public void processInput() {
-        IntStream.range(0, this.commandQueue.size())
-                 .mapToObj(c -> this.commandQueue.poll())
-                 .forEach(command -> command.execute());
-    }
-
-    /**
      * Direction getter.
      * @return current direction
      */
@@ -95,28 +76,11 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     }
 
     /**
-     * TO BE MODIFIED.
-     * @param cmd : command to be added to command queue.
-     */
-    @Override
-    public void addCommand(final Command cmd) {
-        this.commandQueue.add(cmd);
-    }
-
-    /**
      * Gets the world.
      * @return world that contains {@code AbstractEntity}
      */
     public World getWorld() {
         return this.world;
-    }
-
-    /**
-     * Gets command queue.
-     * @return command queue.
-     */
-    public List<Command> getCommandQueue() {
-        return Collections.unmodifiableList(this.commandQueue.stream().collect(Collectors.toList()));
     }
 
     /**

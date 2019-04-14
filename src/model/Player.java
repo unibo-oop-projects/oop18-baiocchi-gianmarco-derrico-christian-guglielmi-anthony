@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import game.engine.GameEngineImpl;
 import game.theme.PlayerSprites;
@@ -12,6 +13,7 @@ import graphics.GraphicsComponent;
 import input.PlayerInputComponent;
 import input.PlayerInputComponentImpl;
 import physics.DynamicPhysicsComponent;
+import physics.DynamicPhysicsComponentImpl;
 import utilities.Position;
 
 /**
@@ -42,7 +44,7 @@ public class Player extends AbstractEntity {
         super(position, solid, breakable, world);
         this.input = new PlayerInputComponentImpl(this);
         this.gfx = new DynamicEntityGraphicsComponent(this, sprites);
-        this.physics = new DynamicPhysicsComponent(this);
+        this.physics = new DynamicPhysicsComponentImpl(this);
         this.key = world.getKey();
         this.door = world.getDoor();
         this.doorDelay = 0;
@@ -85,6 +87,16 @@ public class Player extends AbstractEntity {
         return this.physics.getBounds();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void processInput() {
+        IntStream.range(0, this.input.getCommandQueue().size())
+                               .mapToObj(c -> this.input.getCommandQueue().poll())
+                               .forEach(command -> command.execute());
+    }
+
     private void checkKey() {
         if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
             this.door.open();
@@ -125,4 +137,5 @@ public class Player extends AbstractEntity {
             this.getWorld().getGameContext().getWinner();
         }
     }
+
 }

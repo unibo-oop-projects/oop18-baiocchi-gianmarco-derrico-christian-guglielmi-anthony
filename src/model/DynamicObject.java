@@ -1,7 +1,5 @@
 package model;
 
-import input.Command;
-
 /**
  *  Interface for moving objects.
  */
@@ -11,12 +9,6 @@ public interface DynamicObject extends AliveObject {
      * Process input entity.
      */
     void processInput();
-
-    /**
-     * Adds new input command to {@code DynamicObject}.
-     * @param cmd : new command to be performed.
-     */
-    void addCommand(Command cmd);
 
     /**
      * Sets the new x movement.

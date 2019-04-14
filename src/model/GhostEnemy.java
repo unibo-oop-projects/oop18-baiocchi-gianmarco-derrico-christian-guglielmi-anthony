@@ -2,13 +2,14 @@ package model;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
+import java.util.stream.IntStream;
 
 import game.theme.EnemySprites;
 import graphics.GhostGraphicComponent;
 import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.IaBalloomComponent;
-import physics.EnemyPhysicsComponent;
+import physics.DynamicPhysicsComponentImpl;
 import utilities.Position;
 
 /**
@@ -22,7 +23,7 @@ public class GhostEnemy extends AbstractEntity {
     private static final int MILLISECONDS_BETWEEN_COMMAND = 1000;
     private final EnemyInputComponent iaInputComponent;
     private final GraphicsComponent gfxEnemyComponent;
-    private final EnemyPhysicsComponent phyEnemyComponent;
+    private final DynamicPhysicsComponentImpl phyEnemyComponent;
     private long timer;
 
     /**
@@ -37,7 +38,7 @@ public class GhostEnemy extends AbstractEntity {
         super(position, solid, breakable, world);
         this.iaInputComponent = new IaBalloomComponent(this);
         this.gfxEnemyComponent = new GhostGraphicComponent(this, sprites);
-        this.phyEnemyComponent = new EnemyPhysicsComponent(this);
+        this.phyEnemyComponent = new DynamicPhysicsComponentImpl(this);
         this.timer = System.currentTimeMillis();
     }
 
@@ -55,7 +56,9 @@ public class GhostEnemy extends AbstractEntity {
     @Override
     public void processInput() {
         this.clockCommand();
-        super.processInput();
+        IntStream.range(0, this.iaInputComponent.getCommandQueue().size())
+                               .mapToObj(c -> this.iaInputComponent.getCommandQueue().poll())
+                               .forEach(command -> command.execute());
     }
 
     private void clockCommand() {

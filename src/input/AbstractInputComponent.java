@@ -1,5 +1,8 @@
 package input;
 
+import java.util.Queue;
+import java.util.concurrent.ArrayBlockingQueue;
+
 import model.AbstractEntity;
 import physics.Direction;
 
@@ -9,6 +12,9 @@ import physics.Direction;
  */
 public abstract class AbstractInputComponent implements InputComponent {
 
+    private static final int QUEUE_LIMIT = 1000;
+
+    private final Queue<Command> commandQueue;
     private final AbstractEntity entity;
 
     /**
@@ -17,6 +23,7 @@ public abstract class AbstractInputComponent implements InputComponent {
      */
     public AbstractInputComponent(final AbstractEntity entity) {
         this.entity = entity;
+        this.commandQueue = new ArrayBlockingQueue<Command>(QUEUE_LIMIT);
     }
 
     /**
@@ -26,31 +33,31 @@ public abstract class AbstractInputComponent implements InputComponent {
     public void createCommand(final Direction direction, final double distance) {
         switch (direction) {
             case UP:
-                this.entity.addCommand(() -> {
+                this.commandQueue.add(() -> {
                      entity.setSpaceX(0);
                      entity.setSpaceY(-distance);
                 });
                 break;
             case DOWN:
-                this.entity.addCommand(() -> {
+                this.commandQueue.add(() -> {
                      entity.setSpaceX(0);
                      entity.setSpaceY(+distance);
                 });
                 break;
             case LEFT:
-                this.entity.addCommand(() -> {
+                this.commandQueue.add(() -> {
                      entity.setSpaceX(-distance);
                      entity.setSpaceY(0);
                 });
                 break;
             case RIGHT:
-                this.entity.addCommand(() -> {
+                this.commandQueue.add(() -> {
                      entity.setSpaceX(+distance);
                      entity.setSpaceY(0);
                 });
                 break;
             default:
-                this.entity.addCommand(() -> {
+                this.commandQueue.add(() -> {
                      entity.setSpaceX(0);
                      entity.setSpaceY(0);
                 });
@@ -65,5 +72,13 @@ public abstract class AbstractInputComponent implements InputComponent {
      */
     public AbstractEntity getEntity() {
         return this.entity;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Queue<Command> getCommandQueue() {
+        return this.commandQueue;
     }
 }
