@@ -8,8 +8,6 @@ import graphics.DynamicEntityGraphicsComponent;
 import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.SmartInputComponent;
-import physics.DynamicPhysicsComponent;
-import physics.DynamicPhysicsComponentImpl;
 import utilities.Position;
 
 /**
@@ -19,7 +17,6 @@ public class SmartEnemy extends BalloomEnemy {
 
     private final GraphicsComponent gfxSmartEnemy;
     private final EnemyInputComponent smartInputComponent;
-    private final DynamicPhysicsComponent physicsSmartEnemyComponent;
 
     /**
      * Builds {@code SmartEnemy}.
@@ -32,7 +29,6 @@ public class SmartEnemy extends BalloomEnemy {
         super(position, breakable, sprites, world);
         this.gfxSmartEnemy = new DynamicEntityGraphicsComponent(this, sprites);
         this.smartInputComponent = new SmartInputComponent(this);
-        this.physicsSmartEnemyComponent = new DynamicPhysicsComponentImpl(this);
     }
 
     /**
