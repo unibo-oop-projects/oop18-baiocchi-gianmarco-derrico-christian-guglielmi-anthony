@@ -30,11 +30,11 @@ public class DoorGraphicComponent implements GraphicsComponent {
     @Override
     public void render(final Graphics2D g) {
         if (this.door.isOpen()) {
-            g.drawImage(this.doorSprite.getOpenDoor().getBufferedImage(),
+            g.drawImage(this.doorSprite.getOpenDoor().getImage(),
                     AffineTransform.getTranslateInstance(this.door.getPosition().getX(), this.door.getPosition().getY()),
                     null);
         } else {
-            g.drawImage(this.doorSprite.getClosedDoor().getBufferedImage(),
+            g.drawImage(this.doorSprite.getClosedDoor().getImage(),
                     AffineTransform.getTranslateInstance(this.door.getPosition().getX(), this.door.getPosition().getY()),
                     null);
         }

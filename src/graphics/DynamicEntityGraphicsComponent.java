@@ -44,27 +44,27 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
         this.nextFrame();
         switch (this.entity.getPhysics().getVelocity().getDirection()) {
         case STOP:
-            g.drawImage(this.sprites.getStopSprites().get(this.frame).getBufferedImage(),
+            g.drawImage(this.sprites.getStopSprites().get(this.frame).getImage(),
                         AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
                                                              this.entity.getPosition().getY()), null);
             break;
         case UP:
-            g.drawImage(this.sprites.getUpSprites().get(this.frame).getBufferedImage(),
+            g.drawImage(this.sprites.getUpSprites().get(this.frame).getImage(),
                         AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
                                                              this.entity.getPosition().getY()), null);
             break;
         case RIGHT:
-            g.drawImage(this.sprites.getRightSprites().get(this.frame).getBufferedImage(),
+            g.drawImage(this.sprites.getRightSprites().get(this.frame).getImage(),
                         AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
                                                              this.entity.getPosition().getY()), null);
             break;
         case LEFT:
-            g.drawImage(this.sprites.getLeftSprites().get(this.frame).getBufferedImage(),
+            g.drawImage(this.sprites.getLeftSprites().get(this.frame).getImage(),
                         AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
                                                              this.entity.getPosition().getY()), null);
             break;
         case DOWN:
-            g.drawImage(this.sprites.getDownSprites().get(this.frame).getBufferedImage(),
+            g.drawImage(this.sprites.getDownSprites().get(this.frame).getImage(),
                         AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
                                                              this.entity.getPosition().getY()), null);
             break;

@@ -38,7 +38,7 @@ public class FlameBombGraphicsComponent implements GraphicsComponent {
     @Override
     public void render(final Graphics2D g) {
         this.nextFrame();
-        g.drawImage(this.sprites.getSprites().get(this.frame).getBufferedImage(),
+        g.drawImage(this.sprites.getSprites().get(this.frame).getImage(),
                 AffineTransform.getTranslateInstance(this.object.getPosition().getX(),
                                                      this.object.getPosition().getY()), null);
     }

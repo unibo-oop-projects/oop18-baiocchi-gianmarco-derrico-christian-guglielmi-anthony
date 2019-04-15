@@ -28,7 +28,7 @@ public class StillObjectGraphicComponent implements GraphicsComponent {
      */
     @Override
     public void render(final Graphics2D g) {
-        g.drawImage(this.sprite.getBufferedImage(),
+        g.drawImage(this.sprite.getImage(),
                 AffineTransform.getTranslateInstance(this.object.getPosition().getX(),
                                                      this.object.getPosition().getY()), null);
     }

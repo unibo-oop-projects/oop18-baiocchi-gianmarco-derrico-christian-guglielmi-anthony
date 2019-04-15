@@ -92,7 +92,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
                                          .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getBufferedImage(),
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
@@ -113,7 +113,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
                                          .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
@@ -123,7 +123,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
                                          .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
@@ -133,7 +133,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
                                          .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
@@ -143,7 +143,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
                                          .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                      y * SpriteSheet.SPRITE_SIZE_IN_GAME))
                                          .collect(Collectors.toSet()))
-                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getBufferedImage(),
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
                                          AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 }
