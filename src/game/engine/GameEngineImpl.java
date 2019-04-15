@@ -37,6 +37,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     public synchronized void startLoop() {
         if (!this.running) {
             this.running = true;
+            this.world.getGameTimer().start();
             this.thread = new Thread(this, "loop");
             this.thread.start();
         }
@@ -98,6 +99,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     @Override
     public void setUpdatable() {
         this.updatable = true;
+        this.world.getGameTimer().start();
     }
 
     /**
@@ -106,6 +108,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     @Override
     public void unsetUpdatable() {
         this.updatable = false;
+        this.world.getGameTimer().stop();
     }
 
     private void waitNextFrame(final long deltaTime) {

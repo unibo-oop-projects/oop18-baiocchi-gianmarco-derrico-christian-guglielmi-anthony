@@ -15,6 +15,8 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import javax.swing.JPanel;
+
 import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
 import game.maps.MapGenerator;
@@ -24,6 +26,7 @@ import game.theme.Theme;
 import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
 import utilities.FrameSizeUtils;
+import utilities.GameTimer;
 import utilities.Position;
 
 /**
@@ -70,6 +73,7 @@ public class WorldImpl implements World {
     private Player player;
     private final WorldGraphicComponentImpl graphicComponent;
     private final GameContext gameContext;
+    private final GameTimer timer;
 
     /**
      * Constructor.
@@ -90,6 +94,7 @@ public class WorldImpl implements World {
         this.pickableObjects = new HashSet<>();
         this.createLevel();
         this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
+        this.timer = new GameTimer();
     }
 
     private void createLevel() {
@@ -308,11 +313,24 @@ public class WorldImpl implements World {
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public JPanel getInfoPanel() {
+        return this.graphicComponent.getInfoPanel();
+    }
+    /**
      * @return the gameContext
      */
     @Override
     public GameContext getGameContext() {
         return this.gameContext;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public GameTimer getGameTimer() {
+        return this.timer;
     }
 
     /**

@@ -42,7 +42,7 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
     @Override
     public void render(final Graphics2D g) {
         this.nextFrame();
-        switch (this.entity.getDirection()) {
+        switch (this.entity.getPhysics().getVelocity().getDirection()) {
         case STOP:
             g.drawImage(this.sprites.getStopSprites().get(this.frame).getBufferedImage(),
                         AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
@@ -74,7 +74,7 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
     }
 
     private void nextFrame() {
-        if (this.entity.getDirection() != Direction.STOP) {
+        if (this.entity.getPhysics().getVelocity().getDirection() != Direction.STOP) {
             this.nextMoveFrame();
         } else {
             this.nextStopFrame();

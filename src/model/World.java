@@ -6,8 +6,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import javax.swing.JPanel;
+
 import game.state.GameContext;
 import game.theme.Theme;
+import utilities.GameTimer;
 import utilities.Position;
 
 /**
@@ -86,10 +89,22 @@ public interface World {
     Canvas getCanvas();
 
     /**
+     * Gets the info panel.
+     * @return a panel of infos
+     */
+    JPanel getInfoPanel();
+
+    /**
      * Gets the game context handler.
      * @return the game context handler.
      */
     GameContext getGameContext();
+
+    /**
+     * Gets the game timer.
+     * @return world's timer
+     */
+    GameTimer getGameTimer();
 
     /**
      * Adds a bomb in the world.

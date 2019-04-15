@@ -57,7 +57,7 @@ public class IaBalloomComponent extends AbstractInputComponent implements EnemyI
         final int directionsNumber = this.directions.size();
         final Direction dir = this.directions.get(this.randomizer.nextInt(directionsNumber));
         super.createCommand(dir, pixelToSeconds);
-        super.getEntity().setDirection(dir);
+        super.getEntity().getPhysics().getVelocity().setDirection(dir);
     }
 
 }

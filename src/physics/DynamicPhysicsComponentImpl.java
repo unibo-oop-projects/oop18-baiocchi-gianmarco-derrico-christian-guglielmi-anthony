@@ -10,6 +10,7 @@ import model.GameObject;
 import model.WorldImpl;
 import utilities.Pair;
 import utilities.Position;
+import utilities.VelocityImpl;
 
 /**
  * Class to manage any dynamic entity physics.
@@ -21,7 +22,7 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     private static final int HEIGHT_ADJUSTMENT = 5;
     private static final int WIDTH_ADJUSTMENT = 20;
 
-    private final DynamicObject entity;
+    private final VelocityImpl vector;
 
     /**
      * Constructor.
@@ -29,7 +30,7 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
      */
     public DynamicPhysicsComponentImpl(final DynamicObject entity) {
         super(entity);
-        this.entity = entity;
+        this.vector = new VelocityImpl();
     }
 
     /**
@@ -96,10 +97,16 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
                                       SpriteSheet.SPRITE_SIZE_IN_GAME - WIDTH_ADJUSTMENT);
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public VelocityImpl getVelocity() {
+        return this.vector;
+    }
 
     /**
-     * Moves the DynamicObject.
-     * @param elapsedTime : time between two frames
+     * {@inheritDoc}
      */
     @Override
     public void move(final long elapsedTime) {
@@ -108,8 +115,8 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
         double velX = 0;
         double velY = 0;
         if (time > 0) {
-            velX = this.entity.getSpaceX() / time;
-            velY = this.entity.getSpaceY() / time;
+            velX = this.vector.getSpaceX() / time;
+            velY = this.vector.getSpaceY() / time;
         }
         final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time, previousPos);
         super.getObject().getPosition().setX(super.getObject().getPosition().getX() + deltas.getFirst());
@@ -131,4 +138,5 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
         }
         return new Pair<>(deltaX, deltaY);
     }
+
 }

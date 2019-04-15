@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import graphics.SpriteSheet;
-import model.AbstractEntity;
+import model.DynamicObject;
 import physics.Direction;
 import utilities.Graph;
 import utilities.GraphImpl;
@@ -28,9 +28,9 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
 
     /**
      * Builds {@code SmartInputComponent}.
-     * @param entity : {@link AbstractEntity} that gains the input.
+     * @param entity : {@link DynamicObject} that gains the input.
      */
-    public SmartInputComponent(final AbstractEntity entity) {
+    public SmartInputComponent(final DynamicObject entity) {
         super(entity);
     }
 

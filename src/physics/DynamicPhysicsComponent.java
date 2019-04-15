@@ -2,6 +2,8 @@ package physics;
 
 import java.awt.geom.Rectangle2D;
 
+import utilities.VelocityImpl;
+
 /**
  * Interface to models the physics for entities in movement.
  */
@@ -36,4 +38,11 @@ public interface DynamicPhysicsComponent extends CollisionPhysics, PhysicCompone
      * @return a rectangle to check a right bound collision
      */
     Rectangle2D getRightBound();
+
+    /**
+     * Gets the dynamic object's {@link VelocityImpl}.
+     * @return the dynamic object velocity
+     */
+    VelocityImpl getVelocity();
+
 }
