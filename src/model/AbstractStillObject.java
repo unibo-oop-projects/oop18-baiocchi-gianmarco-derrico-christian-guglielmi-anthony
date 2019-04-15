@@ -30,4 +30,12 @@ public abstract class AbstractStillObject extends AbstractGameObject {
     public Rectangle2D getBounds() {
         return this.physicComponent.getBounds();
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Position getPosition() {
+        return new Position(super.getPosition());
+    }
 }
