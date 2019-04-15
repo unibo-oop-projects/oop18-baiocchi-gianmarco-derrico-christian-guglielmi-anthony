@@ -108,8 +108,13 @@ public class Player extends AbstractEntity {
     }
 
     private void checkBombCollisions() {
-        if (this.getWorld().getBombs().size() == 0
-            || this.droppedBombs < this.getWorld().getBombs().size()) {
+//        if (this.getWorld().getBombs().size() == 0
+//            || this.droppedBombs < this.getWorld().getBombs().size()) {
+//            this.isOnBomb = false;
+//        }
+        if (this.getWorld().getBombs().stream()
+                                      .map(m -> m.getPosition())
+                                      .anyMatch(p -> p.equals(this.getPosition()))) {
             this.isOnBomb = false;
         }
         if (this.isOnBomb) {
