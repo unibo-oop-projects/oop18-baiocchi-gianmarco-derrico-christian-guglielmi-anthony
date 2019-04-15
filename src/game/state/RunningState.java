@@ -30,8 +30,7 @@ public class RunningState implements GameState {
     public RunningState(final GameContext gameContext, final String folder) {
         this.theme = loadTheme(folder);
         final World world = new WorldImpl(this.theme, gameContext);
-        //TODO instead 0 it has to be WorldImpl.N_POWERUPS
-        this.gameRunning = new GameRunning(world.getCanvas(), world.getInfoPanel(), 0);
+        this.gameRunning = new GameRunning(world.getCanvas(), world.getInfoPanel());
         controller = new GameEngineImpl(world);
         this.controller.startLoop();
     }

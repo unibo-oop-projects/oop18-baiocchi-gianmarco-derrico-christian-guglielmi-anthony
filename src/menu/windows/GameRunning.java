@@ -2,15 +2,10 @@ package menu.windows;
 
 import java.awt.BorderLayout;
 import java.awt.Canvas;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.IntStream;
 
-import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import menu.components.AbstractGameFrame;
-import menu.components.GameButtonImpl;
 
 /**
  * This class is the JFrame of running state.
@@ -23,22 +18,16 @@ public class GameRunning extends AbstractGameFrame {
     private static final long serialVersionUID = 1L;
     private final Canvas canvas;
     private final JPanel panel;
-    private final List<JButton> pickableObjects;
 
     /**
      * Constructor.
      * @param canvas : the canvas of the game
      * @param panel : the info panel
-     * @param nPickableObjects : the number of possible pickable objects
      */
-    public GameRunning(final Canvas canvas, final JPanel panel, final int nPickableObjects) {
+    public GameRunning(final Canvas canvas, final JPanel panel) {
         super();
         this.canvas = canvas;
         this.panel = panel;
-        this.pickableObjects = new ArrayList<>(nPickableObjects);
-        IntStream.range(0, nPickableObjects)
-                 .mapToObj(n -> new GameButtonImpl())
-                 .forEach(b -> this.pickableObjects.add(b));
         this.disposeComponent();
     }
 
