@@ -23,11 +23,21 @@ public class SmartEnemy extends BalloomEnemy {
      * @param breakable : indicates that this enemy can be killed by {@link Bomb}.
      * @param sprites : enemy's {@link EnemySprites}.
      * @param world : {@link World} that contains {@code SmartEnemy}.
+     * @param distance distance covered by the enemy in a second.
      */
-    public SmartEnemy(final Position position, final Solidity breakable, final EnemySprites sprites, final World world) {
-        super(position, breakable, sprites, world);
+    public SmartEnemy(final Position position, final Solidity breakable, final EnemySprites sprites, final World world, final double distance) {
+        super(position, breakable, sprites, world, distance);
         this.gfxSmartEnemy = new DynamicEntityGraphicsComponent(this, sprites);
-        this.smartInputComponent = new SmartInputComponent(this);
+        this.smartInputComponent = new SmartInputComponent(this, distance);
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void update(final long elapsedTime) {
+        super.update(elapsedTime);
+        super.checkPhysicalCollision();
     }
 
     /**
@@ -35,9 +45,13 @@ public class SmartEnemy extends BalloomEnemy {
      */
     @Override
     public void processInput() {
-        if (this.getPosition().isCentered()) {
+        this.generateCommand();
+        this.smartInputComponent.processInput();
+    }
+
+    private void generateCommand() {
+        if (super.isInTileCenter()) {
             this.smartInputComponent.generateCommand();
-            this.smartInputComponent.processInput();
         }
     }
 
