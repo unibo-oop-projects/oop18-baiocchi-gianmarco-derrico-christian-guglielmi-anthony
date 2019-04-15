@@ -3,6 +3,7 @@ package model;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 
+import game.engine.GameEngineImpl;
 import game.theme.EnemySprites;
 import graphics.GhostGraphicComponent;
 import graphics.GraphicsComponent;
@@ -20,10 +21,12 @@ import utilities.Position;
 public class GhostEnemy extends AbstractEntity {
 
     private static final int MILLISECONDS_BETWEEN_COMMAND = 1000;
+    private static final int ENEMY_DELAY = GameEngineImpl.FPS / 5 + 1;
     private final EnemyInputComponent iaInputComponent;
     private final GraphicsComponent gfxEnemyComponent;
     private final DynamicPhysicsComponentImpl phyEnemyComponent;
     private long timer;
+    private int enemyCollisionDelay;
 
     /**
     * Creates Balloom enemy.
@@ -38,6 +41,7 @@ public class GhostEnemy extends AbstractEntity {
         this.gfxEnemyComponent = new GhostGraphicComponent(this, sprites);
         this.phyEnemyComponent = new DynamicPhysicsComponentImpl(this);
         this.timer = System.currentTimeMillis();
+        this.enemyCollisionDelay = 0;
     }
 
     /**
@@ -87,6 +91,11 @@ public class GhostEnemy extends AbstractEntity {
 
     private void checkPlayerCollision() {
         if (this.phyEnemyComponent.checkGenericCollision(super.getWorld().getPlayer())) {
+            this.enemyCollisionDelay++;
+        } else if (this.enemyCollisionDelay > 0) {
+            this.enemyCollisionDelay = 0;
+        }
+        if (this.enemyCollisionDelay >= ENEMY_DELAY) {
             super.getWorld().getGameContext().getGameOver();
         }
     }
