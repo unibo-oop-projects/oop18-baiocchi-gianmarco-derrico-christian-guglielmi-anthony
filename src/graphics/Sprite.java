@@ -25,7 +25,7 @@ public class Sprite {
      * Getter for the sprite image.
      * @return the sprite image
      */
-    public Image getBufferedImage() {
+    public Image getImage() {
         return this.image;
     }
 }
