@@ -90,7 +90,7 @@ public class GhostEnemy extends AbstractEntity {
 
     private void checkPlayerCollision() {
         if (this.phyEnemyComponent.checkGenericCollision(super.getWorld().getPlayer())) {
-            super.getWorld().getGameContext().getGameOver();
+            super.getWorld().getGameContext().requestGameOverState();
         }
     }
 

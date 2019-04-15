@@ -52,6 +52,6 @@ public class ZeldaButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        this.gameContext.getRunning(ZELDA_FOLDER_THEME);
+        this.gameContext.requestRunningState(ZELDA_FOLDER_THEME);
     }
 }

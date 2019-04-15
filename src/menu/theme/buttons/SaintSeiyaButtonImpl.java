@@ -53,6 +53,6 @@ public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        this.gameContext.getRunning(SEIYA_FOLDER_THEME);
+        this.gameContext.requestRunningState(SEIYA_FOLDER_THEME);
     }
 }

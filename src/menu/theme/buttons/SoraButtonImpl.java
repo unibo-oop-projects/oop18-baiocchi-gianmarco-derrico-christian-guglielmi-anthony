@@ -52,6 +52,6 @@ public class SoraButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        this.gameContext.getRunning(SORA_FOLDER_THEME);
+        this.gameContext.requestRunningState(SORA_FOLDER_THEME);
     }
 }

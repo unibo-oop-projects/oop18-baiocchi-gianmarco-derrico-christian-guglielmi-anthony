@@ -133,7 +133,7 @@ public class Player extends AbstractEntity {
             this.doorDelay = 0;
         }
         if (this.doorDelay >= DOOR_DELAY) {
-            this.getWorld().getGameContext().getWinner();
+            this.getWorld().getGameContext().requestWinningState();
         }
     }
 
