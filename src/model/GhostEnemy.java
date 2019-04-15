@@ -2,7 +2,6 @@ package model;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
-import java.util.stream.IntStream;
 
 import game.theme.EnemySprites;
 import graphics.GhostGraphicComponent;
@@ -55,9 +54,7 @@ public class GhostEnemy extends AbstractEntity {
     @Override
     public void processInput() {
         this.clockCommand();
-        IntStream.range(0, this.iaInputComponent.getCommandQueue().size())
-                               .mapToObj(c -> this.iaInputComponent.getCommandQueue().poll())
-                               .forEach(command -> command.execute());
+        this.iaInputComponent.processInput();
     }
 
     private void clockCommand() {
