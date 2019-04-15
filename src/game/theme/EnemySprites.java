@@ -1,5 +1,8 @@
 package game.theme;
 
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
 import graphics.Sprite;
 import graphics.SpriteSheet;
 
@@ -23,9 +26,9 @@ public class EnemySprites extends AbstractEntitySprites {
      */
     public EnemySprites(final SpriteSheet sheet, final int coordinateY) {
         super();
-        for (int i = 0; i < SPRITES_TO_STAY; i++) {
-            super.getStopSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_STOP + coordinateY));
-        }
+        IntStream.range(0, SPRITES_TO_STAY).mapToObj(a -> new Sprite(sheet, a + 1, Y_LOCATION_STOP + coordinateY))
+                                           .collect(Collectors.toList())
+                                           .forEach(a -> super.getStopSprites().add(a));
         for (int i = 0; i < SPRITES_TO_MOVE; i++) {
             super.getRightSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_RIGHT + coordinateY));
             super.getLeftSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_LEFT + coordinateY));

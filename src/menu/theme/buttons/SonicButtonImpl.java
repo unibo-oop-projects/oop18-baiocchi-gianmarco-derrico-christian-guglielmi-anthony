@@ -52,6 +52,6 @@ public class SonicButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        this.gameContext.getRunning(SONIC_FOLDER_THEME);
+        this.gameContext.requestRunningState(SONIC_FOLDER_THEME);
     }
 }

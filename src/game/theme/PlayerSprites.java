@@ -41,6 +41,6 @@ public class PlayerSprites extends AbstractEntitySprites {
      */
     @Override
     public int getMaxSizeSprites() {
-        return this.getLeftSprites().size();
+        return SPRITES_TO_MOVE;
     }
 }

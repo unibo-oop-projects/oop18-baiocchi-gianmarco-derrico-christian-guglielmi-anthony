@@ -89,5 +89,4 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     public void setDirection(final Direction way) {
         this.direction = way;
     }
-
 }

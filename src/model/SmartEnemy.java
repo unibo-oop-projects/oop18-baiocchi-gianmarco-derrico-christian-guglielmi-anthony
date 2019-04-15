@@ -1,7 +1,6 @@
 package model;
 
 import java.awt.Graphics2D;
-import java.util.stream.IntStream;
 
 import game.theme.EnemySprites;
 import graphics.DynamicEntityGraphicsComponent;
@@ -38,9 +37,7 @@ public class SmartEnemy extends BalloomEnemy {
     public void processInput() {
         if (this.getPosition().isCentered()) {
             this.smartInputComponent.generateCommand();
-            IntStream.range(0, this.smartInputComponent.getCommandQueue().size())
-                     .mapToObj(c -> this.smartInputComponent.getCommandQueue().poll())
-                     .forEach(command -> command.execute());
+            this.smartInputComponent.processInput();
         }
     }
 

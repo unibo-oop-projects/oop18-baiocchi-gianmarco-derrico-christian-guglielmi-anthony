@@ -20,6 +20,6 @@ public final class GameMain {
      * @param args not used
      */
     public static void main(final String... args) {
-        new GameContext().getMainMenu();
+        new GameContext().requestMainMenuState();
     }
 }

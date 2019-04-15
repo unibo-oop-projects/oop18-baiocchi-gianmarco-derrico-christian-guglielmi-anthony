@@ -24,6 +24,6 @@ public class MainMenuButton extends GameButtonImpl {
      */
     public MainMenuButton(final GameContext gameContext) {
         super(MAIN_MENU);
-        super.addActionListener(l -> gameContext.getMainMenu());
+        super.addActionListener(l -> gameContext.requestMainMenuState());
     }
 }
