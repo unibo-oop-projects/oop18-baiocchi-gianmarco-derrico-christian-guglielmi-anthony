@@ -61,6 +61,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.renderGrass(g);
         this.renderPerimeterBlocks(g);
         this.renderAllObjects(g);
+        this.infoPanel.setTimerText(this.world.getGameTimer().toString());
         g.dispose();
         bs.show();
     }

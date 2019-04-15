@@ -10,6 +10,7 @@ import javax.swing.JPanel;
 
 import game.state.GameContext;
 import game.theme.Theme;
+import utilities.GameTimer;
 import utilities.Position;
 
 /**
@@ -98,6 +99,12 @@ public interface World {
      * @return the game context handler.
      */
     GameContext getGameContext();
+
+    /**
+     * Gets the game timer.
+     * @return world's timer
+     */
+    GameTimer getGameTimer();
 
     /**
      * Adds a bomb in the world.
