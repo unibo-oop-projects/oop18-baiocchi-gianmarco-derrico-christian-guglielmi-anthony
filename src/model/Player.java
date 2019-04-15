@@ -134,4 +134,12 @@ public class Player extends AbstractEntity {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public DynamicPhysicsComponent getPhysics() {
+        return this.physics;
+    }
+
 }

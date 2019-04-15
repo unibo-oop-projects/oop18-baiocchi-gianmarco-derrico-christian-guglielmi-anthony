@@ -4,7 +4,7 @@ import java.util.Queue;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.stream.IntStream;
 
-import model.AbstractEntity;
+import model.DynamicObject;
 import physics.Direction;
 
 /**
@@ -16,13 +16,13 @@ public abstract class AbstractInputComponent implements InputComponent {
     private static final int QUEUE_LIMIT = 1000;
 
     private final Queue<Command> commandQueue;
-    private final AbstractEntity entity;
+    private final DynamicObject entity;
 
     /**
      * Builds a generic Input Component.
      * @param entity : entity that receives the new generated command.
      */
-    public AbstractInputComponent(final AbstractEntity entity) {
+    public AbstractInputComponent(final DynamicObject entity) {
         this.entity = entity;
         this.commandQueue = new ArrayBlockingQueue<Command>(QUEUE_LIMIT);
     }
@@ -35,43 +35,43 @@ public abstract class AbstractInputComponent implements InputComponent {
         switch (direction) {
             case UP:
                 this.commandQueue.add(() -> {
-                     entity.setSpaceX(0);
-                     entity.setSpaceY(-distance);
+                     entity.getPhysics().getVelocity().setSpaceX(0);
+                     entity.getPhysics().getVelocity().setSpaceY(-distance);
                 });
                 break;
             case DOWN:
                 this.commandQueue.add(() -> {
-                     entity.setSpaceX(0);
-                     entity.setSpaceY(+distance);
+                     entity.getPhysics().getVelocity().setSpaceX(0);
+                     entity.getPhysics().getVelocity().setSpaceY(+distance);
                 });
                 break;
             case LEFT:
                 this.commandQueue.add(() -> {
-                     entity.setSpaceX(-distance);
-                     entity.setSpaceY(0);
+                     entity.getPhysics().getVelocity().setSpaceX(-distance);
+                     entity.getPhysics().getVelocity().setSpaceY(0);
                 });
                 break;
             case RIGHT:
                 this.commandQueue.add(() -> {
-                     entity.setSpaceX(+distance);
-                     entity.setSpaceY(0);
+                     entity.getPhysics().getVelocity().setSpaceX(+distance);
+                     entity.getPhysics().getVelocity().setSpaceY(0);
                 });
                 break;
             default:
                 this.commandQueue.add(() -> {
-                     entity.setSpaceX(0);
-                     entity.setSpaceY(0);
+                     entity.getPhysics().getVelocity().setSpaceX(0);
+                     entity.getPhysics().getVelocity().setSpaceY(0);
                 });
                 break;
         }
-        this.getEntity().setDirection(direction);
+        this.getEntity().getPhysics().getVelocity().setDirection(direction);
     }
 
     /**
      * Entity getter.
      * @return the entity
      */
-    public AbstractEntity getEntity() {
+    public DynamicObject getEntity() {
         return this.entity;
     }
 
