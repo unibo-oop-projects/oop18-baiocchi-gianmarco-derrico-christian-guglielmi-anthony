@@ -24,6 +24,6 @@ public class InfoButton extends GameButtonImpl {
      */
     public InfoButton(final GameContext gameContext) {
         super(INFO);
-        super.addActionListener(l -> gameContext.getInfo());
+        super.addActionListener(l -> gameContext.requestInfoState());
     }
 }

@@ -25,6 +25,6 @@ public class NewGameButton extends GameButtonImpl {
      */
     public NewGameButton(final GameContext gameContext) {
         super(START);
-        super.addActionListener(l -> gameContext.getChooseTheme());
+        super.addActionListener(l -> gameContext.requestChooseThemeState());
     }
 }

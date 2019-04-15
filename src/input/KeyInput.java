@@ -52,7 +52,7 @@ public class KeyInput implements KeyListener {
             way = Optional.empty();
             break;
         case KeyEvent.VK_P:
-            this.context.getPause();
+            this.context.requestPauseState();
         default:
             way = Optional.ofNullable(Direction.STOP);
             break;

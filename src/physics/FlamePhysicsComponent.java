@@ -58,7 +58,7 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
 
     private void killPlayer(final World world) {
         if (this.getBounds().intersects(world.getPlayer().getBounds())) {
-            world.getGameContext().getGameOver();
+            world.getGameContext().requestGameOverState();
         }
     }
 }

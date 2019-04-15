@@ -96,7 +96,7 @@ public class GhostEnemy extends AbstractEntity {
             this.enemyCollisionDelay = 0;
         }
         if (this.enemyCollisionDelay >= ENEMY_DELAY) {
-            super.getWorld().getGameContext().getGameOver();
+            super.getWorld().getGameContext().requestGameOverState();
         }
     }
 
