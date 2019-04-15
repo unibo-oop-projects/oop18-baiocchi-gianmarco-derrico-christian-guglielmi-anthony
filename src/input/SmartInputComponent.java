@@ -21,7 +21,7 @@ import utilities.Position;
  */
 public class SmartInputComponent extends AbstractInputComponent implements EnemyInputComponent {
 
-    private static final double PIXEL_ON_SECOND = 1.5 * 50;
+    private static final double PIXEL_ON_SECOND = 1.5 * SpriteSheet.SPRITE_SIZE_IN_GAME;
     private int difficultyLevel = 1;
     private int tileNumber;
     private Graph graph;

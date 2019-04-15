@@ -1,7 +1,5 @@
 package input;
 
-import java.util.Queue;
-
 import physics.Direction;
 
 /**
@@ -17,8 +15,8 @@ public interface InputComponent {
     void createCommand(Direction direction, double distance);
 
     /**
-     * Gets the entity command queue.
-     * @return command queue
+     * Process input entity.
      */
-    Queue<Command> getCommandQueue();
+    void processInput();
+
 }

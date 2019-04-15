@@ -4,7 +4,6 @@ import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import game.engine.GameEngineImpl;
 import game.theme.PlayerSprites;
@@ -91,9 +90,7 @@ public class Player extends AbstractEntity {
      */
     @Override
     public void processInput() {
-        IntStream.range(0, this.input.getCommandQueue().size())
-                               .mapToObj(c -> this.input.getCommandQueue().poll())
-                               .forEach(command -> command.execute());
+        this.input.processInput();
     }
 
     private void checkKey() {

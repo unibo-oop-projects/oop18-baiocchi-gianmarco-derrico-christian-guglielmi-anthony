@@ -17,7 +17,6 @@ public class SoundsManager {
     private Sound music;
     private Sound door;
 
-
     /**
      * Constructor and initializer of all sounds.
      * @param folder : theme folder where to take the sounds
@@ -58,4 +57,5 @@ public class SoundsManager {
     public Sound getExplosionSound() {
         return this.explosion;
     }
+
 }

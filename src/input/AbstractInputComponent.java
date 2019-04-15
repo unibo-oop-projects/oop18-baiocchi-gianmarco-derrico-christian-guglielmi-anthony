@@ -2,6 +2,7 @@ package input;
 
 import java.util.Queue;
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.stream.IntStream;
 
 import model.AbstractEntity;
 import physics.Direction;
@@ -78,7 +79,9 @@ public abstract class AbstractInputComponent implements InputComponent {
      * {@inheritDoc}
      */
     @Override
-    public Queue<Command> getCommandQueue() {
-        return this.commandQueue;
+    public void processInput() {
+        IntStream.range(0, this.commandQueue.size())
+                 .mapToObj(c -> this.commandQueue.poll())
+                 .forEach(command -> command.execute());
     }
 }
