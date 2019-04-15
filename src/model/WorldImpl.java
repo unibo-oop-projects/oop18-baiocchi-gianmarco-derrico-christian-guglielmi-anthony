@@ -7,20 +7,14 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import javax.swing.JPanel;
 
-import game.engine.GameObjectFactory;
-import game.engine.GameObjectFactoryImpl;
-import game.maps.MapGenerator;
-import game.maps.MapGeneratorImpl;
 import game.state.GameContext;
 import game.theme.Theme;
 import graphics.SpriteSheet;
@@ -50,19 +44,9 @@ public class WorldImpl implements World {
      *
      */
     public static final int SCENE_LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
-    private static final int START_SAFE_ZONE = LOWER_BOUND;
-    private static final int END_SAFE_ZONE = 3;
-    private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 3;
-    private static final int MIN_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
-    private static final int N_GHOST_ENEMY = 2;
-    private static final int N_BALLOM_ENEMY = 2;
-    private static final int N_SMART_ENEMY = 1;
-    private static final int N_ENEMIES = N_GHOST_ENEMY + N_BALLOM_ENEMY + N_SMART_ENEMY;
     private static final int N_BOMBS = 5;
     private static final int ENEMY_SCORE = 10;
     private final Theme theme;
-    private final GameObjectFactory factory;
-    private final MapGenerator map;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
     private final Set<DynamicObject> enemies;
@@ -86,10 +70,8 @@ public class WorldImpl implements World {
     public WorldImpl(final Theme theme, final GameContext gameContext) {
         this.theme = theme;
         this.gameContext = gameContext;
-        this.factory = new GameObjectFactoryImpl(this.theme);
-        this.map = new MapGeneratorImpl(this.factory);
-        this.blocks = new HashSet<>();
         this.freeTiles = new HashSet<>();
+        this.blocks = new HashSet<>();
         this.enemies = new HashSet<>();
         this.bombs = new ArrayBlockingQueue<>(N_BOMBS);
         this.flames = new LinkedBlockingQueue<>();
@@ -98,146 +80,6 @@ public class WorldImpl implements World {
         this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
         this.timer = new GameTimer();
         this.score = new PlayerScoreImpl();
-    }
-
-    private void createLevel() {
-        this.initializeFreePositions();
-        this.initializeUnbreakableBlocks();
-        this.initializeBreakableBlocks();
-        this.initializeKey();
-        this.initializeDoor();
-        this.initializePlayer();
-        this.initilizeEnemies();
-    }
-
-    /**
-     * Initializations of free tiles.
-     */
-    private void initializeFreePositions() {
-        this.map.getFreePositions().forEach(p -> this.freeTiles.add(p));
-    }
-
-    /**
-     * Initializations of unbreakable blocks.
-     */
-    private void initializeUnbreakableBlocks() {
-        this.map.getRandomUnbreakableBlocksLayout().forEach(b -> this.blocks.add(b));
-        this.freeTiles.removeAll(this.blocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
-    }
-
-    /**
-     * Initializations of breakable blocks.
-     */
-    private void initializeBreakableBlocks() {
-        final Random r = new Random();
-        final int nBreakableBlocks = r.nextInt(MAX_BREAKABLE_BLOCKS - MIN_BREAKABLE_BLOCKS) + MIN_BREAKABLE_BLOCKS;
-        final Set<Integer> positions = IntStream.range(0, nBreakableBlocks)
-                .mapToObj(i -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
-                .collect(Collectors.toSet());
-        final Set<Block> breakableBlocks = positions.stream()
-                .map(i -> this.factory.createBreakableBlock(this.freeTiles.stream()
-                        .filter(p -> !this.getSafeZone().stream().filter(q -> q.compareTo(p)).findFirst().isPresent())
-                        .collect(Collectors.toList()).get(i)))
-                .collect(Collectors.toSet());
-        this.blocks.addAll(breakableBlocks);
-        this.freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
-    }
-
-    /**
-     * Initialization of the key.
-     */
-    private void initializeKey() {
-        final Random r = new Random();
-        this.key = Optional.of(this.factory.createKey(this.getBlocks().stream()
-                                                                      .filter(b -> b.isBreakable()
-                                                                                    .equals(Solidity.BREAKABLE))
-                                                                      .collect(Collectors.toList())
-                                                                      .get(r.nextInt(this.blocks.stream()
-                                                                      .filter(b -> b.isBreakable()
-                                                                                    .equals(Solidity.BREAKABLE))
-                                                                      .collect(Collectors.toSet()).size()))
-                                                                      .getPosition()));
-        this.pickableObjects.add(this.key.get());
-    }
-
-    /**
-     * Initialization of the door.
-     */
-    private void initializeDoor() {
-        final Random r = new Random();
-        final List<Position> freeBreakableBlocks = this.getBlocks().stream().filter(b -> b.isBreakable().equals(Solidity.BREAKABLE))
-                .map(b -> b.getPosition()).filter(p -> !this.pickableObjects.stream().map(o -> o.getPosition())
-                        .filter(o -> o.compareTo(p)).findAny().isPresent())
-                .collect(Collectors.toList());
-        this.door = this.factory.createDoor(freeBreakableBlocks.get(r.nextInt(freeBreakableBlocks.size())));
-    }
-
-    /**
-     * Initialization of the player.
-     */
-    private void initializePlayer() {
-        this.player = this.factory.createPlayer(new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
-                START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME), this);
-    }
-
-    /**
-     * Initializations of enemies.
-     */
-    private void initilizeEnemies() {
-        final Random r = new Random();
-        final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
-                .mapToObj(n -> r.nextInt(this.freeTiles.size() - this.getSafeZone().size()))
-                .collect(Collectors.toSet());
-        Set<DynamicObject> ballomEnemies = new HashSet<>();
-        ballomEnemies = positions.stream()
-                                 .limit(N_GHOST_ENEMY)
-                                 .map(i -> this.factory.createGhostEnemy(new Position(
-                                                     this.freeTiles.stream()
-                                                                   .filter(p ->
-                                                                       !this.getSafeZone().stream()
-                                                                                  .filter(q -> q.compareTo(p))
-                                                                                  .findFirst().isPresent())
-                                                                    .collect(Collectors.toList())
-                                                                    .get(i)), this))
-                                 .collect(Collectors.toSet());
-        ballomEnemies.addAll(positions.stream()
-                                      .skip(N_GHOST_ENEMY)
-                                      .limit(N_BALLOM_ENEMY)
-                                      .map(i -> this.factory.createBalloomEnemy(new Position(
-                                                          this.freeTiles.stream()
-                                                                        .filter(p ->
-                                                                            !this.getSafeZone().stream()
-                                                                                       .filter(q -> q.compareTo(p))
-                                                                                       .findFirst().isPresent())
-                                                                         .collect(Collectors.toList())
-                                                                         .get(i)), this))
-                                      .collect(Collectors.toSet()));
-        ballomEnemies
-                .addAll(positions.stream().skip(N_GHOST_ENEMY + N_BALLOM_ENEMY)
-                        .map(i -> this.factory
-                                .createSmartEnemy(new Position(
-                                        this.freeTiles.stream()
-                                                .filter(p -> !this.getSafeZone().stream().filter(q -> q.compareTo(p))
-                                                        .findFirst().isPresent())
-                                                .collect(Collectors.toList()).get(i)), this))
-                        .collect(Collectors.toSet()));
-        this.enemies.addAll(ballomEnemies);
-    }
-
-    /**
-     * Get the zone where, at the start of the game, the player can start play
-     * safely.
-     *
-     * @return the safe zone
-     */
-    private Set<Position> getSafeZone() {
-        final Set<Position> safeZone = new HashSet<>();
-        IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE)
-                .mapToObj(x -> IntStream.range(START_SAFE_ZONE, END_SAFE_ZONE).mapToObj(
-                        y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME, y * SpriteSheet.SPRITE_SIZE_IN_GAME))
-                        .collect(Collectors.toSet()))
-                .forEach(s -> safeZone.addAll(s));
-        return safeZone;
     }
 
     /**
@@ -350,6 +192,7 @@ public class WorldImpl implements World {
     public PlayerScore getPlayerScore() {
         return this.score;
     }
+
     /**
      * {@inheritDoc}
      */
@@ -383,12 +226,8 @@ public class WorldImpl implements World {
         }
         this.enemies.forEach(e -> e.update(elapsedTime));
         this.player.update(elapsedTime);
-        if (this.bombs != null) {
-            this.bombs.forEach(e -> e.update(elapsedTime));
-        }
-        if (this.flames != null) {
-            this.flames.forEach(e -> e.update(elapsedTime));
-        }
+        this.bombs.forEach(e -> e.update(elapsedTime));
+        this.flames.forEach(e -> e.update(elapsedTime));
     }
 
     /**
@@ -424,4 +263,26 @@ public class WorldImpl implements World {
         this.enemies.forEach(e -> e.processInput());
     }
 
+    private void createLevel() {
+        final WorldInitializer initializer = new WorldInitializerImpl(this.theme);
+        this.freeTiles.addAll(initializer.initializeFreeTiles());
+        this.blocks.addAll(initializer.initializeUnbreakableBlocks(this.freeTiles));
+        this.blocks.addAll(initializer.initializeBreakableBlocks(this.freeTiles));
+        this.key = Optional.ofNullable(initializer.initializeKey(this.blocks.stream()
+                                                                       .filter(b -> b.isBreakable() 
+                                                                               == Solidity.BREAKABLE)
+                                                                       .collect(Collectors.toSet())));
+        this.pickableObjects.add(this.key.get());
+        this.door = initializer.initializeDoor(this.blocks.stream()
+                                                          .filter(b -> b.isBreakable()
+                                                                  == Solidity.BREAKABLE)
+                                                          .filter(b -> !this.pickableObjects.stream()
+                                                                                  .filter(o -> 
+                                                                                  o.getPosition().compareTo(b.getPosition()))
+                                                                                  .findAny()
+                                                                                  .isPresent())
+                                                          .collect(Collectors.toSet()));
+        this.player = initializer.initializePlayer(this);
+        this.enemies.addAll(initializer.initializeEnemies(this.freeTiles, this));
+    }
 }
