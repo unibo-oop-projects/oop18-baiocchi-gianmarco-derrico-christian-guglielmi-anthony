@@ -2,6 +2,7 @@ package physics;
 
 import java.awt.geom.Rectangle2D;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import game.engine.GameEngineImpl;
 import graphics.SpriteSheet;
@@ -21,8 +22,9 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     private static final int POSITION_ADJUSTMENT = 10;
     private static final int HEIGHT_ADJUSTMENT = 5;
     private static final int WIDTH_ADJUSTMENT = 20;
-
+    private final DynamicObject entity;
     private final VelocityImpl vector;
+    private boolean isOnBomb;
 
     /**
      * Constructor.
@@ -30,6 +32,7 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
      */
     public DynamicPhysicsComponentImpl(final DynamicObject entity) {
         super(entity);
+        this.entity = entity;
         this.vector = new VelocityImpl();
     }
 
@@ -137,6 +140,28 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
             deltaY = WorldImpl.SCENE_LOWER_BOUND - previousPos.getY();
         }
         return new Pair<>(deltaX, deltaY);
+    }
+
+    private void checkReleaseBomb() {
+        if (this.entity.getWorld().getBombs().stream().filter(a -> this.checkGenericCollision(a)).count() == 0) {
+            this.isOnBomb = false;
+        }
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void checkBombCollisions() {
+        if (this.entity.getWorld().getBombs().stream()
+                                      .map(m -> m.getPosition())
+                                      .anyMatch(p -> p.equals(this.entity.getPosition()))) {
+            this.isOnBomb = true;
+        }
+        if (!this.isOnBomb) {
+            this.checksCollisions(this.entity.getWorld().getBombs().stream().collect(Collectors.toSet()));
+        }
+        this.checkReleaseBomb();
     }
 
 }

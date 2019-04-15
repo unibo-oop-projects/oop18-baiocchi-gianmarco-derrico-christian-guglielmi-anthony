@@ -3,7 +3,6 @@ package model;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 import game.engine.GameEngineImpl;
 import game.theme.PlayerSprites;
@@ -28,8 +27,6 @@ public class Player extends AbstractEntity {
     private Optional<PickableObject> key;
     private final Door door;
     private int doorDelay;
-    private boolean isOnBomb;
-    private int droppedBombs;
 
     /**
      * Constructor.
@@ -46,8 +43,6 @@ public class Player extends AbstractEntity {
         this.key = world.getKey();
         this.door = world.getDoor();
         this.doorDelay = 0;
-        this.isOnBomb = false;
-        this.droppedBombs = 0;
     }
 
     /**
@@ -59,7 +54,7 @@ public class Player extends AbstractEntity {
         this.physics.checksCollisions(super.getWorld().getBlocks());
         this.checkKey();
         this.checkWinGame();
-        this.checkBombCollisions();
+        this.physics.checkBombCollisions();
     }
 
     /**
@@ -99,33 +94,6 @@ public class Player extends AbstractEntity {
             this.getWorld().removeObject(this.key.get());
             this.key = Optional.empty();
         }
-    }
-
-    private void checkReleaseBomb() {
-        if (this.getWorld().getBombs().stream().filter(a -> this.physics.checkGenericCollision(a)).count() == 0) {
-            this.isOnBomb = true;
-        }
-    }
-
-    private void checkBombCollisions() {
-//        if (this.getWorld().getBombs().size() == 0
-//            || this.droppedBombs < this.getWorld().getBombs().size()) {
-//            this.isOnBomb = false;
-//        }
-        if (this.getWorld().getBombs().stream()
-                                      .map(m -> m.getPosition())
-                                      .anyMatch(p -> p.equals(this.getPosition()))) {
-            this.isOnBomb = false;
-        }
-        if (this.isOnBomb) {
-            this.physics.checksCollisions(this.getWorld().getBombs().stream().collect(Collectors.toSet()));
-        }
-        this.updateDropped();
-        this.checkReleaseBomb();
-    }
-
-    private void updateDropped() {
-        this.droppedBombs = this.getWorld().getBombs().size();
     }
 
     private void checkWinGame() {
