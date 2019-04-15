@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import javax.swing.JPanel;
+
 import game.state.GameContext;
 import game.theme.Theme;
 import utilities.Position;
@@ -84,6 +86,12 @@ public interface World {
      * @return the canvas of the world
      */
     Canvas getCanvas();
+
+    /**
+     * Gets the info panel.
+     * @return a panel of infos
+     */
+    JPanel getInfoPanel();
 
     /**
      * Gets the game context handler.

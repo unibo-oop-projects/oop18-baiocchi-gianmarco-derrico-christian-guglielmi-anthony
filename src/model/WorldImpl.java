@@ -15,6 +15,8 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import javax.swing.JPanel;
+
 import game.engine.GameObjectFactory;
 import game.engine.GameObjectFactoryImpl;
 import game.maps.MapGenerator;
@@ -307,6 +309,12 @@ public class WorldImpl implements World {
         return this.graphicComponent;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    public JPanel getInfoPanel() {
+        return this.graphicComponent.getInfoPanel();
+    }
     /**
      * @return the gameContext
      */
