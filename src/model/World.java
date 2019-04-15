@@ -107,6 +107,12 @@ public interface World {
     GameTimer getGameTimer();
 
     /**
+     * Gets the player's score.
+     * @return the score of the player
+     */
+    PlayerScore getPlayerScore();
+
+    /**
      * Adds a bomb in the world.
      * @param bomb : the bomb to add
      * @return if the bomb has been added or not

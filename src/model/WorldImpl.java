@@ -59,6 +59,7 @@ public class WorldImpl implements World {
     private static final int N_SMART_ENEMY = 1;
     private static final int N_ENEMIES = N_GHOST_ENEMY + N_BALLOM_ENEMY + N_SMART_ENEMY;
     private static final int N_BOMBS = 5;
+    private static final int ENEMY_SCORE = 10;
     private final Theme theme;
     private final GameObjectFactory factory;
     private final MapGenerator map;
@@ -74,6 +75,7 @@ public class WorldImpl implements World {
     private final WorldGraphicComponentImpl graphicComponent;
     private final GameContext gameContext;
     private final GameTimer timer;
+    private final PlayerScore score;
 
     /**
      * Constructor.
@@ -95,6 +97,7 @@ public class WorldImpl implements World {
         this.createLevel();
         this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
         this.timer = new GameTimer();
+        this.score = new PlayerScoreImpl();
     }
 
     private void createLevel() {
@@ -336,6 +339,12 @@ public class WorldImpl implements World {
     /**
      * {@inheritDoc}
      */
+    public PlayerScore getPlayerScore() {
+        return this.score;
+    }
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public <X extends GameObject> void removeObject(final X object) {
         if (this.blocks.contains(object)) {
@@ -348,6 +357,7 @@ public class WorldImpl implements World {
             }
         } else if (this.enemies.contains(object)) {
             this.enemies.remove(object);
+            this.score.addScore(ENEMY_SCORE);
         } else if (this.bombs.contains(object)) {
             this.bombs.poll();
         } else if (this.flames.contains(object)) {
