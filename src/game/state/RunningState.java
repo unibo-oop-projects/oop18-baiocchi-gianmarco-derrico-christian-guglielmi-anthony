@@ -1,5 +1,6 @@
 package game.state;
 
+import java.awt.Dimension;
 import java.io.IOException;
 
 import javax.sound.sampled.LineUnavailableException;
@@ -70,5 +71,14 @@ public class RunningState implements GameState {
         this.theme.getSounds().getMusicSound().stop();
         this.gameRunning.dispose();
         this.controller.stopLoop();
+    }
+
+    /**
+     * Getter to game running frame size.
+     * 
+     * @return the {@link GameRunning} framesize.
+     */
+    protected Dimension getFrameSize() {
+        return this.gameRunning.getSize();
     }
 }
