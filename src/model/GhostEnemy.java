@@ -9,6 +9,7 @@ import graphics.GhostGraphicComponent;
 import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.IaBalloomComponent;
+import physics.DynamicPhysicsComponent;
 import physics.DynamicPhysicsComponentImpl;
 import utilities.Position;
 
@@ -98,6 +99,14 @@ public class GhostEnemy extends AbstractEntity {
         if (this.enemyCollisionDelay >= ENEMY_DELAY) {
             super.getWorld().getGameContext().requestGameOverState();
         }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public DynamicPhysicsComponent getPhysics() {
+        return this.phyEnemyComponent;
     }
 
 }

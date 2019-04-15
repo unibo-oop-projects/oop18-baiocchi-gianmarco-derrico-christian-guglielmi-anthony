@@ -1,5 +1,7 @@
 package model;
 
+import physics.DynamicPhysicsComponent;
+
 /**
  *  Interface for moving objects.
  */
@@ -11,27 +13,15 @@ public interface DynamicObject extends AliveObject {
     void processInput();
 
     /**
-     * Sets the new x movement.
-     * @param spaceX : distance to run along x
+     * Gets the entity's physics.
+     * @return a physics component.
      */
-    void setSpaceX(double spaceX);
+    DynamicPhysicsComponent getPhysics();
 
     /**
-     * Sets the new y movement.
-     * @param spaceY : distance to run along y
+     * Gets the world.
+     * @return world that contains {@code AbstractEntity}
      */
-    void setSpaceY(double spaceY);
-
-    /**
-     * Gets the space x.
-     * @return distance to run along x
-     */
-    double getSpaceX();
-
-    /**
-     * Gets the space y.
-     * @return distance to run along y
-     */
-    double getSpaceY();
+    World getWorld();
 
 }

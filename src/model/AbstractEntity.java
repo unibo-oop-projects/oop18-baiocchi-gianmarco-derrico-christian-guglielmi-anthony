@@ -2,7 +2,6 @@ package model;
 
 import java.awt.geom.Rectangle2D;
 
-import physics.Direction;
 import utilities.Position;
 
 /**
@@ -11,9 +10,6 @@ import utilities.Position;
  */
 public abstract class AbstractEntity extends AbstractGameObject implements DynamicObject {
 
-    private Direction direction;
-    private double spaceX;
-    private double spaceY;
     private final World world;
 
     /**
@@ -24,8 +20,15 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      */
     public AbstractEntity(final Position position, final boolean breakable, final World world) {
         super(breakable, position);
-        this.direction = Direction.STOP;
         this.world = world;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public World getWorld() {
+        return this.world;
     }
 
     /**
@@ -34,59 +37,4 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     @Override
     public abstract Rectangle2D getBounds();
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void setSpaceX(final double nValue) {
-        this.spaceX = nValue;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void setSpaceY(final double spaceY) {
-        this.spaceY = spaceY;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public double getSpaceX() {
-        return this.spaceX;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public double getSpaceY() {
-        return this.spaceY;
-    }
-
-    /**
-     * Direction getter.
-     * @return current direction
-     */
-    public Direction getDirection() {
-        return this.direction;
-    }
-
-    /**
-     * Gets the world.
-     * @return world that contains {@code AbstractEntity}
-     */
-    public World getWorld() {
-        return this.world;
-    }
-
-    /**
-     * Direction setter.
-     * @param way to set
-     */
-    public void setDirection(final Direction way) {
-        this.direction = way;
-    }
 }
