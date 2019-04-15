@@ -1,30 +1,31 @@
 package model;
 
-import java.util.stream.Collectors;
+import java.awt.Graphics2D;
 
 import game.theme.EnemySprites;
-import physics.DynamicPhysicsComponent;
-import physics.DynamicPhysicsComponentImpl;
+import graphics.DynamicEntityGraphicsComponent;
+import graphics.GraphicsComponent;
 import utilities.Position;
 
 /**
  * This class implements Balloom Enemy as an extension of {@link GhostEnemy}.
  * The enemy's behavior is the same as {@link GhostEnemy}, but it can't overcame {@link Block}.
  */
-public class BalloomEnemy extends GhostEnemy {
+public class BalloomEnemy extends AbstractEnemy {
 
-    private final DynamicPhysicsComponent balloomPhysicComponent;
+    private final GraphicsComponent gfxEnemyComponent;
 
     /**
      * Builds {@code BalloomEnemy}.
-     * @param position : Enemy's position
-     * @param breakable : indicates that enemy can be killed by {@link Bomb}
-     * @param sprites : enemy {@link EnemySprites}.
-     * @param world : {@link World} where enemy is.
+     * @param position Enemy's position
+     * @param breakable indicates that enemy can be killed by {@link Bomb}
+     * @param sprites enemy {@link EnemySprites}.
+     * @param world {@link World} where enemy is.
+     * @param distance distance covered in a second by the enemy.
      */
-    public BalloomEnemy(final Position position, final Solidity breakable, final EnemySprites sprites, final World world) {
-        super(position, breakable, sprites, world);
-        this.balloomPhysicComponent = new DynamicPhysicsComponentImpl(this);
+    public BalloomEnemy(final Position position, final Solidity breakable, final EnemySprites sprites, final World world, final double distance) {
+        super(position, breakable, world, distance);
+        this.gfxEnemyComponent = new DynamicEntityGraphicsComponent(this, sprites);
     }
 
     /**
@@ -33,12 +34,15 @@ public class BalloomEnemy extends GhostEnemy {
      @Override
      public void update(final long elapsedTime) {
          super.update(elapsedTime);
-         this.balloomPhysicComponent.checksCollisions(super.getWorld()
-                                                           .getAllGameObjects()
-                                                           .stream()
-                                                           .filter(o -> this.getWorld().getBlocks().contains(o))
-                                                           .collect(Collectors.toSet()));
-         this.balloomPhysicComponent.checkBombCollisions();
+         super.checkPhysicalCollision();
      }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void render(final Graphics2D g) {
+        this.gfxEnemyComponent.render(g);
+    }
 
 }

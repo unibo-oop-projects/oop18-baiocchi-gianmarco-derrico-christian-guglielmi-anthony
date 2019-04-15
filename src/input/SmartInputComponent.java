@@ -21,7 +21,7 @@ import utilities.Position;
  */
 public class SmartInputComponent extends AbstractInputComponent implements EnemyInputComponent {
 
-    private static final double PIXEL_ON_SECOND = 1.5 * SpriteSheet.SPRITE_SIZE_IN_GAME;
+    private final double pixelOnSecond;
     private int difficultyLevel = 1;
     private int tileNumber;
     private Graph graph;
@@ -29,9 +29,11 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
     /**
      * Builds {@code SmartInputComponent}.
      * @param entity : {@link DynamicObject} that gains the input.
+     * @param distance distance covered by the enemy in a second.
      */
-    public SmartInputComponent(final DynamicObject entity) {
+    public SmartInputComponent(final DynamicObject entity, final double distance) {
         super(entity);
+        this.pixelOnSecond = distance;
     }
 
     /**
@@ -66,9 +68,8 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
                                                                .getWorld()
                                                                .getPlayer()
                                                                .getPosition());
-        System.out.println(list);
         if (!list.isEmpty()) {
-            super.createCommand(list.remove(0), PIXEL_ON_SECOND * this.difficultyLevel);
+            super.createCommand(list.remove(0), (this.pixelOnSecond * SpriteSheet.SPRITE_SIZE_IN_GAME) * this.difficultyLevel);
         } else {
             super.createCommand(Direction.STOP, 0);
         }

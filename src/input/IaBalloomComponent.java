@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Random;
 
 import graphics.SpriteSheet;
-import model.AbstractEntity;
+import model.DynamicObject;
 import physics.Direction;
 
 /**
@@ -16,7 +16,6 @@ import physics.Direction;
  */
 public class IaBalloomComponent extends AbstractInputComponent implements EnemyInputComponent {
 
-    private static final int TILES_PER_SECONDS = 2;
     private final List<Direction> directions;
     private int difficultyLvl = 1;
     private final double pixelToSeconds;
@@ -24,12 +23,13 @@ public class IaBalloomComponent extends AbstractInputComponent implements EnemyI
 
     /**
      * Creates IaBalloomComponent.
-     * @param en : BalloomEnemy new command is referred to.
+     * @param en BalloomEnemy command is referred to.
+     * @param distance covered distance by the enemy in a second.
      */
-    public IaBalloomComponent(final AbstractEntity en) {
+    public IaBalloomComponent(final DynamicObject en, final double distance) {
         super(en);
         this.directions = new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT));
-        this.pixelToSeconds = (TILES_PER_SECONDS * SpriteSheet.SPRITE_SIZE_IN_GAME) * difficultyLvl;
+        this.pixelToSeconds = (distance * SpriteSheet.SPRITE_SIZE_IN_GAME) * difficultyLvl;
         this.randomizer = new Random();
     }
 
