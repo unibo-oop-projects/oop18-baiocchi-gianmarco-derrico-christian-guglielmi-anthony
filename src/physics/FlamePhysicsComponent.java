@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import model.Bomb;
 import model.Flame;
 import model.GameObject;
+import model.Solidity;
 import model.World;
 
 /**
@@ -38,8 +39,10 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
 
     private List<? extends GameObject> getBurntObjectWithoutBombs(final Set<? extends GameObject> objects,
             final World world) {
-        return objects.stream().filter(object -> object.isBreakable()).filter(obj -> !world.getBombs().contains(obj))
-                .filter(a -> a.getBounds().intersects(this.getBounds())).collect(Collectors.toList());
+        return objects.stream().filter(object -> object.isBreakable().equals(Solidity.BREAKABLE))
+                               .filter(obj -> !world.getBombs().contains(obj))
+                               .filter(a -> a.getBounds().intersects(this.getBounds()))
+                               .collect(Collectors.toList());
     }
 
     private void removeBurntObjects(final Iterator<? extends GameObject> burntObjects, final World world) {

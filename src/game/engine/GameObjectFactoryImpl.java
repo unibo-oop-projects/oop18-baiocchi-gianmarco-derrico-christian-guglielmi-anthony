@@ -8,6 +8,7 @@ import model.GhostEnemy;
 import model.PickableObject;
 import model.Player;
 import model.SmartEnemy;
+import model.Solidity;
 import model.World;
 import utilities.Position;
 
@@ -31,7 +32,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public Player createPlayer(final Position position, final World world) {
-        return new Player(position, true, this.theme.getSprites().getPlayerSprite(), world);
+        return new Player(position, Solidity.BREAKABLE, this.theme.getSprites().getPlayerSprite(), world);
     }
 
     /**
@@ -39,7 +40,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public BalloomEnemy createBalloomEnemy(final Position position, final World world) {
-        return new BalloomEnemy(position, true, this.theme.getSprites().getEnemySprite(), world);
+        return new BalloomEnemy(position, Solidity.BREAKABLE, this.theme.getSprites().getEnemySprite(), world);
     }
 
     /**
@@ -47,7 +48,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public GhostEnemy createGhostEnemy(final Position position, final World world) {
-        return new GhostEnemy(position, true, this.theme.getSprites().getGhost(), world);
+        return new GhostEnemy(position, Solidity.BREAKABLE, this.theme.getSprites().getGhost(), world);
     }
 
     /**
@@ -55,7 +56,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public SmartEnemy createSmartEnemy(final Position position, final World world) {
-        return new SmartEnemy(position, true, this.theme.getSprites().getSmartEnemy(), world);
+        return new SmartEnemy(position, Solidity.BREAKABLE, this.theme.getSprites().getSmartEnemy(), world);
     }
 
     /**
@@ -63,7 +64,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public Block createUnbreakableBlock(final Position position) {
-        return new Block(false, position, this.theme.getSprites().getWallSprite());
+        return new Block(Solidity.UNBREAKABLE, position, this.theme.getSprites().getWallSprite());
     }
 
     /**
@@ -71,7 +72,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public Block createBreakableBlock(final Position position) {
-        return new Block(true, position, this.theme.getSprites().getBreakableWallSprite());
+        return new Block(Solidity.BREAKABLE, position, this.theme.getSprites().getBreakableWallSprite());
     }
 
     /**

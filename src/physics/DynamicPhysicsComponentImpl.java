@@ -154,8 +154,8 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     @Override
     public void checkBombCollisions() {
         if (this.entity.getWorld().getBombs().stream()
-                                      .map(m -> m.getPosition())
-                                      .anyMatch(p -> p.equals(this.entity.getPosition()))) {
+                                             .map(m -> m.getPosition())
+                                             .anyMatch(p -> p.equals(this.entity.getPosition()))) {
             this.isOnBomb = true;
         }
         if (!this.isOnBomb) {

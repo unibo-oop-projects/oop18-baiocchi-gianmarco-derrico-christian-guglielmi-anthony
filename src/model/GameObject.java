@@ -26,7 +26,7 @@ public interface GameObject {
      * Check if the object is breakable.
      * @return true if the object is breakable, otherwise false
      */
-    boolean isBreakable();
+    Solidity isBreakable();
 
     /**
      * Sprite object rendering.

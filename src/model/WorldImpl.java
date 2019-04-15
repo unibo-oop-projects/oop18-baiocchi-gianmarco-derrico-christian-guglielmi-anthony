@@ -148,10 +148,15 @@ public class WorldImpl implements World {
      */
     private void initializeKey() {
         final Random r = new Random();
-        this.key = Optional.of(this.factory.createKey(this.getBlocks().stream().filter(b -> b.isBreakable())
-                .collect(Collectors.toList())
-                .get(r.nextInt(this.blocks.stream().filter(b -> b.isBreakable()).collect(Collectors.toSet()).size()))
-                .getPosition()));
+        this.key = Optional.of(this.factory.createKey(this.getBlocks().stream()
+                                                                      .filter(b -> b.isBreakable()
+                                                                                    .equals(Solidity.BREAKABLE))
+                                                                      .collect(Collectors.toList())
+                                                                      .get(r.nextInt(this.blocks.stream()
+                                                                      .filter(b -> b.isBreakable()
+                                                                                    .equals(Solidity.BREAKABLE))
+                                                                      .collect(Collectors.toSet()).size()))
+                                                                      .getPosition()));
         this.pickableObjects.add(this.key.get());
     }
 
@@ -160,7 +165,7 @@ public class WorldImpl implements World {
      */
     private void initializeDoor() {
         final Random r = new Random();
-        final List<Position> freeBreakableBlocks = this.getBlocks().stream().filter(b -> b.isBreakable())
+        final List<Position> freeBreakableBlocks = this.getBlocks().stream().filter(b -> b.isBreakable().equals(Solidity.BREAKABLE))
                 .map(b -> b.getPosition()).filter(p -> !this.pickableObjects.stream().map(o -> o.getPosition())
                         .filter(o -> o.compareTo(p)).findAny().isPresent())
                 .collect(Collectors.toList());
@@ -318,6 +323,7 @@ public class WorldImpl implements World {
     /**
      * {@inheritDoc}
      */
+    @Override
     public JPanel getInfoPanel() {
         return this.graphicComponent.getInfoPanel();
     }
@@ -332,6 +338,7 @@ public class WorldImpl implements World {
     /**
      * {@inheritDoc}
      */
+    @Override
     public GameTimer getGameTimer() {
         return this.timer;
     }
@@ -339,6 +346,7 @@ public class WorldImpl implements World {
     /**
      * {@inheritDoc}
      */
+    @Override
     public PlayerScore getPlayerScore() {
         return this.score;
     }

@@ -18,7 +18,7 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
      * @param breakable : a boolean value that says if entity is breakable or not.
      * @param world : the reference to the world.
      */
-    public AbstractEntity(final Position position, final boolean breakable, final World world) {
+    public AbstractEntity(final Position position, final Solidity breakable, final World world) {
         super(breakable, position);
         this.world = world;
     }
