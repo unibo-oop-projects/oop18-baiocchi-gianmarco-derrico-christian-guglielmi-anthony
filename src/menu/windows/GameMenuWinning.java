@@ -22,7 +22,7 @@ public class GameMenuWinning extends AbstractGameMenu {
      */
     private static final long serialVersionUID = 1L;
     private static final String IMAGE_PATH = "MenuComponents/Images/GameWinningMenuBackground/";
-    private static final URL IMAGE_URL_WINNING = ClassLoader.getSystemResource(IMAGE_PATH + "Winning.png");
+    private static final URL IMAGE_URL_WINNING = ClassLoader.getSystemResource(IMAGE_PATH + "Winning.gif");
     private static final double SCALE = 0.6;
 
     /**
@@ -30,7 +30,7 @@ public class GameMenuWinning extends AbstractGameMenu {
      * @param gameContext the game context handler. 
      */
     public GameMenuWinning(final GameContext gameContext) {
-        super(gameContext, new GameImgIcon(IMAGE_URL_WINNING, SCALE, Image.SCALE_SMOOTH));
+        super(gameContext, new GameImgIcon(IMAGE_URL_WINNING, SCALE, Image.SCALE_DEFAULT));
     }
 
 }

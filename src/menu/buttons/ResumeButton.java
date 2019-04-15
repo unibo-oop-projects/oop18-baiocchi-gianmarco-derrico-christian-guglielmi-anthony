@@ -20,7 +20,7 @@ public class ResumeButton extends AbstractGameButton {
      * @param pause : State Pause that has to be killed.
      */
     public ResumeButton(final GameState pause) {
-        super("RESUME ");
+        super("RESUME");
         this.setForeground(Color.black);
         this.addActionListener((a) -> {
             pause.closeFrameState();
