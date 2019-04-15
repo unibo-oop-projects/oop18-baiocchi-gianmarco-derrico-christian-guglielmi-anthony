@@ -35,7 +35,7 @@ public class Player extends AbstractEntity {
      * @param sprites : object that contains every player's sprite
      * @param world : world reference
      */
-    public Player(final Position position, final boolean breakable, final PlayerSprites sprites, final World world) {
+    public Player(final Position position, final Solidity breakable, final PlayerSprites sprites, final World world) {
         super(position, breakable, world);
         this.input = new PlayerInputComponentImpl(this);
         this.gfx = new DynamicEntityGraphicsComponent(this, sprites);

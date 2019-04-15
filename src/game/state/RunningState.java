@@ -50,9 +50,9 @@ public class RunningState implements GameState {
      */
     @Override
     public void closeFrameState() {
+        this.theme.getSounds().getMusicSound().stop();
         this.gameRunning.setEnabled(false);
         this.controller.unsetUpdatable();
-        this.theme.getSounds().getMusicSound().stop();
     }
 
     private Theme loadTheme(final String folder) {
@@ -68,6 +68,7 @@ public class RunningState implements GameState {
      * It stops the game cycle.
      */
     protected void stopLoop() {
+        this.theme.getSounds().getMusicSound().stop();
         this.gameRunning.dispose();
         this.controller.stopLoop();
     }

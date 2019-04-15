@@ -24,7 +24,7 @@ public class SmartEnemy extends BalloomEnemy {
      * @param sprites : enemy's {@link EnemySprites}.
      * @param world : {@link World} that contains {@code SmartEnemy}.
      */
-    public SmartEnemy(final Position position, final boolean breakable, final EnemySprites sprites, final World world) {
+    public SmartEnemy(final Position position, final Solidity breakable, final EnemySprites sprites, final World world) {
         super(position, breakable, sprites, world);
         this.gfxSmartEnemy = new DynamicEntityGraphicsComponent(this, sprites);
         this.smartInputComponent = new SmartInputComponent(this);

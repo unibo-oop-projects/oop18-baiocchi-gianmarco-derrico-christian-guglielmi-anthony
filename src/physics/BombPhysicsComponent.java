@@ -11,6 +11,7 @@ import graphics.SpriteSheet;
 import model.Bomb;
 import model.Flame;
 import model.GameObject;
+import model.Solidity;
 import model.World;
 import utilities.Position;
 
@@ -72,8 +73,11 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
     }
 
     private boolean isTileBreakable(final Position flamePosition, final World world) {
-        final List<Position> breakableBlocks = world.getBlocks().stream().filter(breakable -> breakable.isBreakable())
-                .map(block -> block.getPosition()).collect(Collectors.toList());
+        final List<Position> breakableBlocks = world.getBlocks().stream()
+                                                                .filter(breakable -> breakable.isBreakable()
+                                                                                     .equals(Solidity.BREAKABLE))
+                                                                .map(block -> block.getPosition())
+                                                                .collect(Collectors.toList());
         return breakableBlocks.contains(flamePosition);
     }
 }

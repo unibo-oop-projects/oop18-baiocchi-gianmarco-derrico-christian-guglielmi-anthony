@@ -22,7 +22,7 @@ public class BalloomEnemy extends GhostEnemy {
      * @param sprites : enemy {@link EnemySprites}.
      * @param world : {@link World} where enemy is.
      */
-    public BalloomEnemy(final Position position, final boolean breakable, final EnemySprites sprites, final World world) {
+    public BalloomEnemy(final Position position, final Solidity breakable, final EnemySprites sprites, final World world) {
         super(position, breakable, sprites, world);
         this.balloomPhysicComponent = new DynamicPhysicsComponentImpl(this);
     }

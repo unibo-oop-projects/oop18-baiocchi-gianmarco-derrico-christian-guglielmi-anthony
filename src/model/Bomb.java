@@ -30,7 +30,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
      * @param world the game world.
      */
     public Bomb(final Position position, final BombSprites bombSprite, final World world) {
-        super(true, position);
+        super(Solidity.BREAKABLE, position);
         this.graphicComponent = new FlameBombGraphicsComponent(bombSprite, this);
         this.physicsComponent = new BombPhysicsComponent(this);
         this.world = world;
@@ -69,8 +69,8 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     }
 
     /**
-     * 
-     * 
+     *
+     *
      * @return the physicsComponent
      */
     public BombPhysicsComponent getPhysicsComponent() {
