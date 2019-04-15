@@ -63,6 +63,9 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.renderAllObjects(g);
         this.infoPanel.setTimerText(this.world.getGameTimer().toString());
         this.infoPanel.setPoints(this.world.getPlayerScore().getScore());
+        if (!this.world.getKey().isPresent()) {
+            this.infoPanel.setKeyTook();
+        }
         g.dispose();
         bs.show();
     }
