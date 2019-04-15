@@ -36,9 +36,9 @@ public class BalloomEnemy extends GhostEnemy {
          this.balloomPhysicComponent.checksCollisions(super.getWorld()
                                                            .getAllGameObjects()
                                                            .stream()
-                                                           .filter(o -> this.getWorld().getBombs().contains(o)
-                                                                        || this.getWorld().getBlocks().contains(o))
+                                                           .filter(o -> this.getWorld().getBlocks().contains(o))
                                                            .collect(Collectors.toSet()));
+         this.balloomPhysicComponent.checkBombCollisions();
      }
 
 }

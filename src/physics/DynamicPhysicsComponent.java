@@ -45,4 +45,9 @@ public interface DynamicPhysicsComponent extends CollisionPhysics, PhysicCompone
      */
     VelocityImpl getVelocity();
 
+    /**
+     * Checks collisions with bombs.
+     */
+    void checkBombCollisions();
+
 }
