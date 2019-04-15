@@ -46,6 +46,7 @@ public class GhostEnemy extends AbstractEntity {
     @Override
     public void update(final long elapsedTime) {
         this.phyEnemyComponent.move(elapsedTime);
+        this.checkPlayerCollision();
     }
 
     /**
@@ -72,10 +73,6 @@ public class GhostEnemy extends AbstractEntity {
         this.gfxEnemyComponent.render(g);
     }
 
-    private boolean enemyTimerClock(final long time) {
-        return System.currentTimeMillis() - time >= MILLISECONDS_BETWEEN_COMMAND;
-    }
-
     /**
      * {@inheritDoc}.
      */
@@ -83,4 +80,15 @@ public class GhostEnemy extends AbstractEntity {
     public Rectangle2D getBounds() {
         return this.phyEnemyComponent.getBounds();
     }
+
+    private boolean enemyTimerClock(final long time) {
+        return System.currentTimeMillis() - time >= MILLISECONDS_BETWEEN_COMMAND;
+    }
+
+    private void checkPlayerCollision() {
+        if (this.phyEnemyComponent.checkGenericCollision(super.getWorld().getPlayer())) {
+            super.getWorld().getGameContext().getGameOver();
+        }
+    }
+
 }
