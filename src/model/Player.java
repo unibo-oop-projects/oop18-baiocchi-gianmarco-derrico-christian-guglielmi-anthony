@@ -90,9 +90,7 @@ public class Player extends AbstractEntity {
 
     private void checkKey() {
         if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
-            this.door.open();
-            this.getWorld().removeObject(this.key.get());
-            this.key = Optional.empty();
+            this.key.get().getAction().execute(this);
         }
     }
 
@@ -113,6 +111,17 @@ public class Player extends AbstractEntity {
     @Override
     public DynamicPhysicsComponent getPhysics() {
         return this.physics;
+    }
+
+    /**
+     * It takes the key.
+     */
+    public void takeKey() {
+        if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
+            this.door.open();
+            this.getWorld().removeObject(this.key.get());
+            this.key = Optional.empty();
+        }
     }
 
 }

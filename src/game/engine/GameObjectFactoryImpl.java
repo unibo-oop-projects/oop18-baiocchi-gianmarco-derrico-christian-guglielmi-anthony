@@ -87,8 +87,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public PickableObject createKey(final Position position) {
-        //TODO p.getKey() in PowerUpAction input!
-        return new PickableObject(position, player -> player.getPosition(), this.theme.getSprites().getKeySprite());
+        return new PickableObject(position, player -> player.takeKey(), this.theme.getSprites().getKeySprite());
     }
 
 }
