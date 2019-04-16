@@ -2,8 +2,6 @@ package menu.frame.components;
 
 import java.awt.LayoutManager;
 
-import menu.frame.GameMenuPause;
-
 /**
  * This class models the Panel shown in {@link GameMenuPause}.
  *

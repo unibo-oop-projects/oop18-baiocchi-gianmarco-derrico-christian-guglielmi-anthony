@@ -35,7 +35,7 @@ public class WorldInitializerImpl implements WorldInitializer {
     private final MapGenerator map;
 
     /**
-     * Creates the world initializer.
+     * Creates {@code WorldInitializerImpl}.
      * 
      * @param theme objects theme
      */
@@ -72,11 +72,12 @@ public class WorldInitializerImpl implements WorldInitializer {
         final Set<Integer> positions = IntStream.range(0, nBreakableBlocks)
                 .mapToObj(i -> r.nextInt(freeTiles.size() - this.getSafeZone().size()))
                 .collect(Collectors.toSet());
-        final Set<Block> breakableBlocks = positions.stream()
+        final Set<Block> breakableBlocks = this.getProtectiveBlocks();
+        breakableBlocks.addAll(positions.stream()
                 .map(i -> factory.createBreakableBlock(freeTiles.stream()
                         .filter(p -> !this.getSafeZone().stream().filter(q -> q.equals(p)).findFirst().isPresent())
                         .collect(Collectors.toList()).get(i)))
-                .collect(Collectors.toSet());
+                .collect(Collectors.toSet()));
         freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
         return breakableBlocks;
     }
@@ -172,5 +173,16 @@ public class WorldInitializerImpl implements WorldInitializer {
                         .collect(Collectors.toSet()))
                 .forEach(s -> safeZone.addAll(s));
         return safeZone;
+    }
+
+    private Set<Block> getProtectiveBlocks() {
+        final Set<Block> blocks = new HashSet<>();
+        blocks.add(this.factory.createBreakableBlock(
+                   new Position(END_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME)));
+        blocks.add(this.factory.createBreakableBlock(
+                new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                             END_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME)));
+        return blocks;
     }
 }
