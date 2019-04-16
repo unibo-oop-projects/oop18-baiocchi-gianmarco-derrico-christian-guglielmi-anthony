@@ -5,7 +5,7 @@ import java.util.Optional;
 import graphics.SpriteSheet;
 
 /**
- * Utility class that represents a position.
+ * Utility class that represents a position in game.
  */
 public class Position {
 
@@ -13,9 +13,10 @@ public class Position {
     private double y;
 
     /**
-     * Constructor for a new position.
-     * @param x : coordinate x for position
-     * @param y : coordinate y for position
+     * Creates a new {@code Position}.
+     *
+     * @param x coordinate
+     * @param y coordinate
      */
     public Position(final double x, final double y) {
         this.y = y;
@@ -23,8 +24,9 @@ public class Position {
     }
 
     /**
-     * Constructor for a new position.
-     * @param p : new position
+     * Create a new {@code Position}.
+     *
+     * @param p is the new position
      */
     public Position(final Position p) {
         this.x = p.getX();
@@ -32,7 +34,8 @@ public class Position {
     }
 
     /**
-     * Getter for coordinate x.
+     * Gets coordinate x.
+     *
      * @return coordinate x
      */
     public double getX() {
@@ -40,15 +43,17 @@ public class Position {
     }
 
     /**
-     * Setter for coordinate x.
-     * @param x : new x coordinate to set
+     * Sets coordinate x.
+     *
+     * @param x value to set
      */
     public void setX(final double x) {
         this.x = x;
     }
 
     /**
-     * Getter for coordinate y.
+     * Gets coordinate y.
+     *
      * @return coordinate y
      */
     public double getY() {
@@ -56,20 +61,12 @@ public class Position {
     }
 
     /**
-     * Setter for coordinate y.
-     * @param y : new y coordinate to set
+     * Sets coordinate y.
+     *
+     * @param y value to set
      */
     public void setY(final double y) {
         this.y = y;
-    }
-
-    /**
-     * Check if two positions are equals.
-     * @param p : position to compare
-     * @return true if positions are equals, otherwise false
-     */
-    public boolean compareTo(final Position p) {
-        return p.getX() == this.x && p.getY() == this.y;
     }
 
     /*
@@ -112,6 +109,7 @@ public class Position {
 
     /**
      * Controls if a {@code Position} is equals to the center of a tile.
+     *
      * @return a boolean that indicates if position is the center of a tile.
      */
     public boolean isCentered() {
@@ -132,4 +130,5 @@ public class Position {
         return new Position(Math.round(position.getX() / dimSprite) * dimSprite,
                 Math.round(position.getY() / dimSprite) * dimSprite);
     }
+
 }
