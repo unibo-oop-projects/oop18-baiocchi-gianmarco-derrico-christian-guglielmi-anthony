@@ -6,11 +6,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import game.engine.GameObjectFactory;
-import graphics.SpriteSheet;
-import model.Block;
-import utilities.FrameSizeUtils;
-import utilities.Position;
+import game.graphics.SpriteSheet;
+import game.objects.blocks.Block;
+import game.utilities.FrameSizeUtils;
+import game.utilities.Position;
+import game.world.GameObjectFactory;
 
 /**
  * Class that builds a many {@link GameMap} layout and it returns one of them casually.

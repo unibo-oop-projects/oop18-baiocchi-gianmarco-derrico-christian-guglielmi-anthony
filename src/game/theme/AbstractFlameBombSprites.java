@@ -3,7 +3,7 @@ package game.theme;
 import java.util.ArrayList;
 import java.util.List;
 
-import graphics.Sprite;
+import game.graphics.Sprite;
 
 /**
  * Class to store any {@link Sprite} about alive entities like bomb or flame.

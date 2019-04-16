@@ -2,8 +2,8 @@ package game.engine;
 
 import game.state.GameContext;
 import game.theme.Theme;
-import model.World;
-import model.WorldImpl;
+import game.world.World;
+import game.world.WorldImpl;
 
 /**
  * This realizes the Game Loop, implementing {@link GameEngine}.

@@ -5,7 +5,7 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.JButton;
 
-import menu.components.AbstractGameButton;
+import menu.frame.buttons.AbstractGameButton;
 import sounds.Sound;
 
 /**

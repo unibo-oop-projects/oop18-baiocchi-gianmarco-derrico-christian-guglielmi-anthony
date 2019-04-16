@@ -3,7 +3,7 @@ package game.theme;
 import java.util.ArrayList;
 import java.util.List;
 
-import graphics.Sprite;
+import game.graphics.Sprite;
 
 /**
  * Class that manages enemies and player {@link Sprite}.

@@ -3,10 +3,10 @@ package game.maps;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import game.engine.GameObjectFactory;
-import graphics.SpriteSheet;
-import utilities.FrameSizeUtils;
-import utilities.Position;
+import game.graphics.SpriteSheet;
+import game.utilities.FrameSizeUtils;
+import game.utilities.Position;
+import game.world.GameObjectFactory;
 
 /**
  * It represents a {@link GameMap} where blocks are placed vertically.

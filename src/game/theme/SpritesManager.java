@@ -2,8 +2,8 @@ package game.theme;
 
 import java.io.IOException;
 
-import graphics.Sprite;
-import graphics.SpriteSheet;
+import game.graphics.Sprite;
+import game.graphics.SpriteSheet;
 
 /**
  * This class stores and gets any kind of sprite in game.

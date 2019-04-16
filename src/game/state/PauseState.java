@@ -2,7 +2,7 @@ package game.state;
 
 import javax.swing.JFrame;
 
-import menu.windows.GameMenuPause;
+import menu.frame.GameMenuPause;
 
 /**
  * The {@link GameState} that that's run the {@link GameMenuPause}.

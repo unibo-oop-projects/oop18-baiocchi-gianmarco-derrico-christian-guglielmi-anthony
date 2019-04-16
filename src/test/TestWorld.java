@@ -12,15 +12,15 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import org.junit.Assert;
 import org.junit.Test;
 
+import game.object.Solidity;
+import game.objects.blocks.Block;
+import game.objects.blocks.Door;
+import game.objects.blocks.PickableObject;
 import game.theme.ThemeImpl;
-import model.Block;
-import model.Door;
-import model.PickableObject;
-import model.Solidity;
-import model.World;
-import model.WorldImpl;
-import utilities.GameTimer;
-import utilities.Position;
+import game.utilities.GameTimer;
+import game.utilities.Position;
+import game.world.World;
+import game.world.WorldImpl;
 
 /**
  * Tests the correct implementation of the world.

@@ -1,6 +1,6 @@
 package game.engine;
 
-import model.World;
+import game.world.World;
 
 /**
  * This interface models the Game Loop, the game engine.

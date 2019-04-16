@@ -1,7 +1,7 @@
 package game.state;
 
-import menu.windows.AbstractGameMenu;
-import menu.windows.GameMenuGameOver;
+import menu.frame.AbstractGameMenu;
+import menu.frame.GameMenuGameOver;
 
 /***
  * The {@link GameState} that's run the {@link GameMenuGameOver}.

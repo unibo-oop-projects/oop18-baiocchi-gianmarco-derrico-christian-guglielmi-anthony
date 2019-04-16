@@ -1,6 +1,6 @@
 package game.state;
 
-import menu.windows.GameMenuWinning;
+import menu.frame.GameMenuWinning;
 
 /**
  * This class models the state of win in the game.

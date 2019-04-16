@@ -3,7 +3,7 @@ package game.maps;
 import java.util.HashSet;
 import java.util.Set;
 
-import model.Block;
+import game.objects.blocks.Block;
 
 /**
  * Class to group the mutual elements of any {@link GameMap}.

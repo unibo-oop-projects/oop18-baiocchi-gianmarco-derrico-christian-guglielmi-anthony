@@ -3,8 +3,8 @@ package game.theme;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import graphics.Sprite;
-import graphics.SpriteSheet;
+import game.graphics.Sprite;
+import game.graphics.SpriteSheet;
 
 /**
  * This class stores any enemy {@link Sprite}.

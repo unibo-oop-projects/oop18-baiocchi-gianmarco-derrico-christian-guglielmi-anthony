@@ -1,7 +1,7 @@
 package game.theme;
 
-import graphics.Sprite;
-import graphics.SpriteSheet;
+import game.graphics.Sprite;
+import game.graphics.SpriteSheet;
 
 /**
  * This class store any door {@link Sprite}.

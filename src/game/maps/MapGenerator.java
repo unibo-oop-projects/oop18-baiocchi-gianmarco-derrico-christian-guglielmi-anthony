@@ -2,8 +2,8 @@ package game.maps;
 
 import java.util.Set;
 
-import model.Block;
-import utilities.Position;
+import game.objects.blocks.Block;
+import game.utilities.Position;
 
 /**
  * Class that represents a game map supplied casually.

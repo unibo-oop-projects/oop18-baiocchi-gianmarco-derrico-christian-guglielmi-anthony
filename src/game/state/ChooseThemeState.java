@@ -1,6 +1,6 @@
 package game.state;
 
-import menu.windows.ThemeMenu;
+import menu.frame.ThemeMenu;
 
 /**
  * Game state that launches the choosing theme men.

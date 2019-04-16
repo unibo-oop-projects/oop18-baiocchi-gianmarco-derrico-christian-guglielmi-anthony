@@ -3,9 +3,9 @@ package game.maps;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import game.engine.GameObjectFactory;
-import graphics.SpriteSheet;
-import utilities.Position;
+import game.graphics.SpriteSheet;
+import game.utilities.Position;
+import game.world.GameObjectFactory;
 
 /**
  * It represents a normal {@link GameMap} layout where blocks are evenly distributed.
