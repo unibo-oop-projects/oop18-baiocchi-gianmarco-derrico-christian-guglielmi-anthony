@@ -5,6 +5,8 @@ import java.awt.Graphics2D;
 import game.theme.EnemySprites;
 import graphics.GhostGraphicComponent;
 import graphics.GraphicsComponent;
+import input.EnemyInputComponent;
+import input.IaBalloomComponent;
 import utilities.Position;
 
 /**
@@ -15,19 +17,37 @@ import utilities.Position;
 
 public class GhostEnemy extends AbstractEnemy {
 
+    private static final double GHOST_TILE_PER_SECOND = 1;
     private final GraphicsComponent gfxEnemyComponent;
+    private final EnemyInputComponent randomInputComponent;
 
     /**
     * Creates {@code GhostEnemy}.
+    *
     * @param position : {@code GhostEnemy} {@link Position}.
     * @param breakable : says if {@code GhostEnemy} is breakable or not.
     * @param world : {@link World} that contains {@code GhostEnemy}.
-    * @param distance distance covered by {@code GhostEnemy} in a second.
     * @param sprite sprite to draw {@code GhostEnemy}.
     */
-    public GhostEnemy(final Position position, final Solidity breakable, final World world, final double distance, final EnemySprites sprite) {
-        super(position, breakable, world, distance, sprite);
+    public GhostEnemy(final Position position, final Solidity breakable, final World world, final EnemySprites sprite) {
+        super(position, breakable, world);
         this.gfxEnemyComponent = new GhostGraphicComponent(this, sprite);
+        this.randomInputComponent = new IaBalloomComponent(this, GHOST_TILE_PER_SECOND);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void processInput() {
+        this.generateCommand();
+        this.randomInputComponent.processInput();
+    }
+
+    private void generateCommand() {
+        if (super.clockCommand()) {
+            this.randomInputComponent.generateCommand();
+        }
     }
 
     /**
