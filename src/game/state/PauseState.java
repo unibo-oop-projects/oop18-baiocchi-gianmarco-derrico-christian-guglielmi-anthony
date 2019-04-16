@@ -5,7 +5,8 @@ import javax.swing.JFrame;
 import menu.frame.GameMenuPause;
 
 /**
- * The {@link GameState} that that's run the {@link GameMenuPause}.
+ * This class models Game Pause State.
+ * It implements {@link GameState}.
  */
 public class PauseState implements GameState {
 
@@ -13,8 +14,8 @@ public class PauseState implements GameState {
     private final RunningState running;
 
     /**
-     * Creates a {@code PauseState}.
-     * 
+     * Creates {@code PauseState}.
+     *
      * @param running previous {@link RunningState}.
      */
     public PauseState(final GameState running) {

@@ -16,6 +16,7 @@ public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
 
     /**
      * Builds {@code GhostGraphicComponent}.
+     *
      * @param entity : GhostEnemy to draw.
      * @param sprites : Ghost sprite images.
      */
@@ -24,7 +25,7 @@ public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
     }
 
     /**
-     * Renders BalloomEnemy only if they are not on a Block or a Bomb.
+     * Renders Ghost Enemy only if it's not on a bomb or a wall.
      */
     @Override
     public void render(final Graphics2D graphics) {

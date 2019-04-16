@@ -4,7 +4,6 @@ import java.awt.LayoutManager;
 
 /**
  * This class models the Panel component of the Game Pause Menu.
- *
  */
 public class GamePausePanel extends AbstractGamePanel {
 

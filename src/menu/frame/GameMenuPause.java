@@ -29,13 +29,13 @@ public class GameMenuPause extends GameFrameImpl {
     private static final int DISTANCE_BUTTON = 40;
     private static final float OPACITY = 0.7f;
 
-    /**
-     * Creates {@code GameMenuPause}
+     /**
+     * Creates {@code GameMenuPause}.
      *
-     *  @param pauseState
-     *  @param gameRunningSize
+     *  @param pause {@link GameState}
+     *  @param gameRunningSize dimension of Game Running frame
      */
-    public GameMenuPause(final GameState pauseState, final Dimension gameRunningSize) {
+    public GameMenuPause(final GameState pause, final Dimension gameRunningSize) {
         super(new BorderLayout());
         this.setVisible(false);
         this.setUndecorated(true);
@@ -47,7 +47,7 @@ public class GameMenuPause extends GameFrameImpl {
         northPanel.add(new PauseMenuLabel());
         final JButton exit = new ExitButton();
         exit.setForeground(Color.black);
-        final JButton resume = new ResumeButton(pauseState);
+        final JButton resume = new ResumeButton(pause);
         centerPanel.add(resume, BorderLayout.EAST);
         centerPanel.add(exit, BorderLayout.WEST);
         drawComponentInPanel(westInternalCenterPanel, resume, DISTANCE_BUTTON);

@@ -11,7 +11,7 @@ import game.utilities.Position;
 import game.world.World;
 
 /**
- * This class models a first implementation of an Enemy.
+ * This class provides a skeletal implementation of enemy.
  */
 public abstract class AbstractEnemy extends AbstractEntity {
 
@@ -22,11 +22,11 @@ public abstract class AbstractEnemy extends AbstractEntity {
     private long timer;
 
     /**
-     * Creates an entity.
+     * Creates {@code AbstractEnemy}.
      *
-     * @param position {@link Position} of the enemy.
+     * @param position of the enemy.
      * @param breakable {@link Solidity} of the enemy.
-     * @param world {@link World} where enemy is placed on.
+     * @param world where enemy is placed on.
      */
     public AbstractEnemy(final Position position, final Solidity breakable, final World world) {
         super(position, breakable, world);

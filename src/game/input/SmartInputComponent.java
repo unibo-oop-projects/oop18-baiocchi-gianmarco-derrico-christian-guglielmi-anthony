@@ -22,6 +22,7 @@ import game.utilities.Position;
 public class SmartInputComponent extends AbstractInputComponent implements EnemyInputComponent {
 
     private final double pixelOnSecond;
+
     private int difficultyLevel = 1;
     private int tileNumber;
     private Graph graph;
