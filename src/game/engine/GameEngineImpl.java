@@ -20,8 +20,9 @@ public class GameEngineImpl extends Thread implements GameEngine {
     private Thread thread;
 
     /**
-     * Builds game engine with reference to {@link World}.
-     * @param world : scene that contains environments and game objects.
+     * Creates {@code GameEngine}.
+     *
+     * @param world : scene that contains environments and game objects
      */
     public GameEngineImpl(final World world) {
         super();
@@ -59,7 +60,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     }
 
     /**
-     * {@inheritDoc}
+     * {@inheritDoc}.
      */
     @Override
     public void run() {
