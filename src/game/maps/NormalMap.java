@@ -8,16 +8,17 @@ import graphics.SpriteSheet;
 import utilities.Position;
 
 /**
- * It represents a normal map.
+ * It represents a normal {@link GameMap} layout where blocks are evenly distributed.
  */
 public class NormalMap extends AbstractGameMap {
 
     private static final int SPRITE_SIZE = SpriteSheet.SPRITE_SIZE_IN_GAME;
 
     /**
-     * Builds a normal map composed by blocks with same distance between them.
+     * Creates a {@code NormalMap} composed by blocks with same distance between them.
+     *
      * @param freePositions to place the blocks
-     * @param factory to create blocks
+     * @param factory {@link GameObjectFactory} to create blocks
      */
     public NormalMap(final Set<Position> freePositions, final GameObjectFactory factory) {
         super();
@@ -27,4 +28,5 @@ public class NormalMap extends AbstractGameMap {
                                                 .map(a -> factory.createUnbreakableBlock(a))
                                                 .collect(Collectors.toSet()));
     }
+
 }

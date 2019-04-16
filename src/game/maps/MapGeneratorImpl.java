@@ -13,8 +13,7 @@ import utilities.FrameSizeUtils;
 import utilities.Position;
 
 /**
- * Class that builds three types of unbreakable blocks layout
- * and it returns one of them casually.
+ * Class that builds a many {@link GameMap} layout and it returns one of them casually.
  */
 public class MapGeneratorImpl implements MapGenerator {
 
@@ -27,8 +26,9 @@ public class MapGeneratorImpl implements MapGenerator {
     private GameMap map;
 
     /**
-     * Builds a game map starting from free tiles and unbreakable blocks.
-     * @param factory to build the unbreakable blocks
+     * Creates a {@code MapGeneratorImpl}.
+     *
+     * @param factory {@link GameObjectFactory} to build the unbreakable blocks
      */
     public MapGeneratorImpl(final GameObjectFactory factory) {
         this.freePositions = new HashSet<>();
@@ -73,4 +73,5 @@ public class MapGeneratorImpl implements MapGenerator {
             this.map = new NormalMap(this.freePositions, this.factory);
         }
     }
+
 }

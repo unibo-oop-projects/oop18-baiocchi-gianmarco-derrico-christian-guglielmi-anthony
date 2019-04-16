@@ -8,7 +8,7 @@ import javax.swing.JFrame;
 import game.state.GameContext;
 
 /**
- * It manages saint seiya button in theme menu and extends AbstractThemeMenuButton.
+ * This class is the button to choose the Saint Seiya theme in game and extends {@link AbstractThemeMenuButton}.
  */
 public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
 
@@ -23,11 +23,10 @@ public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
     private final GameContext gameContext;
 
     /**
-     * Constructor that load relative images into the button and
-     * the mouseListener.
-     * 
+     * Creates {@code SaintSeiyaButtonImpl}.
+     *
      * @param frame to close when button is pressed
-     * @param gameContext the game context handler.
+     * @param gameContext handler.
      */
     public SaintSeiyaButtonImpl(final JFrame frame, final GameContext gameContext) {
         super();
@@ -55,4 +54,5 @@ public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
     public void chooseTheme() {
         this.gameContext.requestRunningState(SEIYA_FOLDER_THEME);
     }
+
 }

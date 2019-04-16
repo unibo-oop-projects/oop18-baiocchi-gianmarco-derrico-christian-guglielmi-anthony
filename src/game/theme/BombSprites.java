@@ -7,7 +7,7 @@ import graphics.Sprite;
 import graphics.SpriteSheet;
 
 /**
- * It stores any bomb sprite.
+ * This class stores any bomb {@link Sprite}.
  */
 public class BombSprites extends AbstractFlameBombSprites {
 
@@ -16,8 +16,9 @@ public class BombSprites extends AbstractFlameBombSprites {
     private static final int N_SPRITES = 4;
 
     /**
-     * Constructor that initialize door sprites.
-     * @param sheet : png sheet where to tale the sprites
+     * Creates a {@code BombSprites} container.
+     *
+     * @param sheet {@link SpriteSheet} where to take the {@link Sprite}
      */
     public BombSprites(final SpriteSheet sheet) {
         super();
@@ -33,4 +34,5 @@ public class BombSprites extends AbstractFlameBombSprites {
     public int getNumMaxSprites() {
         return N_SPRITES;
     }
+
 }

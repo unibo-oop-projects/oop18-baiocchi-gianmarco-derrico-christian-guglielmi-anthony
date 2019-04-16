@@ -11,14 +11,17 @@ import utilities.Position;
 public interface MapGenerator {
 
     /**
-     * Gets free positions on the game map.
-     * @return free positions
+     * Gets free positions.
+     *
+     * @return free {@link Position} in the map
      */
     Set<Position> getFreePositions();
 
     /**
-     * Gets blocks supplied casually (between three choices).
-     * @return unbreakable block to build a game map
+     * Gets a set of unbreakable blocks.
+     *
+     * @return a map still {@link block} layout generated casually
      */
     Set<Block> getRandomUnbreakableBlocksLayout();
+
 }

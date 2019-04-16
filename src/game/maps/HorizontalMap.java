@@ -9,7 +9,7 @@ import utilities.FrameSizeUtils;
 import utilities.Position;
 
 /**
- * It represents a map where blocks are placed horizontally.
+ * It represents a {@link GameMap} where blocks are placed horizontally.
  */
 public class HorizontalMap extends AbstractGameMap {
 
@@ -17,10 +17,11 @@ public class HorizontalMap extends AbstractGameMap {
     private static final int NUM_TILES = FrameSizeUtils.NUM_TILES;
 
     /**
-     * Builds a map composed by blocks with same distance between them and
+     * Creates an {@code HorizontalMap} composed by blocks with same distance between them and
      * disposed horizontally.
-     * @param freePositions to place the blocks
-     * @param factory to create blocks
+     *
+     * @param freePositions where to place the blocks
+     * @param factory {@link GameObjectFactory} to create blocks
      */
     public HorizontalMap(final Set<Position> freePositions, final GameObjectFactory factory) {
         super();
@@ -31,4 +32,5 @@ public class HorizontalMap extends AbstractGameMap {
                                                 .map(a -> factory.createUnbreakableBlock(a))
                                                 .collect(Collectors.toSet()));
     }
+
 }

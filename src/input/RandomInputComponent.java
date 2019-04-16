@@ -9,11 +9,10 @@ import model.DynamicObject;
 import physics.Direction;
 
 /**
- * This class implements BalloomEnemy InputComponent.
- * It generates a new random move to be performed by A BalloomEnemy,
- * every three second passed by last move.
+ * This class models a {@link EnemyInputComponent}.
+ * It randomly generates a new command.
  */
-public class IaBalloomComponent extends AbstractInputComponent implements EnemyInputComponent {
+public class RandomInputComponent extends AbstractInputComponent implements EnemyInputComponent {
 
     private final List<Direction> directions;
     private int difficultyLvl = 1;
@@ -21,11 +20,12 @@ public class IaBalloomComponent extends AbstractInputComponent implements EnemyI
     private final Random randomizer;
 
     /**
-     * Creates IaBalloomComponent.
-     * @param en BalloomEnemy command is referred to.
-     * @param distance covered distance by the enemy in a second.
+     * Creates {@code RandomInputComponent}.
+     *
+     * @param en that command is given to.
+     * @param distance covered by the enemy in a second.
      */
-    public IaBalloomComponent(final DynamicObject en, final double distance) {
+    public RandomInputComponent(final DynamicObject en, final double distance) {
         super(en);
         this.directions = Arrays.asList(Direction.values());
         this.pixelToSeconds = (distance * SpriteSheet.SPRITE_SIZE_IN_GAME) * difficultyLvl;

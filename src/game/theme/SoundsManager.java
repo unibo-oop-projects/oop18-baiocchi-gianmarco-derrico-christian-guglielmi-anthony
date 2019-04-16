@@ -9,7 +9,7 @@ import sounds.Sound;
 import sounds.SoundImpl;
 
 /**
- * Class to store and get any sound.
+ * This class stores and gets any {@link Sound}.
  */
 public class SoundsManager {
 
@@ -18,8 +18,9 @@ public class SoundsManager {
     private Sound door;
 
     /**
-     * Constructor and initializer of all sounds.
-     * @param folder : theme folder where to take the sounds
+     * Creates a {@code SoundsManager}.
+     *
+     * @param folder where to take the sounds
      * @throws UnsupportedAudioFileException : wrong audio file format
      * @throws IOException : problem during input/output
      * @throws LineUnavailableException : audio line can't be opened because it is unavailable
@@ -35,24 +36,27 @@ public class SoundsManager {
     }
 
     /**
-     * Getter for music in game.
-     * @return music sound
+     * Gets the music in game.
+     *
+     * @return music {@link Sound}
      */
     public Sound getMusicSound() {
         return this.music;
     }
 
     /**
-     * Getter for opening door sound.
-     * @return opening door sound
+     * Gets the opening door sound.
+     *
+     * @return opening door {@link Sound}
      */
     public Sound getDoorSound() {
         return this.door;
     }
 
     /**
-     * Getter for explosion sound.
-     * @return explosion sound
+     * Gets the explosion sound.
+     *
+     * @return explosion {@link Sound}
      */
     public Sound getExplosionSound() {
         return this.explosion;

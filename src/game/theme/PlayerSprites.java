@@ -7,7 +7,7 @@ import graphics.Sprite;
 import graphics.SpriteSheet;
 
 /**
- * Class that stores any player sprite.
+ * This class stores any player {@link Sprite}.
  */
 public class PlayerSprites extends AbstractEntitySprites {
 
@@ -20,8 +20,9 @@ public class PlayerSprites extends AbstractEntitySprites {
     private static final int Y_LOCATION_MOVE_DOWN = 6;
 
     /**
-     * Constructor for any sprites initialization.
-     * @param sheet : png sheet where to take any sprite
+     * Creates {@code PlayerSprites} container.
+     *
+     * @param sheet {@link SpriteSheet} where to take the {@link Sprite}
      */
     public PlayerSprites(final SpriteSheet sheet) {
         super();
@@ -43,4 +44,5 @@ public class PlayerSprites extends AbstractEntitySprites {
     public int getMaxSizeSprites() {
         return SPRITES_TO_MOVE;
     }
+
 }

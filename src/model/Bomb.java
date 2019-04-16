@@ -53,7 +53,6 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     public void update(final long elapsedTime) {
         this.elapsedTime += elapsedTime;
         if (this.elapsedTime >= BOMB_LIFE_TIME) {
-            System.out.println(this.elapsedTime);
             this.physicsComponent.explosion(world);
             this.explosionSound.play();
         }

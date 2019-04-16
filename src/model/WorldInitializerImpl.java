@@ -24,9 +24,9 @@ public class WorldInitializerImpl implements WorldInitializer {
     private static final int END_SAFE_ZONE = 3;
     private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 3;
     private static final int MIN_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
-    private static final int N_GHOST_ENEMY = 2;
-    private static final int N_BALLOM_ENEMY = 2;
-    private static final int N_SMART_ENEMY = 1;
+    private static final int N_GHOST_ENEMY = 4;
+    private static final int N_BALLOM_ENEMY = 4;
+    private static final int N_SMART_ENEMY = 3;
     private static final int N_ENEMIES = N_GHOST_ENEMY + N_BALLOM_ENEMY + N_SMART_ENEMY;
     private final GameObjectFactory factory;
     private final MapGenerator map;
@@ -69,7 +69,7 @@ public class WorldInitializerImpl implements WorldInitializer {
                 .collect(Collectors.toSet());
         final Set<Block> breakableBlocks = positions.stream()
                 .map(i -> factory.createBreakableBlock(freeTiles.stream()
-                        .filter(p -> !this.getSafeZone().stream().filter(q -> q.compareTo(p)).findFirst().isPresent())
+                        .filter(p -> !this.getSafeZone().stream().filter(q -> q.equals(p)).findFirst().isPresent())
                         .collect(Collectors.toList()).get(i)))
                 .collect(Collectors.toSet());
         freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
@@ -126,7 +126,7 @@ public class WorldInitializerImpl implements WorldInitializer {
                                                  freeTiles.stream()
                                                           .filter(p ->
                                                                 !this.getSafeZone().stream()
-                                                                                   .filter(q -> q.compareTo(p))
+                                                                                   .filter(q -> q.equals(p))
                                                                                    .findFirst().isPresent())
                                                                .collect(Collectors.toList())
                                                                .get(i), world))
@@ -139,7 +139,7 @@ public class WorldInitializerImpl implements WorldInitializer {
                                                  freeTiles.stream()
                                                            .filter(p ->
                                                                !this.getSafeZone().stream()
-                                                                                  .filter(q -> q.compareTo(p))
+                                                                                  .filter(q -> q.equals(p))
                                                                                   .findFirst().isPresent())
                                                                .collect(Collectors.toList())
                                                                .get(i), world))
@@ -149,9 +149,9 @@ public class WorldInitializerImpl implements WorldInitializer {
                                .skip(N_GHOST_ENEMY + N_BALLOM_ENEMY)
                                .map(i -> this.factory.createSmartEnemy(
                                                  freeTiles.stream()
-                                                          .filter(p -> 
+                                                          .filter(p ->
                                                                !this.getSafeZone().stream()
-                                                                                  .filter(q -> q.compareTo(p))
+                                                                                  .filter(q -> q.equals(p))
                                                                                   .findFirst().isPresent())
                                                                .collect(Collectors.toList())
                                                                .get(i), world))

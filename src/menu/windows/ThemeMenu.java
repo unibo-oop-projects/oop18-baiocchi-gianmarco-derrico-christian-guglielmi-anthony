@@ -17,8 +17,8 @@ import menu.theme.buttons.SoraButtonImpl;
 import menu.theme.buttons.ZeldaButtonImpl;
 
 /**
- * Choosing menu theme class, that figures a menu to choose a theme
- * for the main game.
+ * This class is the choosing theme menu window, that shows a group of buttons relative to the game themes
+ * you want to choose.
  */
 public class ThemeMenu extends GameFrameImpl {
 
@@ -34,8 +34,9 @@ public class ThemeMenu extends GameFrameImpl {
     private final GameContext gameContext;
 
     /**
-     * It initializes every button to choose the theme, adding them to the frame.
-     * @param gameContext the game context handler.
+     * Creates {@code ThemeMenu}.
+     *
+     * @param gameContext handler
      */
     public ThemeMenu(final GameContext gameContext) {
         super(new BorderLayout());
@@ -50,25 +51,21 @@ public class ThemeMenu extends GameFrameImpl {
     }
 
     private void drawFrame() {
-        this.northPanel = new GamePanelImpl(new GridBagLayout());
-        this.centerPanel = new GamePanelImpl(new BorderLayout());
-
         final JPanel westCenterPanel = new GamePanelImpl(new BorderLayout());
         final JPanel eastCenterPanel = new GamePanelImpl(new BorderLayout());
         final JPanel westInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
         final JPanel eastInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
-
+        this.northPanel = new GamePanelImpl(new GridBagLayout());
+        this.centerPanel = new GamePanelImpl(new BorderLayout());
         drawComponentInPanel(northPanel, new ChooseThemeLabelImpl(), DISTANCE_LABEL);
         drawComponentInPanel(westInternalSouthPanel, new BackButtonImpl(this.gameContext), DISTANCE_BUTTON);
         drawComponentInPanel(eastInternalSouthPanel, new ExitButton(), DISTANCE_BUTTON);
-
         westCenterPanel.add(new SoraButtonImpl(this, this.gameContext), BorderLayout.NORTH);
         westCenterPanel.add(new ZeldaButtonImpl(this, this.gameContext), BorderLayout.CENTER);
         westCenterPanel.add(westInternalSouthPanel, BorderLayout.SOUTH);
         eastCenterPanel.add(new SaintSeiyaButtonImpl(this, this.gameContext), BorderLayout.NORTH);
         eastCenterPanel.add(new SonicButtonImpl(this, this.gameContext), BorderLayout.CENTER);
         eastCenterPanel.add(eastInternalSouthPanel, BorderLayout.SOUTH);
-
         centerPanel.add(westCenterPanel, BorderLayout.WEST);
         centerPanel.add(eastCenterPanel, BorderLayout.EAST);
     }
