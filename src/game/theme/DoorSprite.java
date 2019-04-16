@@ -4,7 +4,7 @@ import graphics.Sprite;
 import graphics.SpriteSheet;
 
 /**
- * Class to store the door sprites.
+ * This class store any door {@link Sprite}.
  */
 public class DoorSprite {
 
@@ -16,8 +16,9 @@ public class DoorSprite {
     private final Sprite closedDoor;
 
     /**
-     * Constructor that initialize door sprites.
-     * @param sheet : png sheet where to tale the sprites
+     * Creates a {@code DoorSprites} container.
+     *
+     * @param sheet {@link SpriteSheet} where to take the {@link Sprite}
      */
     public DoorSprite(final SpriteSheet sheet) {
         this.openDoor = new Sprite(sheet, OPEN_DOOR_LOCATION, Y_LOCATION);
@@ -25,18 +26,21 @@ public class DoorSprite {
     }
 
     /**
-     * Open door sprite getter.
-     * @return open door sprite
+     * Gets the open door sprite.
+     *
+     * @return open door {@link Sprite}
      */
     public Sprite getOpenDoor() {
         return this.openDoor;
     }
 
     /**
-     * Closed door sprite getter.
-     * @return closed door sprite
+     * Gets the closed door sprite.
+     *
+     * @return closed door {@link Sprite}
      */
     public Sprite getClosedDoor() {
         return this.closedDoor;
     }
+
 }

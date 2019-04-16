@@ -6,28 +6,34 @@ import java.util.List;
 import graphics.Sprite;
 
 /**
- * Class to store any sprites about bomb or flame.
+ * Class to store any {@link Sprite} about alive entities like bomb or flame.
  */
 public abstract class AbstractFlameBombSprites {
 
     private final List<Sprite> sprites;
 
     /**
-     * Constructor that initializes sprites list.
+     * Creates an {@code AbstractFlameBombSprites}.
      */
     public AbstractFlameBombSprites() {
         this.sprites = new ArrayList<>();
     }
 
     /**
-     * @return list of sprites
+     * Gets the sprite about the single animation.
+     *
+     * @return a list of {@link Sprite}
      */
     public List<Sprite> getSprites() {
         return this.sprites;
     }
 
     /**
-     * @return the max size of any list of sprites
+     * Gets the number of sprites for the animation.
+     *
+     * @return the size of the {@link Sprite} list
      */
     public abstract int getNumMaxSprites();
+
 }
+
