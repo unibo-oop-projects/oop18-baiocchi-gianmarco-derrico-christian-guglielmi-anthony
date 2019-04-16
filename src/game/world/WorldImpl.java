@@ -166,7 +166,7 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public WorldGraphicComponentImpl getRunningFrame() {
+    public WorldGraphicComponentImpl getGraphicComponent() {
         return this.graphicComponent;
     }
 

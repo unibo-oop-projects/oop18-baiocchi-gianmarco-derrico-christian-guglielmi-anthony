@@ -63,7 +63,7 @@ public class RunningState implements GameState {
      * @return the {@link WorldGraphicComponentImpl} framesize.
      */
     protected Dimension getFrameSize() {
-        return this.controller.getWorld().getRunningFrame().getSize();
+        return this.controller.getWorld().getGraphicComponent().getSize();
     }
 
     private Theme loadTheme(final String folder) {

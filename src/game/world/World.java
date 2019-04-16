@@ -102,7 +102,7 @@ public interface World {
      * 
      * @return the canvas of the world
      */
-    WorldGraphicComponentImpl getRunningFrame();
+    WorldGraphicComponentImpl getGraphicComponent();
 
     /**
      * Gets the game context handler.
