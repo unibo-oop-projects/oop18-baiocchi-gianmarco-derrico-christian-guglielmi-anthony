@@ -4,7 +4,7 @@ import menu.components.GameFrameImpl;
 import menu.windows.GameMenuPause;
 
 /**
- * This class models the Pause State of the game.
+ * The {@link GameState} that that's run the {@link GameMenuPause}.
  */
 public class PauseState implements GameState {
 
@@ -12,8 +12,9 @@ public class PauseState implements GameState {
     private final RunningState running;
 
     /**
-     * Builds PauseState.
-     * @param running previous running state.
+     * Creates a {@code PauseState}.
+     * 
+     * @param running previous {@link RunningState}.
      */
     public PauseState(final GameState running) {
         this.running = (RunningState) running;

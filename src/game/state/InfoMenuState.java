@@ -1,17 +1,19 @@
 package game.state;
 
+import menu.components.GameFrameImpl;
 import menu.windows.InfoMenu;
 
 /**
- * Info menu state that is opened from main menu.
+ * The {@link GameState} that that's run the {@link InfoMenu}.
  */
 public class InfoMenuState implements GameState {
 
-    private final InfoMenu info;
+    private final GameFrameImpl info;
 
     /**
-     * Creates the infoMenuState.
-     * @param gameContext the game context handler. 
+     * Creates the {@code InfoMenuState}.
+     * 
+     * @param gameContext the {@link GameContext} handler. 
      */
     public InfoMenuState(final GameContext gameContext) {
         super();
@@ -33,4 +35,5 @@ public class InfoMenuState implements GameState {
     public void closeFrameState() {
         this.info.dispose();
     }
+
 }

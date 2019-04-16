@@ -24,8 +24,9 @@ public class RunningState implements GameState {
     private final GameEngine controller;
 
     /**
-     * Constructor.
-     * @param gameContext the game context handler.
+     * Creates a {@code RunningState}.
+     * 
+     * @param gameContext the {@link GameContext} handler.
      * @param folder : the directory where there is the theme
      */
     public RunningState(final GameContext gameContext, final String folder) {

@@ -5,12 +5,12 @@ import java.awt.Canvas;
 
 import javax.swing.JPanel;
 
-import menu.components.AbstractGameFrame;
+import menu.components.GameFrameImpl;
 
 /**
  * This class is the JFrame of running state.
  */
-public class GameRunning extends AbstractGameFrame {
+public class GameRunning extends GameFrameImpl {
 
     /**
      *
