@@ -6,7 +6,7 @@ import java.util.List;
 import graphics.Sprite;
 
 /**
- * Class that manages enemies and player sprites.
+ * Class that manages enemies and player {@link Sprite}.
  */
 public abstract class AbstractEntitySprites {
 
@@ -17,7 +17,7 @@ public abstract class AbstractEntitySprites {
     private final List<Sprite> up;
 
     /**
-     * Constructor that initializes all sprites lists for any movement.
+     * Creates a {@code AbstractEntitySprites} that initializes all sprite lists for any movement.
      */
     public AbstractEntitySprites() {
         this.stop = new ArrayList<>();
@@ -28,42 +28,55 @@ public abstract class AbstractEntitySprites {
     }
 
     /**
-     * @return list of sprites to represent a still entity
+     * Gets the sprite for stop animation.
+     *
+     * @return list of {@link Sprite} to represent a still entity
      */
     public List<Sprite> getStopSprites() {
         return this.stop;
     }
 
     /**
-     * @return list of sprites to represent an entity that goes left
+     * Gets the sprite for movement left animation.
+     *
+     * @return list of {@link Sprite} to represent an entity that goes left
      */
     public List<Sprite> getLeftSprites() {
         return this.left;
     }
 
     /**
-     * @return list of sprites to represent an entity that goes right
+     * Gets the sprite for movement right animation.
+     *
+     * @return list of {@link Sprite} to represent an entity that goes right
      */
     public List<Sprite> getRightSprites() {
         return this.right;
     }
 
     /**
-     * @return list of sprites to represent an entity that goes down
+     * Gets the sprite for movement down animation.
+     *
+     * @return list of {@link Sprite} to represent an entity that goes down
      */
     public List<Sprite> getDownSprites() {
         return this.down;
     }
 
     /**
-     * @return list of sprites to represent an entity that goes up
+     * Gets the sprite for movement up animation.
+     *
+     * @return list of {@link Sprite} to represent an entity that goes up
      */
     public List<Sprite> getUpSprites() {
         return this.up;
     }
 
     /**
-     * @return the max size of any list of sprites
+     * Gets the greater list sprite size.
+     *
+     * @return the max size of any list of {@link Sprite}
      */
     public abstract int getMaxSizeSprites();
+
 }

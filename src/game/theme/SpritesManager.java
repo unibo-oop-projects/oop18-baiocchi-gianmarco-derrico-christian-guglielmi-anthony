@@ -6,7 +6,7 @@ import graphics.Sprite;
 import graphics.SpriteSheet;
 
 /**
- * Class to store any type of sprite.
+ * This class stores and gets any kind of sprite in game.
  */
 public class SpritesManager {
 
@@ -32,8 +32,9 @@ public class SpritesManager {
     private final FlameSprites flame;
 
     /**
-     * Constructor that initialize every entity sprite.
-     * @param folder : folder theme
+     * Creates a {@code SpritesManager} to manage any {@link Sprite} in game.
+     *
+     * @param folder theme
      * @throws IOException : problem during input/output
      */
     public SpritesManager(final String folder) throws IOException {
@@ -52,90 +53,102 @@ public class SpritesManager {
     }
 
     /**
-     * Wall sprite getter.
-     * @return wall sprite
+     * Gets the wall sprite.
+     *
+     * @return wall {@link Sprite}
      */
     public Sprite getWallSprite() {
         return this.wall;
     }
 
     /**
-     * Breakable wall sprite getter.
-     * @return breakable wall sprite.
+     * Gets the breakable wall sprite.
+     *
+     * @return breakable wall {@link Sprite}.
      */
     public Sprite getBreakableWallSprite() {
         return this.breakableWall;
     }
 
     /**
-     * Key sprite getter.
-     * @return key sprite
+     * Gets the key sprite.
+     *
+     * @return key {@link Sprite}
      */
     public Sprite getKeySprite() {
         return this.key;
     }
 
     /**
-     * Floor sprite getter.
-     * @return floor sprite
+     * Gets the floor sprite.
+     *
+     * @return floor {@link Sprite}
      */
     public Sprite getFloorSprite() {
         return this.floor;
     }
 
     /**
-     * Door sprite getter.
-     * @return door sprites
+     * Gets the door sprite container.
+     *
+     * @return {@link DoorSprite}
      */
     public DoorSprite getDoorSprite() {
         return this.door;
     }
 
     /**
-     * Player sprite getter.
-     * @return any player sprites
+     * Gets the player sprite container.
+     *
+     * @return {@link PlayerSprites}
      */
     public PlayerSprites getPlayerSprite() {
         return this.player;
     }
 
     /**
-     * Enemy sprite getter.
-     * @return any enemy sprites
+     * Gets the enemy sprite container.
+     *
+     * @return {@link EnemySprites}
      */
     public EnemySprites getEnemySprite() {
         return this.enemy;
     }
 
     /**
-     * Ghost sprite getter.
-     * @return any ghost sprites
+     * Gets the ghost sprite container.
+     *
+     * @return ghost {@link EnemySprites}
      */
     public EnemySprites getGhost() {
         return this.ghost;
     }
 
     /**
-     * Smart enemy sprite getter.
-     * @return any smart enemy sprites
+     * Gets the smart enemy sprite container.
+     *
+     * @return smart enemy {@link EnemySprites}
      */
     public EnemySprites getSmartEnemy() {
         return this.smartEnemy;
     }
 
     /**
-     * Bomb sprite getter.
-     * @return any bomb sprites
+     * Gets bomb sprite container.
+     *
+     * @return {@link BombSprites}
      */
     public BombSprites getBomb() {
         return this.bomb;
     }
 
     /**
-     * Flame sprite getter.
-     * @return any flame sprites
+     * Gets flame sprite container.
+     *
+     * @return {@link FlameSprites}
      */
     public FlameSprites getFlame() {
         return this.flame;
     }
+
 }

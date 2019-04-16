@@ -8,7 +8,7 @@ import javax.swing.JFrame;
 import game.state.GameContext;
 
 /**
- * It manages sonic button in theme menu and extends AbstractThemeMenuButton.
+ * This class is the button to choose the Sonic theme in game and extends {@link AbstractThemeMenuButton}.
  */
 public class SonicButtonImpl extends AbstractThemeMenuButton {
 
@@ -23,9 +23,8 @@ public class SonicButtonImpl extends AbstractThemeMenuButton {
     private final GameContext gameContext;
 
     /**
-     * Constructor that load relative images into the button and
-     * the mouseListener.
-     * 
+     * Creates {@code SonicButtonImpl}.
+     *
      * @param frame to close when button is pressed
      * @param gameContext the game context handler.
      */
@@ -54,4 +53,5 @@ public class SonicButtonImpl extends AbstractThemeMenuButton {
     public void chooseTheme() {
         this.gameContext.requestRunningState(SONIC_FOLDER_THEME);
     }
+
 }

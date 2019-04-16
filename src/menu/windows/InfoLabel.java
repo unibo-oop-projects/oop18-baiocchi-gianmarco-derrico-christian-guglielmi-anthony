@@ -7,7 +7,7 @@ import menu.components.AbstractGameLabel;
 import menu.components.GameFont;
 
 /**
- * This class represents the sign in info menu.
+ * This class is the sign in info menu.
  */
 public class InfoLabel extends AbstractGameLabel {
 
@@ -17,7 +17,7 @@ public class InfoLabel extends AbstractGameLabel {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Builds the info label for info window.
+     * Creates the info label for info window.
      */
     public InfoLabel() {
         super();
@@ -27,4 +27,5 @@ public class InfoLabel extends AbstractGameLabel {
         super.setFont(font.getDefaultGameFont());
         super.setHorizontalAlignment(JLabel.CENTER);
     }
+
 }

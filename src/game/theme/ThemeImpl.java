@@ -6,7 +6,7 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
- * It represents a theme with any sound and sprite.
+ * This class stores .
  */
 public class ThemeImpl implements Theme {
 
@@ -14,11 +14,12 @@ public class ThemeImpl implements Theme {
     private final SpritesManager sprites;
 
     /**
-     * Constructor that initialize sprites/sounds manager.
-     * @param folder :
-     * @throws UnsupportedAudioFileException : wrong audio file format
-     * @throws IOException : problem during input/output
-     * @throws LineUnavailableException : audio line can't be opened because it is unavailable
+     * Creates a {@code ThemeImpl} that initialize the {@link SpritesManager} and {@link SoundsManager}.
+     *
+     * @param folder that selects which theme to load
+     * @throws UnsupportedAudioFileException wrong audio file format
+     * @throws IOException problem during input/output
+     * @throws LineUnavailableException audio line can't be opened because it is unavailable
      */
     public ThemeImpl(final String folder) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         this.sounds = new SoundsManager(folder);
@@ -40,4 +41,5 @@ public class ThemeImpl implements Theme {
     public SpritesManager getSprites() {
         return this.sprites;
     }
+
 }

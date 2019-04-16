@@ -7,7 +7,7 @@ import menu.components.GameFont;
 import menu.components.GameLabelImpl;
 
 /**
- * This class extends from GameLabelImpl and it represents the sign
+ * This class extends from {@link GameLabelImpl} and it represents the relative sign
  * in theme menu.
  */
 public class ChooseThemeLabelImpl extends GameLabelImpl {
@@ -18,8 +18,7 @@ public class ChooseThemeLabelImpl extends GameLabelImpl {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Sets the string to show, color, and horizontal alignment
-     * of the label.
+     * Create {@code ChooseThemeLabelImpl} and sets the string to show, its font, and horizontal alignment.
      */
     public ChooseThemeLabelImpl() {
        super();
@@ -29,4 +28,5 @@ public class ChooseThemeLabelImpl extends GameLabelImpl {
        super.setFont(font.getDefaultGameFont());
        super.setHorizontalAlignment(JLabel.CENTER);
     }
+
 }
