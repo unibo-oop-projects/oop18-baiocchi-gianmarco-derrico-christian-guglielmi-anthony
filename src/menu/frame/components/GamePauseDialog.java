@@ -6,7 +6,7 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 
 /**
- * This class models a {@link JDialog} shown when {@link GameEngine} is paused.
+ * This class models the dialog component of the Game Pause Menu.
  */
 public class GamePauseDialog extends JDialog {
 
@@ -17,8 +17,9 @@ public class GamePauseDialog extends JDialog {
     private static final float OPACITY = 0.7f;
 
     /**
-     * Builds the {@code GamePauseDialog}.
-     * @param frame : frame that contains {@code GamePauseDialog}.
+     * Creates {@code GamePauseDialog}.
+     *
+     * @param frame that contains GamePauseDialog
      */
     public GamePauseDialog(final JFrame frame) {
         super(frame);
