@@ -9,7 +9,7 @@ import game.physics.Direction;
 import game.theme.AbstractEntitySprites;
 
 /**
- * Graphics component for player and enemies.
+ * Graphics component for any dynamic entity that it moves.
  */
 public class DynamicEntityGraphicsComponent implements GraphicsComponent {
 
@@ -24,9 +24,10 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
     private int updateFrame;
 
     /**
-     * Builds the graphics component.
-     * @param entity reference to take direction from
-     * @param sprites for the player and entity animations
+     * Creates {@code DynamicEntityGraphicsComponent}.
+     *
+     * @param entity reference to take its direction
+     * @param sprites for player and entity animations
      */
     public DynamicEntityGraphicsComponent(final AbstractEntity entity,
                                           final AbstractEntitySprites sprites) {
@@ -107,4 +108,5 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
     public AbstractEntity getEntity() {
         return this.entity;
     }
+
 }
