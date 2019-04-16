@@ -12,9 +12,8 @@ import game.utilities.Position;
 import game.world.World;
 
 /**
- * This class models a BalloomEnemy.
- * First type of monster, BalloomEnemy's moves are random and it collides with every block,
- * except with other enemies.
+ * This class models a Ghost Enemy.
+ * It randomly moves, like Balloom Enemy, but it doesn't collide with walls or bomb.
  */
 
 public class GhostEnemy extends AbstractEnemy {
@@ -26,10 +25,10 @@ public class GhostEnemy extends AbstractEnemy {
     /**
     * Creates {@code GhostEnemy}.
     *
-    * @param position : {@code GhostEnemy} {@link Position}.
-    * @param breakable : says if {@code GhostEnemy} is breakable or not.
-    * @param world : {@link World} that contains {@code GhostEnemy}.
-    * @param sprite sprite to draw {@code GhostEnemy}.
+    * @param position {@link Position} of Ghost Enemy
+    * @param breakable {@link Solidity} of Ghost Enemy
+    * @param world that contains Ghost Enemy
+    * @param sprite to draw Ghost Enemy
     */
     public GhostEnemy(final Position position, final Solidity breakable, final World world, final EnemySprites sprite) {
         super(position, breakable, world);

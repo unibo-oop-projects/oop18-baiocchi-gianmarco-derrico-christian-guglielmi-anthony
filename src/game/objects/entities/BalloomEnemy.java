@@ -12,8 +12,8 @@ import game.utilities.Position;
 import game.world.World;
 
 /**
- * This class implements Balloom Enemy as an extension of {@link GhostEnemy}.
- * The enemy's behavior is the same as {@link GhostEnemy}, but it can't overcame {@link Block}.
+ * This class implements Balloom Enemy.
+ * It randomly moves in the space, trying to reach the player.
  */
 public class BalloomEnemy extends AbstractEnemy {
 
@@ -22,11 +22,12 @@ public class BalloomEnemy extends AbstractEnemy {
     private final GraphicsComponent gfxBalloomComponent;
 
     /**
-     * Builds {@code BalloomEnemy}.
-     * @param position Enemy's position
-     * @param breakable indicates that enemy can be killed by {@link Bomb}
-     * @param world {@link World} where enemy is.
-     * @param sprite sprite to draw {@code BalloomEnemy}.
+     * Creates {@code BalloomEnemy}.
+     *
+     * @param position {@link Position} of the Balloom Enemy
+     * @param breakable {@link Solidity} of the Balloom Enemy
+     * @param world that contains Balloom Enemy.
+     * @param sprite to draw Balloom Enemy
      */
     public BalloomEnemy(final Position position, final Solidity breakable, final World world, final EnemySprites sprite) {
         super(position, breakable, world);
