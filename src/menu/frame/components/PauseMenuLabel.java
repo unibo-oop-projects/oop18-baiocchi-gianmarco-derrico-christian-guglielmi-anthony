@@ -15,7 +15,7 @@ public class PauseMenuLabel extends GameLabelImpl {
     private static final long serialVersionUID = 1L;
 
     /**
-     * To be modified.
+     * Creates {@code PauseMenuLabel}.
      */
     public PauseMenuLabel() {
         super();
