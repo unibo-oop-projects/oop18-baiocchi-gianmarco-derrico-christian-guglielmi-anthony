@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package menu.frame;
 
@@ -18,20 +18,22 @@ import menu.frame.components.GamePausePanel;
 import menu.frame.components.PauseMenuLabel;
 
 /**
- *
+ * This class models the Game Menu Pause.
  */
 public class GameMenuPause extends GameFrameImpl {
 
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
     private static final int DISTANCE_BUTTON = 40;
     private static final float OPACITY = 0.7f;
 
     /**
-     * @param pauseState 
-     *  @param gameRunningSize . 
+     * Creates {@code GameMenuPause}
+     *
+     *  @param pauseState
+     *  @param gameRunningSize
      */
     public GameMenuPause(final GameState pauseState, final Dimension gameRunningSize) {
         super(new BorderLayout());

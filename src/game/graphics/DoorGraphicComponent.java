@@ -15,7 +15,7 @@ public class DoorGraphicComponent implements GraphicsComponent {
     private final DoorSprite doorSprite;
 
     /**
-     * Creates a door's graphic component.
+     * Creates a {@code DoorGraphicComponent}.
      * 
      * @param door the logic of the door
      * @param doorSprite door's sprite

@@ -35,7 +35,7 @@ public class WorldInitializerImpl implements WorldInitializer {
     private final MapGenerator map;
 
     /**
-     * Creates {@code WorldInitializerImpl}.
+     * Creates {@code WorldInitializerImpl} that initialize world's objects.
      * 
      * @param theme objects theme
      */

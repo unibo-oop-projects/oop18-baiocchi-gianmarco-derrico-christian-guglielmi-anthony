@@ -15,7 +15,7 @@ public class Block extends AbstractStillObject {
 
     private final GraphicsComponent graphicComponent;
     /**
-     * Creates a block.
+     * Creates a generic {@code Block}.
      * 
      * @param breakable the possibility to break the block
      * @param position block's position

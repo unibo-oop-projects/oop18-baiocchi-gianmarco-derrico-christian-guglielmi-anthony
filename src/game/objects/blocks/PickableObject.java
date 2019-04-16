@@ -18,7 +18,7 @@ public class PickableObject extends AbstractStillObject {
     private final GraphicsComponent graphicComponent;
 
     /**
-     * Creates a pickable object.
+     * Creates a {@code PickableObject}.
      * 
      * @param position object's position
      * @param action the propriety of the object

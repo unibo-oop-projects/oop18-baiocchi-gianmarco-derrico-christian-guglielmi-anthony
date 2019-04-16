@@ -110,7 +110,7 @@ public class Position {
     /**
      * Controls if a {@code Position} is equals to the center of a tile.
      *
-     * @return a boolean that indicates if position is the center of a tile.
+     * @return true if position is the center of a tile, otherwise false
      */
     public boolean isCentered() {
         return Math.round(this.x) % (SpriteSheet.SPRITE_SIZE_IN_GAME) == 0
@@ -118,7 +118,7 @@ public class Position {
     }
 
     /**
-     * Set position correctly inside game tile. This function sets properly the
+     * Sets position correctly inside game tile. This function sets properly the
      * taken position from the input related to the minimum distance between two
      * game tile.
      *

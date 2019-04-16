@@ -16,17 +16,14 @@ import menu.frame.components.GameImgIcon;
  */
 public class GameMenuWinning extends AbstractGameMenu {
 
-
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
     private static final String IMAGE_PATH = "MenuComponents/Images/GameWinningMenuBackground/";
     private static final URL IMAGE_URL_WINNING = ClassLoader.getSystemResource(IMAGE_PATH + "Winning.gif");
     private static final double SCALE = 0.6;
 
     /**
-     * Constructor.
+     * Creates the {@code GameMenuWinning}.
+     * 
      * @param gameContext the game context handler. 
      */
     public GameMenuWinning(final GameContext gameContext) {
