@@ -19,7 +19,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
 
     private final Theme theme;
     private static final double BALLOM_TILE_PER_SECOND = 2;
-    private static final double GHOST_TILE_PER_SECOND = 1.5;
+    private static final double GHOST_TILE_PER_SECOND = 1;
     private static final double SMART_TILE_PER_SECOND = 1.5;
 
 

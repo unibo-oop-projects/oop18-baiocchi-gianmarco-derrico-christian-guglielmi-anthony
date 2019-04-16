@@ -19,7 +19,7 @@ import utilities.Position;
  */
 public abstract class AbstractEnemy extends AbstractEntity {
 
-    private static final int MILLISECONDS_BETWEEN_COMMAND = 1500;
+    private static final int MILLISECONDS_BETWEEN_COMMAND = 500;
     private final DynamicPhysicsComponent phyEnemyComponent;
     private final EnemyInputComponent inputComponent;
     private final GraphicsComponent gfxEnemy;

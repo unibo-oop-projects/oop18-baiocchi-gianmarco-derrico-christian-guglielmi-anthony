@@ -54,9 +54,9 @@ public class WorldImpl implements World {
     private static final int END_SAFE_ZONE = 3;
     private static final int MAX_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 3;
     private static final int MIN_BREAKABLE_BLOCKS = FrameSizeUtils.NUM_TILES * 2;
-    private static final int N_GHOST_ENEMY = 2;
-    private static final int N_BALLOM_ENEMY = 2;
-    private static final int N_SMART_ENEMY = 1;
+    private static final int N_GHOST_ENEMY = 4;
+    private static final int N_BALLOM_ENEMY = 4;
+    private static final int N_SMART_ENEMY = 3;
     private static final int N_ENEMIES = N_GHOST_ENEMY + N_BALLOM_ENEMY + N_SMART_ENEMY;
     private static final int N_BOMBS = 5;
     private static final int ENEMY_SCORE = 10;
