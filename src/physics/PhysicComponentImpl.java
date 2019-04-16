@@ -6,14 +6,15 @@ import graphics.SpriteSheet;
 import model.GameObject;
 
 /**
- * This class manage the object's physic.
+ * This class models {@link PhysicComponent}.
  */
 public class PhysicComponentImpl implements PhysicComponent {
 
     private final GameObject object;
 
     /**
-     * Constructor.
+     * Creates a physic component.
+     * 
      * @param object : the entire object
      */
     public PhysicComponentImpl(final GameObject object) {

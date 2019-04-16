@@ -4,7 +4,7 @@ package model;
 import utilities.Position;
 
 /**
- * This class manage common methods and fields of all game objects.
+ * This class models a simple {@link GameObject}.
  */
 public abstract class AbstractGameObject implements GameObject {
 
@@ -12,9 +12,10 @@ public abstract class AbstractGameObject implements GameObject {
     private final Position position;
 
     /**
-     * Constructor.
-     * @param breakable : the possibility to break the object
-     * @param position : object's position
+     * Creates a game object.
+     * 
+     * @param breakable the possibility to break the object
+     * @param position object's position
      */
     public AbstractGameObject(final Solidity breakable, final Position position) {
         this.breakable = breakable;

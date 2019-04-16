@@ -6,7 +6,7 @@ import java.awt.geom.AffineTransform;
 import model.GameObject;
 
 /**
- * This class represents the graphic of a block.
+ * This class represents still object's graphic component and models {@link GraphicsComponent}.
  */
 public class StillObjectGraphicComponent implements GraphicsComponent {
 
@@ -14,8 +14,9 @@ public class StillObjectGraphicComponent implements GraphicsComponent {
     private final GameObject object;
 
     /**
-     * Constructor.
-     * @param sprite : block's sprite
+     * Creates a still object's graphic component.
+     * 
+     * @param sprite block's sprite
      * @param object reference
      */
     public StillObjectGraphicComponent(final GameObject object, final Sprite sprite) {

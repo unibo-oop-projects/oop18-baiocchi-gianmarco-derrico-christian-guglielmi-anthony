@@ -9,7 +9,8 @@ import sounds.Sound;
 import utilities.Position;
 
 /**
- * This class manage a simple door.
+ * This class manages a simple door.
+ * It extends {@link AbstractStillObject}.
  */
 public class Door extends AbstractStillObject {
 
@@ -18,10 +19,11 @@ public class Door extends AbstractStillObject {
     private final Sound openDoorSound;
 
     /**
-     * Constructor.
-     * @param position : door's position
-     * @param doorSprite : door's sprites
-     * @param openDoorSound : opening door sound
+     * Creates a door.
+     * 
+     * @param position door's position
+     * @param doorSprite door's sprite
+     * @param openDoorSound opening door sound
      */
     public Door(final Position position, final DoorSprite doorSprite, final Sound openDoorSound) {
         super(Solidity.UNBREAKABLE, position);
@@ -31,7 +33,7 @@ public class Door extends AbstractStillObject {
     }
 
     /**
-     * The door will be opened.
+     * Opens the door.
      */
     public void open() {
         this.unlocked = true;
@@ -39,14 +41,14 @@ public class Door extends AbstractStillObject {
     }
 
     /**
-     * The door will be closed.
+     * Closes the door.
      */
     public void close() {
         this.unlocked = false;
     }
 
     /**
-     * Getter for the field open.
+     * Gets the field open.
      * @return true if the door is open, otherwise false
      */
     public boolean isOpen() {

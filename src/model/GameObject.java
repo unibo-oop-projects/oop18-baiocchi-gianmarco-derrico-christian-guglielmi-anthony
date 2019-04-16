@@ -6,30 +6,34 @@ import java.awt.geom.Rectangle2D;
 import utilities.Position;
 
 /**
- * Interface for all the objects in the game.
+ * This interface declares all method of all the objects in the game.
  */
 public interface GameObject {
 
     /**
-     * Getter for the position of the object.
+     * Gets for the position of the object.
+     * 
      * @return object's position
      */
     Position getPosition();
 
     /**
-     * Getter for the rectangle of the body.
+     * Gets for the rectangle of the body.
+     * 
      * @return body's rectangle
      */
     Rectangle2D getBounds();
 
     /**
-     * Check if the object is breakable.
+     * Checks if the object is breakable.
+     * 
      * @return true if the object is breakable, otherwise false
      */
     Solidity isBreakable();
 
     /**
-     * Sprite object rendering.
+     * Renders object's sprite.
+     * 
      * @param g : component that draw the sprite
      */
     void render(Graphics2D g);

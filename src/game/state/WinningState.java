@@ -3,7 +3,8 @@ package game.state;
 import menu.windows.GameMenuWinning;
 
 /**
- * Winning state gets start winning GUI.
+ * This class models the state of win in the game.
+ * It models {@link GameState}.
  */
 public class WinningState implements GameState {
 
@@ -11,6 +12,7 @@ public class WinningState implements GameState {
 
     /**
      * Creates a WinningState.
+     * 
      * @param gameContext the game context handler. 
      */
     public WinningState(final GameContext gameContext) {

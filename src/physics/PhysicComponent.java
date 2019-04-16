@@ -10,13 +10,15 @@ import model.GameObject;
 public interface PhysicComponent {
 
     /**
-     * Get the entity shape in game.
+     * Gets the entity shape in game.
+     * 
      * @return the entity shape
      */
     Rectangle2D getBounds();
 
     /**
-     * Object getter.
+     * Gets the object.
+     * 
      * @return the entire object
      */
     GameObject getObject();

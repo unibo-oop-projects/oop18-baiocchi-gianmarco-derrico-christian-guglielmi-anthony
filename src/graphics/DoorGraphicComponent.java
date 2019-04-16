@@ -7,7 +7,7 @@ import game.theme.DoorSprite;
 import model.Door;
 
 /**
- * This class represents the door's graphic.
+ * This class represents the door's graphic component and models {@link GraphicsComponent}.
  */
 public class DoorGraphicComponent implements GraphicsComponent {
 
@@ -15,9 +15,10 @@ public class DoorGraphicComponent implements GraphicsComponent {
     private final DoorSprite doorSprite;
 
     /**
-     * Constructor.
-     * @param door : the logic of the door
-     * @param doorSprite : door's sprites
+     * Creates a door's graphic component.
+     * 
+     * @param door the logic of the door
+     * @param doorSprite door's sprite
      */
     public DoorGraphicComponent(final Door door, final DoorSprite doorSprite) {
         this.door = door;

@@ -8,7 +8,8 @@ import graphics.StillObjectGraphicComponent;
 import utilities.Position;
 
 /**
- * This class manage all the objects that could be taken by the player.
+ * This class manages all the objects that could be taken by the player.
+ * It extends {@link AbstractStillObject}.
  */
 public class PickableObject extends AbstractStillObject {
 
@@ -16,10 +17,11 @@ public class PickableObject extends AbstractStillObject {
     private final GraphicsComponent graphicComponent;
 
     /**
-     * Constructor.
-     * @param position : object's position
-     * @param action : the propriety of the object
-     * @param sprite : the sprite of the object
+     * Creates a pickable object.
+     * 
+     * @param position object's position
+     * @param action the propriety of the object
+     * @param sprite the sprite of the object
      */
     public PickableObject(final Position position, final PowerUpAction action,
             final Sprite sprite) {
@@ -29,7 +31,8 @@ public class PickableObject extends AbstractStillObject {
     }
 
     /**
-     * Getter for the propriety action of the object.
+     * Gets for the propriety action of the object.
+     * 
      * @return pickable object's propriety action
      */
     public PowerUpAction getAction() {

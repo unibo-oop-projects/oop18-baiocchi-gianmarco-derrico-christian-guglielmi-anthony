@@ -15,7 +15,8 @@ import model.World;
 import model.WorldImpl;
 
 /**
- * This class manages the running state.
+ * This class manages the running state of the game.
+ * It models {@link GameState}.
  */
 public class RunningState implements GameState {
 
@@ -24,9 +25,10 @@ public class RunningState implements GameState {
     private final GameEngine controller;
 
     /**
-     * Constructor.
+     * Creates a running state.
+     * 
      * @param gameContext the game context handler.
-     * @param folder : the directory where there is the theme
+     * @param folder the directory where there is the theme
      */
     public RunningState(final GameContext gameContext, final String folder) {
         this.theme = loadTheme(folder);
@@ -35,6 +37,7 @@ public class RunningState implements GameState {
         controller = new GameEngineImpl(world);
         this.controller.startLoop();
     }
+
     /**
      * {@inheritDoc}
      */
@@ -55,15 +58,6 @@ public class RunningState implements GameState {
         this.controller.unsetUpdatable();
     }
 
-    private Theme loadTheme(final String folder) {
-        try {
-            theme = new ThemeImpl(folder);
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-            e.printStackTrace();
-        }
-        return theme;
-    }
-
     /**
      * It stops the game cycle.
      */
@@ -80,5 +74,14 @@ public class RunningState implements GameState {
      */
     protected Dimension getFrameSize() {
         return this.gameRunning.getSize();
+    }
+
+    private Theme loadTheme(final String folder) {
+        try {
+            theme = new ThemeImpl(folder);
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
+        }
+        return theme;
     }
 }

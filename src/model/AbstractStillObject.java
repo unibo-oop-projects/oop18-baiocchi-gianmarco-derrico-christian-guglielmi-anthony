@@ -7,16 +7,17 @@ import physics.PhysicComponentImpl;
 import utilities.Position;
 
 /**
- *  It defines an object with no movement.
+ *  This class models a still {@link AbstractGameObject}.
  */
 public abstract class AbstractStillObject extends AbstractGameObject {
 
     private final PhysicComponent physicComponent;
 
     /**
-     * Constructor.
-     * @param breakable : the possibility to break the object
-     * @param position : object's position
+     * Creates a still object.
+     * 
+     * @param breakable the possibility to break the object
+     * @param position object's position
      */
     public AbstractStillObject(final Solidity breakable, final Position position) {
         super(breakable, position);

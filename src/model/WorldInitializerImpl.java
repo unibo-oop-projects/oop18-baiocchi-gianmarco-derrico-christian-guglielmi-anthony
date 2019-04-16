@@ -16,7 +16,7 @@ import utilities.FrameSizeUtils;
 import utilities.Position;
 
 /**
- * Implements a world initializer.
+ * This class models {@link WorldInitializer}.
  */
 public class WorldInitializerImpl implements WorldInitializer {
 
@@ -32,13 +32,15 @@ public class WorldInitializerImpl implements WorldInitializer {
     private final MapGenerator map;
 
     /**
-     * Builds the world initializer.
-     * @param theme : objects theme
+     * Creates the world initializer.
+     * 
+     * @param theme objects theme
      */
     public WorldInitializerImpl(final Theme theme) {
         this.factory = new GameObjectFactoryImpl(theme);
         this.map = new MapGeneratorImpl(this.factory);
     }
+
     /**
      * {@inheritDoc}
      */

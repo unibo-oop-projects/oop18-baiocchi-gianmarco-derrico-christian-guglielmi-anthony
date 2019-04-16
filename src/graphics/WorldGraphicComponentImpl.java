@@ -18,12 +18,12 @@ import utilities.FrameSizeUtils;
 import utilities.Position;
 
 /**
- * This class manage the graphic component of the world.
+ * This class manages {@link WorldGraphicComponent}.
  */
 public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicComponent {
 
     /**
-     *
+     * Canvas height and width.
      */
     public static final int CANVAS_SIZE = FrameSizeUtils.NUM_TILES * SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final long serialVersionUID = 1L;
@@ -33,9 +33,9 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
     private final Sprite unbreakableBlock;
 
     /**
-     * Constructor.
-     * @param world : the link to the world containers
-     * @param theme : the theme of the sprites
+     * Creates a world's graphic component.
+     * @param world the link to the world containers
+     * @param theme the theme of the sprite
      */
     public WorldGraphicComponentImpl(final World world, final Theme theme) {
         super();
@@ -48,7 +48,7 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
     }
 
     /**
-     * does the rendering of all game objects that are in world.
+     * {@inheritDoc}
      */
     @Override
     public void render() {
@@ -77,18 +77,10 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         return this.infoPanel;
     }
 
-    /**
-     * Does the rendering of all game objects.
-     * @param g : the component that draws the images
-     */
     private void renderAllObjects(final Graphics2D g) {
         this.world.getAllGameObjects().forEach(o -> o.render(g));
     }
 
-    /**
-     * Does the rendering of the grass.
-     * @param g : the component that draws the images
-     */
     private void renderGrass(final Graphics2D g) {
         IntStream.range(0, FrameSizeUtils.NUM_TILES)
                  .mapToObj(x -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
@@ -99,10 +91,6 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
                                                  AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
     }
 
-    /**
-     * Does the rendering of the perimetric blocks.
-     * @param g : the component that draws the images
-     */
     private void renderPerimeterBlocks(final Graphics2D g) {
         this.leftBound(g);
         this.topBound(g);

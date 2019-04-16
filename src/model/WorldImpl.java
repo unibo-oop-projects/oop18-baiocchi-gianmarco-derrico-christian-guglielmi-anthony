@@ -24,20 +24,20 @@ import utilities.GameTimer;
 import utilities.Position;
 
 /**
- * This class manage the whole game world.
+ * This class manages the whole game world.
  */
 public class WorldImpl implements World {
 
     /**
-     *
+     * The lower bound in the world.
      */
     public static final int LOWER_BOUND = 1;
     /**
-     *
+     * The upper bound in the world.
      */
     public static final int UPPER_BOUND = FrameSizeUtils.NUM_TILES - 1;
     /**
-     *
+     * 
      */
     public static final int SCENE_UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
     /**
@@ -62,9 +62,9 @@ public class WorldImpl implements World {
     private final PlayerScore score;
 
     /**
-     * Constructor.
+     * Creates the world.
      *
-     * @param theme       : the theme of the sprites
+     * @param theme the theme of the sprite
      * @param gameContext the game context handler.
      */
     public WorldImpl(final Theme theme, final GameContext gameContext) {

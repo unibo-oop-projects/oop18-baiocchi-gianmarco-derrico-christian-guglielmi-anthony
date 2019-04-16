@@ -1,7 +1,7 @@
 package utilities;
 
 /**
- * This is a simple timer.
+ * This class manages a simple timer.
  */
 public class GameTimer {
 
@@ -13,7 +13,7 @@ public class GameTimer {
     private boolean stopped;
 
     /**
-     * Constructor.
+     * Creates a game timer.
      */
     public GameTimer() {
         this.initTime = 0;
@@ -24,7 +24,7 @@ public class GameTimer {
     }
 
     /**
-     * The timer start.
+     * Starts the timer.
      */
     public void start() {
         if (this.stopped) {
@@ -39,7 +39,7 @@ public class GameTimer {
     }
 
     /**
-     * The timer will be stopped.
+     * Stops the timer.
      */
     public void stop() {
         if (!this.stopped) {
@@ -51,6 +51,7 @@ public class GameTimer {
 
     /**
      * Gets the state of the timer.
+     * 
      * @return true if the timer is stopped, otherwise false
      */
     public boolean isStopped() {
@@ -58,7 +59,8 @@ public class GameTimer {
     }
 
     /**
-     * Getter for the elapsed time in milliseconds format.
+     * Gets the elapsed time in milliseconds format.
+     * 
      * @return elapsed milliseconds
      */
     public long getTimeMillis() {
@@ -66,7 +68,8 @@ public class GameTimer {
     }
 
     /**
-     * Getter for elapsed minutes. 
+     * Gets elapsed minutes. 
+     * 
      * @return elapsed minutes
      */
     public long getMinutes() {
@@ -77,7 +80,8 @@ public class GameTimer {
     }
 
     /**
-     * Getter for elapsed seconds.
+     * Gets for elapsed seconds.
+     * 
      * @return elapsed seconds
      */
     public long getSeconds() {

@@ -11,49 +11,56 @@ public interface WorldInitializer {
 
     /**
      * Initializes initial free tiles.
+     * 
      * @return free tiles
      */
     Set<Position> initializeFreeTiles();
 
     /**
      * Initializes all unbreakable blocks.
-     * @param freeTiles : tiles empty
+     * 
+     * @param freeTiles tiles empty
      * @return a set of unbreakable blocks
      */
     Set<Block> initializeUnbreakableBlocks(Set<Position> freeTiles);
 
     /**
      * Initializes all breakable blocks.
-     * @param freeTiles : tiles empty
+     * 
+     * @param freeTiles tiles empty
      * @return a set of breakable blocks
      */
     Set<Block> initializeBreakableBlocks(Set<Position> freeTiles);
 
     /**
      * Initializes the key.
-     * @param breakableBlocks : breakable blocks where to get the position
+     * 
+     * @param breakableBlocks breakable blocks where to get the position
      * @return the key
      */
     PickableObject initializeKey(Set<Block> breakableBlocks);
 
     /**
      * Initializes the door.
-     * @param breakableBlocks : brekable blocks where to ger the position
+     * 
+     * @param breakableBlocks breakable blocks where to get the position
      * @return the door
      */
     Door initializeDoor(Set<Block> breakableBlocks);
 
     /**
      * Initializes the player.
-     * @param world : where to add the player
+     * 
+     * @param world where to add the player
      * @return the player
      */
     Player initializePlayer(World world);
 
     /**
      * Initializes all enemies.
-     * @param freeTiles : tiles empty
-     * @param world : where to add the enemies
+     * 
+     * @param freeTiles tiles empty
+     * @param world where to add the enemies
      * @return a set of enemies
      */
     Set<DynamicObject> initializeEnemies(Set<Position> freeTiles, World world);

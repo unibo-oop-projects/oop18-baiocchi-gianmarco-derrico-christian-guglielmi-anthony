@@ -8,16 +8,17 @@ import graphics.StillObjectGraphicComponent;
 import utilities.Position;
 
 /**
- * This class contains all informations about a block.
+ * This class manages a block.
  */
 public class Block extends AbstractStillObject {
 
     private final GraphicsComponent graphicComponent;
     /**
-     * Constructor.
-     * @param breakable : the possibility to break the block
-     * @param position : block's position
-     * @param sprite : block's sprite
+     * Creates a block.
+     * 
+     * @param breakable the possibility to break the block
+     * @param position block's position
+     * @param sprite block's sprite
      */
     public Block(final Solidity breakable, final Position position, final Sprite sprite) {
         super(breakable, position);

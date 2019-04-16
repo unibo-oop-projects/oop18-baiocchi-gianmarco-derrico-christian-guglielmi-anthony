@@ -8,12 +8,12 @@ import graphics.SpriteSheet;
 import graphics.WorldGraphicComponentImpl;
 
 /**
- * Manages the info panel in running state.
+ * This class models a {@link GamePanelImpl}.
  */
 public class GameInfoRunningPanel extends GamePanelImpl {
 
     /**
-     * 
+     * Serial version.
      */
     private static final long serialVersionUID = 1L;
     private final JLabel timer;
@@ -34,7 +34,8 @@ public class GameInfoRunningPanel extends GamePanelImpl {
 
     /**
      * Sets the string of the timer.
-     * @param text : the string to set
+     * 
+     * @param text the string to set
      */
     public void setTimerText(final String text) {
         this.timer.setText(text);
@@ -42,7 +43,8 @@ public class GameInfoRunningPanel extends GamePanelImpl {
 
     /**
      * Sets the number of the points.
-     * @param points : the number to show
+     * 
+     * @param points the number to show
      */
     public void setPoints(final int points) {
         this.points.setText(points + " points");

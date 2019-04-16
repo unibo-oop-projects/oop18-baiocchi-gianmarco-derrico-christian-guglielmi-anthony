@@ -13,7 +13,7 @@ import model.World;
 import utilities.Position;
 
 /**
- * This class manage a factory for all kinds of GameObjects.
+ * This class models {@link GameObjectFactory}.
  */
 public class GameObjectFactoryImpl implements GameObjectFactory {
 
@@ -24,8 +24,9 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
 
 
     /**
-     * Constructor.
-     * @param theme : the theme of objects' sprite
+     * Creates a factory of game object.
+     * 
+     * @param theme the theme of objects' sprite
      */
     public GameObjectFactoryImpl(final Theme theme) {
         this.theme = theme;
