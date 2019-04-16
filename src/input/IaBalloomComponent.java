@@ -1,6 +1,5 @@
 package input;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -28,7 +27,7 @@ public class IaBalloomComponent extends AbstractInputComponent implements EnemyI
      */
     public IaBalloomComponent(final DynamicObject en, final double distance) {
         super(en);
-        this.directions = new ArrayList<Direction>(Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT));
+        this.directions = Arrays.asList(Direction.values());
         this.pixelToSeconds = (distance * SpriteSheet.SPRITE_SIZE_IN_GAME) * difficultyLvl;
         this.randomizer = new Random();
     }
