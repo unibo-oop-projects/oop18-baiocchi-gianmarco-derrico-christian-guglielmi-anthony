@@ -68,7 +68,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     public void stopLoop() {
         if (this.running) {
             this.running = false;
-            this.world.getRunningFrame().dispose();
+            this.world.getGraphicComponent().dispose();
             try {
                 this.thread.join();
             } catch (InterruptedException e) {
@@ -120,8 +120,8 @@ public class GameEngineImpl extends Thread implements GameEngine {
     @Override
     public void setUpdatable() {
         this.updatable = true;
-        this.world.getRunningFrame().setVisible(true);
-        this.world.getRunningFrame().setEnabled(true);
+        this.world.getGraphicComponent().setVisible(true);
+        this.world.getGraphicComponent().setEnabled(true);
         this.world.getGameTimer().start();
     }
 
@@ -131,7 +131,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     @Override
     public void unsetUpdatable() {
         this.updatable = false;
-        this.world.getRunningFrame().setEnabled(false);
+        this.world.getGraphicComponent().setEnabled(false);
         this.world.getGameTimer().stop();
     }
 

@@ -15,7 +15,7 @@ import game.utilities.Position;
 public interface GameObjectFactory {
 
     /**
-     * Creates the player.
+     * Creates a {@link Player}.
      * 
      * @param position player's position.
      * @param world the world where to add the player
@@ -24,7 +24,7 @@ public interface GameObjectFactory {
     Player createPlayer(Position position, World world);
 
     /**
-     * Creates a BalloomEnemy.
+     * Creates a {@link BalloomEnemy}.
      * 
      * @param position enemy's position
      * @param world the world where to add the balloom enemy
@@ -33,7 +33,7 @@ public interface GameObjectFactory {
     BalloomEnemy createBalloomEnemy(Position position, World world);
 
     /**
-     * Creates a GhostEnemy.
+     * Creates a {@link GhostEnemy}.
      * 
      * @param position enemy's position
      * @param world the world where to add the ghost enemy
@@ -42,7 +42,7 @@ public interface GameObjectFactory {
     GhostEnemy createGhostEnemy(Position position, World world);
 
     /**
-     * Creates a SmartEnemy.
+     * Creates a {@link SmartEnemy}.
      * 
      * @param position enemy's position
      * @param world the world where to add the smart enemy
@@ -51,7 +51,7 @@ public interface GameObjectFactory {
     SmartEnemy createSmartEnemy(Position position, World world);
 
     /**
-     * Creates an unbreakable block.
+     * Creates an unbreakable {@link Block}.
      * 
      * @param position block's position
      * @return a new unbreakable Block
@@ -59,7 +59,7 @@ public interface GameObjectFactory {
     Block createUnbreakableBlock(Position position);
 
     /**
-     * Creates a breakable block.
+     * Creates a breakable {@link Block}.
      * 
      * @param position block's position
      * @return a new breakable Block
@@ -67,7 +67,7 @@ public interface GameObjectFactory {
     Block createBreakableBlock(Position position);
 
     /**
-     * Creates a door.
+     * Creates a {@link Door}.
      * 
      * @param position door's position
      * @return a new Door
@@ -75,7 +75,7 @@ public interface GameObjectFactory {
     Door createDoor(Position position);
 
     /**
-     * Creates a key.
+     * Creates a {@link PickableObject} of type key.
      * 
      * @param position key's position
      * @return a new Key

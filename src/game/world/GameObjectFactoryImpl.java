@@ -19,7 +19,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
     private final Theme theme;
 
     /**
-     * Creates a factory of game object.
+     * Creates a {@code GameObjectFactoryImpl}.
      * 
      * @param theme the theme of objects' sprite
      */
