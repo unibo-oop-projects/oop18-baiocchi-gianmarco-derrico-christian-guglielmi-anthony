@@ -8,7 +8,7 @@ import javax.swing.JButton;
 import sounds.Sound;
 
 /**
- * Mouse listener to use in choose-theme menu.
+ * Mouse listener to add in buttons use in choose-theme menu window.
  */
 public class ThemeMouseListener extends AbstractMouseListener {
 
@@ -17,8 +17,9 @@ public class ThemeMouseListener extends AbstractMouseListener {
     private final ImageIcon selectionImage;
 
     /**
-     * Mouse listener constructor for buttons in choose-theme menu.
-     * @param sound to play in mouseEntered
+     * Creates {@code ThemeMouseListener}.
+     *
+     * @param sound to play when mouse is on button
      * @param button reference
      * @param image to show when mouse is on button
      */
@@ -26,11 +27,15 @@ public class ThemeMouseListener extends AbstractMouseListener {
         super(sound);
         this.button = button;
         this.selectionImage = image;
-        this.noSelectionImage = (ImageIcon) this.button.getIcon();
+        if (this.button.getIcon() instanceof ImageIcon) {
+            this.noSelectionImage = (ImageIcon) this.button.getIcon();
+        } else {
+            throw new ClassCastException();
+        }
     }
 
     /**
-     * It plays the sound and changes the image when mouse is over button.
+     * It plays the sound and changes the image when mouse is on the button.
      */
     @Override
     public void mouseEntered(final MouseEvent e) {
@@ -38,7 +43,7 @@ public class ThemeMouseListener extends AbstractMouseListener {
     }
 
     /**
-     * Reset the initial image when mouse isn't over button anymore.
+     * Resets the initial image when mouse isn't on the button anymore.
      */
     @Override
     public void mouseExited(final MouseEvent e) {
@@ -46,7 +51,7 @@ public class ThemeMouseListener extends AbstractMouseListener {
     }
 
     /**
-     * Reset the initial image when mouse click is released.
+     * Resets the initial image when mouse click is released.
      */
     @Override
     public void mouseReleased(final MouseEvent e) {
