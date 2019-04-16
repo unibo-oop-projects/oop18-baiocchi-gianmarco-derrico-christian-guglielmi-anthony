@@ -31,7 +31,8 @@ public class WorldCanvasImpl extends Canvas implements WorldCanvas {
     private final Sprite unbreakableBlock;
 
     /**
-     * Creates a world's graphic component.
+     * Creates a {@code WorldCanvasImpl} that draw on screen the world's objects.
+     * 
      * @param world the link to the world containers
      * @param theme the theme of the sprite
      */

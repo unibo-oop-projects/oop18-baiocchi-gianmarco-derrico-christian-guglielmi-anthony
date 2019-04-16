@@ -20,7 +20,7 @@ public class Door extends AbstractStillObject {
     private final Sound openDoorSound;
 
     /**
-     * Creates a door.
+     * Creates a {@code Door}.
      * 
      * @param position door's position
      * @param doorSprite door's sprite
@@ -50,6 +50,7 @@ public class Door extends AbstractStillObject {
 
     /**
      * Gets the field open.
+     * 
      * @return true if the door is open, otherwise false
      */
     public boolean isOpen() {

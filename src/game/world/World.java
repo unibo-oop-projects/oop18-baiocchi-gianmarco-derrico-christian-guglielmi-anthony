@@ -17,7 +17,7 @@ import game.theme.Theme;
 import game.utilities.GameTimer;
 import game.utilities.PlayerScore;
 import game.utilities.Position;
-import menu.frame.GameRunning;
+import menu.frame.WorldGraphicComponentImpl;
 
 /**
  * This interface declares the methods of a world.
@@ -102,7 +102,7 @@ public interface World {
      * 
      * @return the canvas of the world
      */
-    GameRunning getRunningFrame();
+    WorldGraphicComponentImpl getRunningFrame();
 
     /**
      * Gets the game context handler.
@@ -141,7 +141,7 @@ public interface World {
     void addFlames(Collection<Flame> flames);
 
     /**
-     * Remove a game object from the world.
+     * Removes a game object from the world.
      * 
      * @param object the object to remove
      * @param <X> object's type to remove

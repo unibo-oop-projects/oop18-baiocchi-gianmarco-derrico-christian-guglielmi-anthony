@@ -14,7 +14,7 @@ public class StillObjectGraphicComponent implements GraphicsComponent {
     private final GameObject object;
 
     /**
-     * Creates a still object's graphic component.
+     * Creates a {@code StillObjectGraphicComponent}.
      * 
      * @param sprite block's sprite
      * @param object reference

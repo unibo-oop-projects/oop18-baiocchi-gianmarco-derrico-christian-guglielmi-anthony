@@ -13,7 +13,7 @@ public class GameTimer {
     private boolean stopped;
 
     /**
-     * Creates a game timer.
+     * Creates a {@code GameTimer}.
      */
     public GameTimer() {
         this.initTime = 0;
