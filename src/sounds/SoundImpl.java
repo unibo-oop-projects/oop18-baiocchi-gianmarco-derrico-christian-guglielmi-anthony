@@ -19,7 +19,7 @@ public class SoundImpl implements Sound {
     /**
      * Creates {@code SoundImpl}.
      *
-     * @param path audio file
+     * @param path to load the audio file
      * @throws UnsupportedAudioFileException wrong audio file format
      * @throws IOException problem during input/output
      * @throws LineUnavailableException audio line can't be opened because it's unavailable
