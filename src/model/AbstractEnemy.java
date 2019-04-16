@@ -1,9 +1,13 @@
 package model;
 
+import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.util.stream.Collectors;
 
 import game.engine.GameEngineImpl;
+import game.theme.EnemySprites;
+import graphics.DynamicEntityGraphicsComponent;
+import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
 import input.IaBalloomComponent;
 import physics.DynamicPhysicsComponent;
@@ -15,9 +19,10 @@ import utilities.Position;
  */
 public abstract class AbstractEnemy extends AbstractEntity {
 
-    private static final int MILLISECONDS_BETWEEN_COMMAND = 2000;
+    private static final int MILLISECONDS_BETWEEN_COMMAND = 1500;
     private final DynamicPhysicsComponent phyEnemyComponent;
-    private final EnemyInputComponent iaInputComponent;
+    private final EnemyInputComponent inputComponent;
+    private final GraphicsComponent gfxEnemy;
     private static final int ENEMY_DELAY = GameEngineImpl.FPS / 5 + 1;
     private int enemyCollisionDelay;
     private long timer;
@@ -27,12 +32,14 @@ public abstract class AbstractEnemy extends AbstractEntity {
      * @param position {@link Position} of the enemy.
      * @param breakable {@link Solidity} of the enemy.
      * @param world {@link World} where enemy is placed on.
-     * @param distanceCovered distance covered by the enemy in a second.
+     * @param distance distance covered by the enemy in a second.
+     * @param sprites sprite to draw the Enemy.
      */
-    public AbstractEnemy(final Position position, final Solidity breakable, final World world, final double distanceCovered) {
+    public AbstractEnemy(final Position position, final Solidity breakable, final World world, final double distance, final EnemySprites sprites) {
         super(position, breakable, world);
         this.phyEnemyComponent = new DynamicPhysicsComponentImpl(this);
-        this.iaInputComponent = new IaBalloomComponent(this, distanceCovered);
+        this.inputComponent = new IaBalloomComponent(this, distance);
+        this.gfxEnemy = new DynamicEntityGraphicsComponent(this, sprites);
     }
 
     /**
@@ -62,12 +69,12 @@ public abstract class AbstractEnemy extends AbstractEntity {
     @Override
     public void processInput() {
         this.generateCommand();
-        this.iaInputComponent.processInput();
+        this.inputComponent.processInput();
     }
 
     private void generateCommand() {
         if (this.clockCommand()) {
-            this.iaInputComponent.generateCommand();
+            this.inputComponent.generateCommand();
         }
     }
 
@@ -89,6 +96,14 @@ public abstract class AbstractEnemy extends AbstractEntity {
             this.timer = 0;
         }
         return condition;
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void render(final Graphics2D g) {
+        this.gfxEnemy.render(g);
     }
 
     /**
