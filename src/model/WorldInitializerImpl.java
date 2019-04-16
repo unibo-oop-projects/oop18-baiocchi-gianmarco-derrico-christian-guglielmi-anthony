@@ -71,7 +71,7 @@ public class WorldInitializerImpl implements WorldInitializer {
                 .collect(Collectors.toSet());
         final Set<Block> breakableBlocks = positions.stream()
                 .map(i -> factory.createBreakableBlock(freeTiles.stream()
-                        .filter(p -> !this.getSafeZone().stream().filter(q -> q.compareTo(p)).findFirst().isPresent())
+                        .filter(p -> !this.getSafeZone().stream().filter(q -> q.equals(p)).findFirst().isPresent())
                         .collect(Collectors.toList()).get(i)))
                 .collect(Collectors.toSet());
         freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
@@ -128,7 +128,7 @@ public class WorldInitializerImpl implements WorldInitializer {
                                                  freeTiles.stream()
                                                           .filter(p ->
                                                                 !this.getSafeZone().stream()
-                                                                                   .filter(q -> q.compareTo(p))
+                                                                                   .filter(q -> q.equals(p))
                                                                                    .findFirst().isPresent())
                                                                .collect(Collectors.toList())
                                                                .get(i), world))
@@ -141,7 +141,7 @@ public class WorldInitializerImpl implements WorldInitializer {
                                                  freeTiles.stream()
                                                            .filter(p ->
                                                                !this.getSafeZone().stream()
-                                                                                  .filter(q -> q.compareTo(p))
+                                                                                  .filter(q -> q.equals(p))
                                                                                   .findFirst().isPresent())
                                                                .collect(Collectors.toList())
                                                                .get(i), world))
@@ -153,7 +153,7 @@ public class WorldInitializerImpl implements WorldInitializer {
                                                  freeTiles.stream()
                                                           .filter(p ->
                                                                !this.getSafeZone().stream()
-                                                                                  .filter(q -> q.compareTo(p))
+                                                                                  .filter(q -> q.equals(p))
                                                                                   .findFirst().isPresent())
                                                                .collect(Collectors.toList())
                                                                .get(i), world))

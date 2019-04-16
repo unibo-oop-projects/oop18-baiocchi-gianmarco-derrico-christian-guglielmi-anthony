@@ -9,22 +9,22 @@ import model.World;
 public interface GameEngine {
 
     /**
-     * Starts the Game Loop.
+     * Starts Game Engine.
      */
     void startLoop();
 
     /**
-     * Stops the Game Loop.
+     * Stops the Game Engine.
      */
     void stopLoop();
 
     /**
-     * Allows the loop to update the game.
+     * Allows the engine to update the game.
      */
     void setUpdatable();
 
     /**
-     * Forbids the loop to update the game.
+     * Forbids the engine to update the game.
      */
     void unsetUpdatable();
 

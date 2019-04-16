@@ -5,8 +5,7 @@ import menu.components.GameButtonImpl;
 /**
  * This class extends {@link GameButtonImpl}. It allows easy management
  * of the commons behaviors and settings of the Exit button in case of one or
- * multiple uses within its own program. For further information see
- * {@link JButton} super class.
+ * multiple uses within its own program.
  */
 public class ExitButton extends GameButtonImpl {
 

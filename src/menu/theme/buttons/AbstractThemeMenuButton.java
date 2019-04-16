@@ -22,8 +22,8 @@ public abstract class AbstractThemeMenuButton extends AbstractGameButton {
     private static final String FOLDER = "/ChooseThemeMenu";
 
     /**
-     * Constructor that sets the theme menu button with the image, size, mouselistener and
-     * actionlistener.
+     * Creates {@code AbstractThemeMenuButton} that sets the button with its
+     * image, size, {@link ThemeMouseListener} and actionListener.
      */
     public AbstractThemeMenuButton() {
         super();
@@ -33,6 +33,7 @@ public abstract class AbstractThemeMenuButton extends AbstractGameButton {
 
     /**
      * It adds a new mouseListener to the button.
+     *
      * @param select image is shown when mouse is over the button
      */
     public void loadMouseListener(final ImageIcon select) {
@@ -44,7 +45,8 @@ public abstract class AbstractThemeMenuButton extends AbstractGameButton {
     }
 
     /**
-     * Method that selects the theme to load in a new game.
+     * It selects the theme to load in a new game.
      */
     public abstract void chooseTheme();
+
 }

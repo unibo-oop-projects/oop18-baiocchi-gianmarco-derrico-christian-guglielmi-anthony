@@ -3,14 +3,15 @@ package input;
 import physics.Direction;
 
 /**
- * This interface models the IaInputComponent, that manages the Enemies' input.
+ * This interface models a generic InputComponent for .
  */
 public interface InputComponent {
 
     /**
      * Creates a new Command.
-     * @param direction : direction of the command.
-     * @param distance : distance that will be covered by the entity.
+     *
+     * @param direction of the command
+     * @param distance covered by the entity in a second
      */
     void createCommand(Direction direction, double distance);
 

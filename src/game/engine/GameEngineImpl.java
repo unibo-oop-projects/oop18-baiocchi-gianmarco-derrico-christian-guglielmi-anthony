@@ -17,8 +17,8 @@ public class GameEngineImpl extends Thread implements GameEngine {
     public static final int FPS = 60;
     private static final int SECOND = 1000;
     private static final int PERIOD = SECOND / FPS;
-    private volatile boolean running;
-    private volatile boolean updatable;
+    private boolean running;
+    private boolean updatable;
     private final GameContext context;
     private final Theme theme;
     private World world;
@@ -27,7 +27,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     /**
      * Builds game engine with reference to {@link World}.
      * @param theme world's theme
-     * @param context the game context handler
+     * @param context the game context handler {@link GameContext}
      */
     public GameEngineImpl(final Theme theme, final GameContext context) {
         super();
@@ -49,7 +49,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
      * {@inheritDoc}.
      */
     @Override
-    public synchronized void startLoop() {
+    public void startLoop() {
         if (!this.running) {
             this.running = true;
             this.world = new WorldImpl(this.theme, this.context);
@@ -63,7 +63,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
      * {@inheritDoc}.
      */
     @Override
-    public synchronized void stopLoop() {
+    public void stopLoop() {
         if (this.running) {
             this.running = false;
             this.world.getRunningFrame().dispose();
@@ -76,7 +76,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     }
 
     /**
-     * {@inheritDoc}
+     * {@inheritDoc}.
      */
     @Override
     public void run() {

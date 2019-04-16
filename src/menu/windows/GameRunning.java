@@ -5,14 +5,14 @@ import java.awt.Canvas;
 
 import graphics.WorldCanvas;
 import graphics.WorldCanvasImpl;
-import menu.components.AbstractGameFrame;
+import menu.components.GameFrameImpl;
 import menu.components.GameInfoRunningPanel;
 import model.World;
 
 /**
  * This class is the JFrame of running state.
  */
-public class GameRunning extends AbstractGameFrame {
+public class GameRunning extends GameFrameImpl {
 
     /**
      *

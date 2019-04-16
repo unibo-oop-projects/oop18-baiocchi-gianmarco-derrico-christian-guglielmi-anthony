@@ -50,24 +50,24 @@ public class TestWorld {
             final Optional<PickableObject> key = world.getKey();
             Assert.assertTrue(blockSet.stream()
                                       .filter(b -> b.isBreakable() == Solidity.BREAKABLE)
-                                      .filter(b -> b.getPosition().compareTo(key.get().getPosition()))
+                                      .filter(b -> b.getPosition().equals(key.get().getPosition()))
                                       .findAny().isPresent());
             Assert.assertFalse(blockSet.stream()
                                        .filter(b -> b.isBreakable() == Solidity.UNBREAKABLE)
-                                       .filter(b -> b.getPosition().compareTo(key.get().getPosition()))
+                                       .filter(b -> b.getPosition().equals(key.get().getPosition()))
                                        .findAny().isPresent());
             final Door door = world.getDoor();
             Assert.assertTrue(blockSet.stream()
                                       .filter(b -> b.isBreakable() == Solidity.BREAKABLE)
-                                      .filter(b -> b.getPosition().compareTo(door.getPosition()))
+                                      .filter(b -> b.getPosition().equals(door.getPosition()))
                                       .findAny().isPresent());
             Assert.assertFalse(blockSet.stream()
                                        .filter(b -> b.isBreakable() == Solidity.UNBREAKABLE)
-                                       .filter(b -> b.getPosition().compareTo(door.getPosition()))
+                                       .filter(b -> b.getPosition().equals(door.getPosition()))
                                        .findAny().isPresent());
             Assert.assertFalse(world.getFreePosition().stream()
                                                      .filter(p -> blockSet.stream()
-                                                                          .filter(b -> b.getPosition().compareTo(p))
+                                                                          .filter(b -> b.getPosition().equals(p))
                                                                           .findAny()
                                                                           .isPresent())
                                                      .findAny()
@@ -75,7 +75,7 @@ public class TestWorld {
             final Block block = blockList.remove(0);
             world.removeObject(block);
             Assert.assertTrue(world.getFreePosition().stream()
-                                                     .filter(p -> p.compareTo(block.getPosition()))
+                                                     .filter(p -> p.equals(block.getPosition()))
                                                      .findAny()
                                                      .isPresent());
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {

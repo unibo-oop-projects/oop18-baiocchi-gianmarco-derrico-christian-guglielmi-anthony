@@ -1,14 +1,15 @@
 package input;
 
 /**
- * This interface models a simply bot that controls the enemy behavior.
+ * This interface models a simply BOT that controls the enemy behavior.
  * It extends {@link InputComponent}.
  */
 public interface EnemyInputComponent extends InputComponent {
 
     /**
      * Gets the current difficulty level.
-     * @return current difficulty level.
+     *
+     * @return current difficulty level
      */
     int getDifficultyLevel();
 

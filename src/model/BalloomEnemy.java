@@ -6,7 +6,7 @@ import game.theme.EnemySprites;
 import graphics.DynamicEntityGraphicsComponent;
 import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
-import input.IaBalloomComponent;
+import input.RandomInputComponent;
 import utilities.Position;
 
 /**
@@ -28,7 +28,7 @@ public class BalloomEnemy extends AbstractEnemy {
      */
     public BalloomEnemy(final Position position, final Solidity breakable, final World world, final EnemySprites sprite) {
         super(position, breakable, world);
-        this.randomInputComponent = new IaBalloomComponent(this, BALLOM_TILE_PER_SECOND);
+        this.randomInputComponent = new RandomInputComponent(this, BALLOM_TILE_PER_SECOND);
         this.gfxBalloomComponent = new DynamicEntityGraphicsComponent(this, sprite);
     }
 

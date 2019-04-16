@@ -260,7 +260,7 @@ public class WorldImpl implements World {
         this.blocks.addAll(initializer.initializeUnbreakableBlocks(this.freeTiles));
         this.blocks.addAll(initializer.initializeBreakableBlocks(this.freeTiles));
         this.key = Optional.ofNullable(initializer.initializeKey(this.blocks.stream()
-                                                                       .filter(b -> b.isBreakable() 
+                                                                       .filter(b -> b.isBreakable()
                                                                                == Solidity.BREAKABLE)
                                                                        .collect(Collectors.toSet())));
         this.pickableObjects.add(this.key.get());
@@ -268,8 +268,8 @@ public class WorldImpl implements World {
                                                           .filter(b -> b.isBreakable()
                                                                   == Solidity.BREAKABLE)
                                                           .filter(b -> !this.pickableObjects.stream()
-                                                                                  .filter(o -> 
-                                                                                  o.getPosition().compareTo(b.getPosition()))
+                                                                                  .filter(o ->
+                                                                                  o.getPosition().equals(b.getPosition()))
                                                                                   .findAny()
                                                                                   .isPresent())
                                                           .collect(Collectors.toSet()));

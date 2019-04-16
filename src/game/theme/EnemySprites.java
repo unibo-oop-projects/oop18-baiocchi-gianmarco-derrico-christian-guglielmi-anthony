@@ -7,7 +7,7 @@ import graphics.Sprite;
 import graphics.SpriteSheet;
 
 /**
- * Class that stores any enemy sprite.
+ * This class stores any enemy {@link Sprite}.
  */
 public class EnemySprites extends AbstractEntitySprites {
 
@@ -20,9 +20,10 @@ public class EnemySprites extends AbstractEntitySprites {
     private static final int Y_LOCATION_STOP = 4;
 
     /**
-     * Constructor for any sprites initialization.
-     * @param sheet of sprites where to take any sprite
-     * @param coordinateY that indicates the starting Y position in spritesheet to take sprites enemy
+     * Creates {@code EnemySprites} container.
+     *
+     * @param sheet {@link SpriteSheet} where to take any sprite
+     * @param coordinateY that indicates the starting Y position in {@link SpriteSheet} to take enemy {@link Sprite}
      */
     public EnemySprites(final SpriteSheet sheet, final int coordinateY) {
         super();
@@ -44,4 +45,5 @@ public class EnemySprites extends AbstractEntitySprites {
     public int getMaxSizeSprites() {
         return SPRITES_TO_MOVE;
     }
+
 }

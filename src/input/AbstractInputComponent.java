@@ -8,8 +8,9 @@ import model.DynamicObject;
 import physics.Direction;
 
 /**
- * This is an Abstract Input Component's implementation.
- *  It summarizes the behavior of all Input Component, generating a new command and adding it to the command queue.
+ * This class models the {@link InputComponent} of {@link DynamicObject}.
+ * It manages the command queue, adding and removing command according to the
+ * supplied input and GameEngine work.
  */
 public abstract class AbstractInputComponent implements InputComponent {
 
@@ -19,8 +20,9 @@ public abstract class AbstractInputComponent implements InputComponent {
     private final DynamicObject entity;
 
     /**
-     * Builds a generic Input Component.
-     * @param entity : entity that receives the new generated command.
+     * Creates {@code AbstractInputComponent}.
+     *
+     * @param entity that receives the new generated command
      */
     public AbstractInputComponent(final DynamicObject entity) {
         this.entity = entity;
@@ -68,8 +70,9 @@ public abstract class AbstractInputComponent implements InputComponent {
     }
 
     /**
-     * Entity getter.
-     * @return the entity
+     * Gets the entity.
+     *
+     * @return {@link DynamicObject}
      */
     public DynamicObject getEntity() {
         return this.entity;

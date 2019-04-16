@@ -20,7 +20,7 @@ public class GameContext {
     private Optional<GameState> runningState;
 
     /**
-     * Creates a gameContex manager.
+     * Creates a {@code GameContext} manager.
      */
     public GameContext() {
         this.currentState = Optional.empty();

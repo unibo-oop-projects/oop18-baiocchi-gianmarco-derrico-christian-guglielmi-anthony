@@ -129,15 +129,15 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time, final Position previousPos) {
         double deltaX = (velocity.getFirst() / GameEngineImpl.FPS) * time;
         double deltaY = (velocity.getSecond() / GameEngineImpl.FPS) * time;
-        if (previousPos.getX() + deltaX >= WorldImpl.SCENE_UPPER_BOUND) {
-            deltaX = WorldImpl.SCENE_UPPER_BOUND - previousPos.getX();
-        } else if (previousPos.getX() + deltaX <= WorldImpl.SCENE_LOWER_BOUND) {
-            deltaX = WorldImpl.SCENE_LOWER_BOUND - previousPos.getX();
+        if (previousPos.getX() + deltaX >= WorldImpl.UPPER_BOUND_IN_PIXEL) {
+            deltaX = WorldImpl.UPPER_BOUND_IN_PIXEL - previousPos.getX();
+        } else if (previousPos.getX() + deltaX <= WorldImpl.LOWER_BOUND_IN_PIXEL) {
+            deltaX = WorldImpl.LOWER_BOUND_IN_PIXEL - previousPos.getX();
         }
-        if (previousPos.getY() + deltaY >= WorldImpl.SCENE_UPPER_BOUND) {
-            deltaY = WorldImpl.SCENE_UPPER_BOUND - previousPos.getY();
-        } else if (previousPos.getY() + deltaY <= WorldImpl.SCENE_LOWER_BOUND) {
-            deltaY = WorldImpl.SCENE_LOWER_BOUND - previousPos.getY();
+        if (previousPos.getY() + deltaY >= WorldImpl.UPPER_BOUND_IN_PIXEL) {
+            deltaY = WorldImpl.UPPER_BOUND_IN_PIXEL - previousPos.getY();
+        } else if (previousPos.getY() + deltaY <= WorldImpl.LOWER_BOUND_IN_PIXEL) {
+            deltaY = WorldImpl.LOWER_BOUND_IN_PIXEL - previousPos.getY();
         }
         return new Pair<>(deltaX, deltaY);
     }
