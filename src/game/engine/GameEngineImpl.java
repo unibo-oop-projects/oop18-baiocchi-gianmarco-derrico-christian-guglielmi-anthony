@@ -1,5 +1,7 @@
 package game.engine;
 
+import javax.swing.SwingUtilities;
+
 import game.state.GameContext;
 import game.theme.Theme;
 import game.world.World;
@@ -107,7 +109,9 @@ public class GameEngineImpl extends Thread implements GameEngine {
     }
 
     private void render() {
-        this.world.render();
+        SwingUtilities.invokeLater(() -> {
+            this.world.render();
+        });
     }
 
     /**
