@@ -19,7 +19,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
 
     private final Theme theme;
     private static final double BALLOM_TILE_PER_SECOND = 2;
-    private static final double GHOST_TILE_PER_SECOND = 1.3;
+    private static final double GHOST_TILE_PER_SECOND = 1;
     private static final double SMART_TILE_PER_SECOND = 1.5;
 
 
@@ -44,7 +44,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public BalloomEnemy createBalloomEnemy(final Position position, final World world) {
-        return new BalloomEnemy(new Position(position), Solidity.BREAKABLE, this.theme.getSprites().getEnemySprite(), world, BALLOM_TILE_PER_SECOND);
+        return new BalloomEnemy(new Position(position), Solidity.BREAKABLE, world, BALLOM_TILE_PER_SECOND, this.theme.getSprites().getEnemySprite());
     }
 
     /**
@@ -52,7 +52,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public GhostEnemy createGhostEnemy(final Position position, final World world) {
-        return new GhostEnemy(new Position(position), Solidity.BREAKABLE, this.theme.getSprites().getGhost(), world, GHOST_TILE_PER_SECOND);
+        return new GhostEnemy(new Position(position), Solidity.BREAKABLE, world, GHOST_TILE_PER_SECOND, this.theme.getSprites().getGhost());
     }
 
     /**
@@ -60,7 +60,7 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      */
     @Override
     public SmartEnemy createSmartEnemy(final Position position, final World world) {
-        return new SmartEnemy(new Position(position), Solidity.BREAKABLE, this.theme.getSprites().getSmartEnemy(), world, SMART_TILE_PER_SECOND);
+        return new SmartEnemy(new Position(position), Solidity.BREAKABLE, world, SMART_TILE_PER_SECOND, this.theme.getSprites().getSmartEnemy());
     }
 
     /**

@@ -18,16 +18,16 @@ public class GhostEnemy extends AbstractEnemy {
     private final GraphicsComponent gfxEnemyComponent;
 
     /**
-    * Creates Balloom enemy.
-    * @param position : balloom enemy initial position.
-    * @param breakable : says if balloom is breakable or not.
-    * @param sprites : all Balloom Enemy Sprites.
-    * @param world : {@link World} that contains {@code BalloomEnemy}.
-    * @param distance distance covered by the enemy.
+    * Creates {@code GhostEnemy}.
+    * @param position : {@code GhostEnemy} {@link Position}.
+    * @param breakable : says if {@code GhostEnemy} is breakable or not.
+    * @param world : {@link World} that contains {@code GhostEnemy}.
+    * @param distance distance covered by {@code GhostEnemy} in a second.
+    * @param sprite sprite to draw {@code GhostEnemy}.
     */
-    public GhostEnemy(final Position position, final Solidity breakable, final EnemySprites sprites, final World world, final double distance) {
-        super(position, breakable, world, distance);
-        this.gfxEnemyComponent = new GhostGraphicComponent(this, sprites);
+    public GhostEnemy(final Position position, final Solidity breakable, final World world, final double distance, final EnemySprites sprite) {
+        super(position, breakable, world, distance, sprite);
+        this.gfxEnemyComponent = new GhostGraphicComponent(this, sprite);
     }
 
     /**
