@@ -16,14 +16,13 @@ import game.utilities.Position;
 
 /**
  * This is an implementation of {@link Graph}.
- *
  */
 public class GraphImpl implements Graph {
 
     private final Map<Vertex, HashMap<Vertex, Direction>> graph;
 
     /**
-     * Builds GraphImpl.
+     * Builds {@code GraphImpl}.
      */
     public GraphImpl() {
         this.graph = new LinkedHashMap<>();
@@ -150,6 +149,9 @@ public class GraphImpl implements Graph {
             return this.position;
         }
 
+        /*
+         * @see java.lang.Object#hashCode()
+         */
         @Override
         public int hashCode() {
             final int prime = 31;
@@ -158,6 +160,9 @@ public class GraphImpl implements Graph {
             return result;
         }
 
+        /*
+         * @see java.lang.Object#equals()
+         */
         @Override
         public boolean equals(final Object obj) {
             Optional<Vertex> posOpt = Optional.empty();
@@ -165,6 +170,14 @@ public class GraphImpl implements Graph {
                 posOpt = Optional.of((Vertex) obj);
             }
             return (posOpt.isPresent()) ? this.getPosition().equals(posOpt.get().getPosition()) : false;
+        }
+
+        /*
+         * @see java.lang.Object#toString()
+         */
+        @Override
+        public String toString() {
+            return this.position.toString();
         }
 
         private List<Direction> getPath() {
@@ -179,9 +192,5 @@ public class GraphImpl implements Graph {
             return directionPath;
         }
 
-        @Override
-        public String toString() {
-            return this.position.toString();
-        }
     }
 }

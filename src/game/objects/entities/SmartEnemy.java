@@ -12,7 +12,8 @@ import game.utilities.Position;
 import game.world.World;
 
 /**
- * This class realizes the smartest enemy of the game, it follows the {@link Player}, if there's a path between them.
+ * This class models the SmartEnemy.
+ * It follows the {@link Player}, if there's a path between them.
  */
 public class SmartEnemy extends AbstractEnemy {
 
@@ -21,11 +22,12 @@ public class SmartEnemy extends AbstractEnemy {
     private final GraphicsComponent gfxBalloomComponent;
 
     /**
-     * Builds {@code SmartEnemy}.
-     * @param position : enemy's {@link Position}.
-     * @param breakable : indicates that this enemy can be killed by {@link Bomb}.
-     * @param world : {@link World} that contains {@code SmartEnemy}.
-     * @param sprite sprite to draw {@code SmartEnemy}.
+     * Creates {@code SmartEnemy}.
+     *
+     * @param position {@link Position} of Smart Enemy
+     * @param breakable {@link Solidity} of Smart Enemy
+     * @param world that contains Smart Enemy
+     * @param sprite to draw Smart Enemy
      */
     public SmartEnemy(final Position position, final Solidity breakable, final World world, final EnemySprites sprite) {
         super(position, breakable, world);

@@ -29,7 +29,7 @@ public class GameMenuPause extends GameFrameImpl {
     private static final int DISTANCE_BUTTON = 40;
     private static final float OPACITY = 0.7f;
 
-    /**
+     /**
      * Creates {@code GameMenuPause}
      *
      *  @param pauseState
