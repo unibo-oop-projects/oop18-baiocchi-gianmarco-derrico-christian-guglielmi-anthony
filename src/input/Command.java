@@ -1,7 +1,7 @@
 package input;
 
 /**
- * This interface models a command, that has to be executed by an entity.
+ * This functional interface models a command.
  */
 public interface Command {
 

@@ -6,7 +6,7 @@ import game.theme.EnemySprites;
 import graphics.GhostGraphicComponent;
 import graphics.GraphicsComponent;
 import input.EnemyInputComponent;
-import input.IaBalloomComponent;
+import input.RandomInputComponent;
 import utilities.Position;
 
 /**
@@ -32,7 +32,7 @@ public class GhostEnemy extends AbstractEnemy {
     public GhostEnemy(final Position position, final Solidity breakable, final World world, final EnemySprites sprite) {
         super(position, breakable, world);
         this.gfxEnemyComponent = new GhostGraphicComponent(this, sprite);
-        this.randomInputComponent = new IaBalloomComponent(this, GHOST_TILE_PER_SECOND);
+        this.randomInputComponent = new RandomInputComponent(this, GHOST_TILE_PER_SECOND);
     }
 
     /**
