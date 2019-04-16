@@ -20,7 +20,8 @@ public abstract class AbstractEnemy extends AbstractEntity {
     private long timer;
 
     /**
-     * Builds an entity.
+     * Creates an entity.
+     *
      * @param position {@link Position} of the enemy.
      * @param breakable {@link Solidity} of the enemy.
      * @param world {@link World} where enemy is placed on.
@@ -62,19 +63,13 @@ public abstract class AbstractEnemy extends AbstractEntity {
     /**
      * Checks if it's time for a new Command.
      *
-     * @return true if timer is clocked, otherwise false
+     * @return true if timer is clocked and enemy is in the center of a tile, otherwise false
      */
     protected final boolean clockCommand() {
         return (this.enemyTimerClock(this.timer) && this.isInTileCenter());
     }
 
-    /**
-     * Checks if it's time for a new Command.
-     *
-     * @param time controlled time-lapse.
-     * @return true if timer is clocked out, otherwise false
-     */
-    protected final boolean enemyTimerClock(final long time) {
+    private boolean enemyTimerClock(final long time) {
         final boolean condition = time >= MILLISECONDS_BETWEEN_COMMAND;
         if (condition) {
             this.timer = 0;
