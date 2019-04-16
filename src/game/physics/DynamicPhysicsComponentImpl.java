@@ -14,7 +14,7 @@ import game.utilities.VelocityImpl;
 import game.world.WorldImpl;
 
 /**
- * Class to manage any dynamic entity physics.
+ * Class to manage any {@link DynamicObject} physics.
  */
 public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implements DynamicPhysicsComponent {
 
@@ -27,8 +27,9 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     private boolean isOnBomb;
 
     /**
-     * Constructor.
-     * @param entity : to manage its physics
+     * Creates {@code DynamicPhysicsComponentImpl}.
+     *
+     * @param entity to manage its physics
      */
     public DynamicPhysicsComponentImpl(final DynamicObject entity) {
         super(entity);
@@ -109,6 +110,22 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     }
 
     /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public void checkBombCollisions() {
+        if (this.entity.getWorld().getBombs().stream()
+                                             .map(m -> m.getPosition())
+                                             .anyMatch(p -> p.equals(this.entity.getPosition()))) {
+            this.isOnBomb = true;
+        }
+        if (!this.isOnBomb) {
+            this.checksCollisions(this.entity.getWorld().getBombs().stream().collect(Collectors.toSet()));
+        }
+        this.checkReleaseBomb();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -146,22 +163,6 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
         if (this.entity.getWorld().getBombs().stream().filter(a -> this.checkGenericCollision(a)).count() == 0) {
             this.isOnBomb = false;
         }
-    }
-
-    /**
-     * {@inheritDoc}.
-     */
-    @Override
-    public void checkBombCollisions() {
-        if (this.entity.getWorld().getBombs().stream()
-                                             .map(m -> m.getPosition())
-                                             .anyMatch(p -> p.equals(this.entity.getPosition()))) {
-            this.isOnBomb = true;
-        }
-        if (!this.isOnBomb) {
-            this.checksCollisions(this.entity.getWorld().getBombs().stream().collect(Collectors.toSet()));
-        }
-        this.checkReleaseBomb();
     }
 
 }
