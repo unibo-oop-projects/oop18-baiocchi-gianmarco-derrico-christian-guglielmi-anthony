@@ -10,8 +10,10 @@ import model.Block;
 public interface GameMap {
 
     /**
-     * Gets the block map layout.
-     * @return map still blocks layout generated casually between three types.
+     * Gets a set of blocks that represents the game map.
+     *
+     * @return map still {@link block} layout generated casually
      */
     Set<Block> getMapLayout();
+
 }

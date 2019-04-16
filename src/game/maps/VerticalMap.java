@@ -9,7 +9,7 @@ import utilities.FrameSizeUtils;
 import utilities.Position;
 
 /**
- * It represents a map where blocks are placed vertically.
+ * It represents a {@link GameMap} where blocks are placed vertically.
  */
 public class VerticalMap extends AbstractGameMap {
 
@@ -17,10 +17,11 @@ public class VerticalMap extends AbstractGameMap {
     private static final int NUM_TILES = FrameSizeUtils.NUM_TILES;
 
     /**
-     * Builds a map composed by blocks with same distance between them and
+     * Creates an {@code VerticalMap} composed by blocks with same distance between them and
      * disposed vertically.
-     * @param freePositions to place the blocks
-     * @param factory to create blocks
+     *
+     * @param freePositions where to place the blocks
+     * @param factory {@link GameObjectFactory} to create blocks
      */
     public VerticalMap(final Set<Position> freePositions, final GameObjectFactory factory) {
         super();
@@ -31,4 +32,5 @@ public class VerticalMap extends AbstractGameMap {
                                                 .map(a -> factory.createUnbreakableBlock(a))
                                                 .collect(Collectors.toSet()));
     }
+
 }
