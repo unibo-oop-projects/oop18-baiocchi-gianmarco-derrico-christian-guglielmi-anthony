@@ -14,8 +14,8 @@ public class GameEngineImpl extends Thread implements GameEngine {
     public static final int FPS = 60;
     private static final int SECOND = 1000;
     private static final int PERIOD = SECOND / FPS;
-    private volatile boolean running;
-    private volatile boolean updatable;
+    private boolean running;
+    private boolean updatable;
     private final World world;
     private Thread thread;
 
@@ -35,7 +35,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
      * {@inheritDoc}.
      */
     @Override
-    public synchronized void startLoop() {
+    public void startLoop() {
         if (!this.running) {
             this.running = true;
             this.world.getGameTimer().start();
@@ -48,7 +48,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
      * {@inheritDoc}.
      */
     @Override
-    public synchronized void stopLoop() {
+    public void stopLoop() {
         if (this.running) {
             this.running = false;
             try {
