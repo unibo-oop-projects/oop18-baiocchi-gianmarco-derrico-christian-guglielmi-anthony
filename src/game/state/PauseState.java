@@ -1,6 +1,7 @@
 package game.state;
 
-import menu.components.GameFrameImpl;
+import javax.swing.JFrame;
+
 import menu.windows.GameMenuPause;
 
 /**
@@ -8,15 +9,20 @@ import menu.windows.GameMenuPause;
  */
 public class PauseState implements GameState {
 
-    private final GameFrameImpl gameMenuPause;
+    private final JFrame gameMenuPause;
     private final RunningState running;
 
     /**
-     * Builds PauseState.
+     * Creates {@code PauseState}.
+     *
      * @param running previous running state.
      */
     public PauseState(final GameState running) {
-        this.running = (RunningState) running;
+        if (running instanceof RunningState) {
+            this.running = (RunningState) running;
+        } else {
+            throw new ClassCastException();
+        }
         this.gameMenuPause = new GameMenuPause(this, this.running.getFrameSize());
     }
 
