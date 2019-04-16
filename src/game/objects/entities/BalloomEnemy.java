@@ -7,8 +7,6 @@ import game.graphics.GraphicsComponent;
 import game.input.EnemyInputComponent;
 import game.input.RandomInputComponent;
 import game.object.Solidity;
-import game.objects.blocks.Block;
-import game.objects.blocks.Bomb;
 import game.theme.EnemySprites;
 import game.utilities.Position;
 import game.world.World;
