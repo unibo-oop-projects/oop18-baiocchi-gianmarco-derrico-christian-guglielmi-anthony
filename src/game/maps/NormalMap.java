@@ -8,7 +8,7 @@ import graphics.SpriteSheet;
 import utilities.Position;
 
 /**
- * It represents a normal map layout where blocks are evenly distributed.
+ * It represents a normal {@link GameMap} layout where blocks are evenly distributed.
  */
 public class NormalMap extends AbstractGameMap {
 
