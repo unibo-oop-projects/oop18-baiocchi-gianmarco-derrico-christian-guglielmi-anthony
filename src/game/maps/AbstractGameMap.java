@@ -6,14 +6,14 @@ import java.util.Set;
 import model.Block;
 
 /**
- * Class to group the mutual elements of any game map.
+ * Class to group the mutual elements of any {@link GameMap}.
  */
 public abstract class AbstractGameMap implements GameMap {
 
     private final Set<Block> layout;
 
     /**
-     * It initializes the still blocks layout.
+     * Creates an {@code AbstractGameMap}.
      */
     public AbstractGameMap() {
         this.layout = new HashSet<>();
@@ -26,4 +26,5 @@ public abstract class AbstractGameMap implements GameMap {
     public Set<Block> getMapLayout() {
         return this.layout;
     }
+
 }
