@@ -97,9 +97,9 @@ public class WorldInitializerImpl implements WorldInitializer {
     public Door initializeDoor(final Set<Block> breakableBlocks) {
         final Random r = new Random();
         return this.factory.createDoor(breakableBlocks.stream()
-                                                           .map(b -> b.getPosition())
-                                                           .collect(Collectors.toList())
-                                                           .get(r.nextInt(breakableBlocks.size())));
+                                                      .map(b -> b.getPosition())
+                                                      .collect(Collectors.toList())
+                                                      .get(r.nextInt(breakableBlocks.size())));
     }
 
     /**

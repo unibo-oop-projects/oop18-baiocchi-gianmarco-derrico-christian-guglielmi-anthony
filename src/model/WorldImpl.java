@@ -1,6 +1,5 @@
 package model;
 
-import java.awt.Canvas;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -13,12 +12,11 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.stream.Collectors;
 
-import javax.swing.JPanel;
 
 import game.state.GameContext;
 import game.theme.Theme;
 import graphics.SpriteSheet;
-import graphics.WorldGraphicComponentImpl;
+import menu.windows.GameRunning;
 import utilities.FrameSizeUtils;
 import utilities.GameTimer;
 import utilities.Position;
@@ -37,13 +35,13 @@ public class WorldImpl implements World {
      */
     public static final int UPPER_BOUND = FrameSizeUtils.NUM_TILES - 1;
     /**
-     * 
+     * The upper bound in pixel.
      */
-    public static final int SCENE_UPPER_BOUND = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+    public static final int UPPER_BOUND_IN_PIXEL = FrameSizeUtils.getEdgeLength() - (2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
     /**
-     *
+     * The lower bound in pixel.
      */
-    public static final int SCENE_LOWER_BOUND = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
+    public static final int LOWER_BOUND_IN_PIXEL = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int N_BOMBS = 5;
     private static final int ENEMY_SCORE = 10;
     private final Theme theme;
@@ -56,7 +54,7 @@ public class WorldImpl implements World {
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
     private Player player;
-    private final WorldGraphicComponentImpl graphicComponent;
+    private final GameRunning graphicComponent;
     private final GameContext gameContext;
     private final GameTimer timer;
     private final PlayerScore score;
@@ -77,7 +75,7 @@ public class WorldImpl implements World {
         this.flames = new LinkedBlockingQueue<>();
         this.pickableObjects = new HashSet<>();
         this.createLevel();
-        this.graphicComponent = new WorldGraphicComponentImpl(this, this.theme);
+        this.graphicComponent = new GameRunning(this);
         this.timer = new GameTimer();
         this.score = new PlayerScoreImpl();
     }
@@ -158,17 +156,10 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public Canvas getCanvas() {
+    public GameRunning getRunningFrame() {
         return this.graphicComponent;
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public JPanel getInfoPanel() {
-        return this.graphicComponent.getInfoPanel();
-    }
     /**
      * @return the gameContext
      */

@@ -1,6 +1,9 @@
 package game.engine;
 
+import game.state.GameContext;
+import game.theme.Theme;
 import model.World;
+import model.WorldImpl;
 
 /**
  * This realizes the Game Loop, implementing {@link GameEngine}.
@@ -16,18 +19,30 @@ public class GameEngineImpl extends Thread implements GameEngine {
     private static final int PERIOD = SECOND / FPS;
     private volatile boolean running;
     private volatile boolean updatable;
-    private final World world;
+    private final GameContext context;
+    private final Theme theme;
+    private World world;
     private Thread thread;
 
     /**
      * Builds game engine with reference to {@link World}.
-     * @param world : scene that contains environments and game objects.
+     * @param theme world's theme
+     * @param context the game context handler
      */
-    public GameEngineImpl(final World world) {
+    public GameEngineImpl(final Theme theme, final GameContext context) {
         super();
-        this.world = world;
+        this.context = context;
+        this.theme = theme;
         this.running = false;
         this.updatable = true;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public World getWorld() {
+        return this.world;
     }
 
     /**
@@ -37,6 +52,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     public synchronized void startLoop() {
         if (!this.running) {
             this.running = true;
+            this.world = new WorldImpl(this.theme, this.context);
             this.world.getGameTimer().start();
             this.thread = new Thread(this, "loop");
             this.thread.start();
@@ -50,6 +66,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     public synchronized void stopLoop() {
         if (this.running) {
             this.running = false;
+            this.world.getRunningFrame().dispose();
             try {
                 this.thread.join();
             } catch (InterruptedException e) {
@@ -99,6 +116,8 @@ public class GameEngineImpl extends Thread implements GameEngine {
     @Override
     public void setUpdatable() {
         this.updatable = true;
+        this.world.getRunningFrame().setVisible(true);
+        this.world.getRunningFrame().setEnabled(true);
         this.world.getGameTimer().start();
     }
 
@@ -108,6 +127,7 @@ public class GameEngineImpl extends Thread implements GameEngine {
     @Override
     public void unsetUpdatable() {
         this.updatable = false;
+        this.world.getRunningFrame().setEnabled(false);
         this.world.getGameTimer().stop();
     }
 

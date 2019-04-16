@@ -1,15 +1,13 @@
 package model;
 
-import java.awt.Canvas;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import javax.swing.JPanel;
-
 import game.state.GameContext;
 import game.theme.Theme;
+import menu.windows.GameRunning;
 import utilities.GameTimer;
 import utilities.Position;
 
@@ -96,14 +94,7 @@ public interface World {
      * 
      * @return the canvas of the world
      */
-    Canvas getCanvas();
-
-    /**
-     * Gets the info panel.
-     * 
-     * @return a panel of informations
-     */
-    JPanel getInfoPanel();
+    GameRunning getRunningFrame();
 
     /**
      * Gets the game context handler.

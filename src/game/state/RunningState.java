@@ -10,9 +10,6 @@ import game.engine.GameEngine;
 import game.engine.GameEngineImpl;
 import game.theme.Theme;
 import game.theme.ThemeImpl;
-import menu.windows.GameRunning;
-import model.World;
-import model.WorldImpl;
 
 /**
  * This class manages the running state of the game.
@@ -21,20 +18,17 @@ import model.WorldImpl;
 public class RunningState implements GameState {
 
     private Theme theme;
-    private final GameRunning gameRunning;
     private final GameEngine controller;
 
     /**
      * Creates a running state.
      * 
-     * @param gameContext the game context handler.
+     * @param gameContext the game context handler
      * @param folder the directory where there is the theme
      */
     public RunningState(final GameContext gameContext, final String folder) {
         this.theme = loadTheme(folder);
-        final World world = new WorldImpl(this.theme, gameContext);
-        this.gameRunning = new GameRunning(world.getCanvas(), world.getInfoPanel());
-        controller = new GameEngineImpl(world);
+        this.controller = new GameEngineImpl(this.theme, gameContext);
         this.controller.startLoop();
     }
 
@@ -44,8 +38,6 @@ public class RunningState implements GameState {
     @Override
     public void runState() {
         this.controller.setUpdatable();
-        this.gameRunning.setVisible(true);
-        this.gameRunning.setEnabled(true);
     }
 
     /**
@@ -54,26 +46,24 @@ public class RunningState implements GameState {
     @Override
     public void closeFrameState() {
         this.theme.getSounds().getMusicSound().stop();
-        this.gameRunning.setEnabled(false);
         this.controller.unsetUpdatable();
     }
 
     /**
-     * It stops the game cycle.
+     * Stops the game cycle.
      */
     protected void stopLoop() {
         this.theme.getSounds().getMusicSound().stop();
-        this.gameRunning.dispose();
         this.controller.stopLoop();
     }
 
     /**
-     * Getter to game running frame size.
+     * Gets game running frame size.
      * 
      * @return the {@link GameRunning} framesize.
      */
     protected Dimension getFrameSize() {
-        return this.gameRunning.getSize();
+        return this.controller.getWorld().getRunningFrame().getSize();
     }
 
     private Theme loadTheme(final String folder) {

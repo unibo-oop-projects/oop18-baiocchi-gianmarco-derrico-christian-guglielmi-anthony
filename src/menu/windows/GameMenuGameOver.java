@@ -4,11 +4,7 @@ import java.awt.Image;
 import java.net.URL;
 
 import game.state.GameContext;
-import menu.buttons.ExitButton;
-import menu.buttons.MainMenuButton;
 import menu.components.GameImgIcon;
-import menu.components.GameLabelImpl;
-import menu.components.GamePanelImpl;
 
 /**
  * This is the game over menu where you can choose two different choices: main

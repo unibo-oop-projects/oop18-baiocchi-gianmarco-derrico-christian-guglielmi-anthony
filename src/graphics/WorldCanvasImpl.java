@@ -8,19 +8,17 @@ import java.awt.image.BufferStrategy;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import javax.swing.JPanel;
 
 import game.theme.Theme;
 import input.KeyInput;
-import menu.components.GameInfoRunningPanel;
 import model.World;
 import utilities.FrameSizeUtils;
 import utilities.Position;
 
 /**
- * This class manages {@link WorldGraphicComponent}.
+ * This class models {@link WorldCanvas}.
  */
-public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicComponent {
+public class WorldCanvasImpl extends Canvas implements WorldCanvas {
 
     /**
      * Canvas height and width.
@@ -28,7 +26,6 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
     public static final int CANVAS_SIZE = FrameSizeUtils.NUM_TILES * SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final long serialVersionUID = 1L;
     private final World world;
-    private final GameInfoRunningPanel infoPanel;
     private final Sprite grassSprite;
     private final Sprite unbreakableBlock;
 
@@ -37,10 +34,9 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
      * @param world the link to the world containers
      * @param theme the theme of the sprite
      */
-    public WorldGraphicComponentImpl(final World world, final Theme theme) {
+    public WorldCanvasImpl(final World world, final Theme theme) {
         super();
         this.world = world;
-        this.infoPanel = new GameInfoRunningPanel();
         this.grassSprite = theme.getSprites().getFloorSprite();
         this.unbreakableBlock = theme.getSprites().getWallSprite();
         super.setPreferredSize(new Dimension(CANVAS_SIZE, CANVAS_SIZE));
@@ -61,20 +57,8 @@ public class WorldGraphicComponentImpl extends Canvas implements WorldGraphicCom
         this.renderGrass(g);
         this.renderPerimeterBlocks(g);
         this.renderAllObjects(g);
-        this.infoPanel.setTimerText(this.world.getGameTimer().toString());
-        this.infoPanel.setPoints(this.world.getPlayerScore().getScore());
-        if (!this.world.getKey().isPresent()) {
-            this.infoPanel.setKeyTook();
-        }
         g.dispose();
         bs.show();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public JPanel getInfoPanel() {
-        return this.infoPanel;
     }
 
     private void renderAllObjects(final Graphics2D g) {
