@@ -14,6 +14,11 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import game.graphics.SpriteSheet;
+import game.maps.GameMap;
+import game.maps.HorizontalMap;
+import game.maps.MapGeneratorImpl;
+import game.maps.NormalMap;
+import game.maps.VerticalMap;
 import game.object.Solidity;
 import game.objects.blocks.Block;
 import game.objects.blocks.Bomb;
@@ -25,6 +30,7 @@ import game.theme.Theme;
 import game.theme.ThemeImpl;
 import game.utilities.GameTimer;
 import game.utilities.Position;
+import game.world.GameObjectFactoryImpl;
 import game.world.World;
 import game.world.WorldImpl;
 import game.world.WorldInitializer;
@@ -184,6 +190,30 @@ public class TestWorld {
         world.removeObject(bomb);
         Assert.assertTrue(world.getBombs().isEmpty());
         world.addBomb(bomb);
+    }
+
+    /**
+     * Tests the random map generator.
+     * 
+     * @throws UnsupportedAudioFileException 
+     * @throws IOException 
+     * @throws LineUnavailableException 
+     */
+    @Test
+    public void testRandomMap() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
+        final Theme theme = new ThemeImpl("/SonicTheme");
+        final GameMap map = new MapGeneratorImpl(new GameObjectFactoryImpl(theme)).getMapType();
+        final Set<Position> positionsBlock = map.getMapLayout().stream().map(b -> b.getPosition())
+                                                                        .collect(Collectors.toSet());
+        if (positionsBlock.contains(new Position(3 * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                 2 * SpriteSheet.SPRITE_SIZE_IN_GAME))) {
+            Assert.assertTrue(map.getClass().equals(VerticalMap.class));
+        } else if (positionsBlock.contains(new Position(2 * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                        3 * SpriteSheet.SPRITE_SIZE_IN_GAME))) {
+            Assert.assertTrue(map.getClass().equals(HorizontalMap.class));
+        } else {
+            Assert.assertTrue(map.getClass().equals(NormalMap.class));
+        }
     }
 
 }

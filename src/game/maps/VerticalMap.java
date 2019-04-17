@@ -30,7 +30,7 @@ public class VerticalMap extends AbstractGameMap {
      * {@inheritDoc}
      */
     @Override
-    protected void initializeMap(final GameObjectFactory factory) {
+    protected void initializeMapLayout(final GameObjectFactory factory) {
         super.getMapLayout().addAll(super.getFreePositions().stream()
                             .filter(p -> (p.getX() / SPRITE_SIZE) >= EVEN_INDEX
                                           && (p.getX() / SPRITE_SIZE) < NUM_TILES - EVEN_INDEX
