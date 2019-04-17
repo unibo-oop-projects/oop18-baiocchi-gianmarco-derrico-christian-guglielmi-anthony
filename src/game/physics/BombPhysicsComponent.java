@@ -16,55 +16,58 @@ import game.utilities.Position;
 import game.world.World;
 
 /**
- *
- *
+ * Class to manage {@link BombPhysicsComponent}.
  */
 public class BombPhysicsComponent extends AbstractPhysicsComponent {
 
     private final BlockingQueue<Flame> flames;
     private final double xPosition;
     private final double yPosition;
-    private final Bomb entity;
+    private final Bomb bomb;
 
     /**
+     * Creates a {@code BombPhysicsComponent}.
      *
-     * @param entity reference
+     * @param bomb the {@link Bomb} where adding a physic
      */
-    public BombPhysicsComponent(final Bomb entity) {
-        super(entity);
+    public BombPhysicsComponent(final Bomb bomb) {
+        super(bomb);
         this.xPosition = this.getObject().getPosition().getX();
         this.yPosition = this.getObject().getPosition().getY();
-        this.entity = entity;
+        this.bomb = bomb;
         this.flames = new LinkedBlockingQueue<>();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void checksCollisions(final Set<? extends GameObject> object) {
     }
 
     /**
-     * Generate the bomb explosion.
+     * Generate the {@link Bomb} explosion.
      *
-     * @param world the game world.
+     * @param world the game {@link World}
      */
     public void explosion(final World world) {
         final FlameSprites flameSprite = world.getTheme().getSprites().getFlame();
         createCenterFlame(new Position(xPosition, yPosition), flameSprite); // center
-        createSideFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); // over
-        createSideFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); // under
-        createSideFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); // right
-        createSideFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); // left
+        createSideFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //over
+        createSideFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //under
+        createSideFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //right
+        createSideFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //left
         world.addFlames(flames);
         world.removeObject(this.getObject());
     }
 
     private void createCenterFlame(final Position bombPosition, final FlameSprites flameSprite) {
-        this.flames.add(new Flame(bombPosition, flameSprite, this.entity));
+        this.flames.add(new Flame(bombPosition, flameSprite, this.bomb));
     }
 
     private void createSideFlame(final Position bombPosition, final FlameSprites flameSprite, final World world) {
         if (isTileFree(bombPosition, world) || isTileBreakable(bombPosition, world)) {
-            this.flames.add(new Flame(bombPosition, flameSprite, this.entity));
+            this.flames.add(new Flame(bombPosition, flameSprite, this.bomb));
         }
     }
 
@@ -80,4 +83,5 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
                                                                 .collect(Collectors.toList());
         return breakableBlocks.contains(flamePosition);
     }
+
 }

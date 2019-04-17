@@ -7,30 +7,31 @@ import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
 import game.physics.BombPhysicsComponent;
+import game.physics.PhysicComponent;
 import game.theme.BombSprites;
 import game.utilities.Position;
 import game.world.World;
 import sounds.Sound;
 
 /**
- * This class represents the bomb, with its components.
+ * This class represents the {@link Bomb}, with its components.
  */
 public class Bomb extends AbstractStillObject implements AliveObject {
 
     private static final int BOMB_LIFE_TIME = 3000;
 
     private final GraphicsComponent graphicComponent;
-    private final BombPhysicsComponent physicsComponent;
+    private final PhysicComponent physicsComponent;
     private final World world;
     private final Sound explosionSound;
     private int elapsedTime;
 
     /**
-     * Creates the bomb entity.
+     * Creates the {@code Bomb} entity.
      *
-     * @param position   the bomb position.
-     * @param bombSprite the bomb sprite.
-     * @param world the game world.
+     * @param position the bomb {@link Position}.
+     * @param bombSprite the {@link BombSprites}.
+     * @param world the game {@link World}.
      */
     public Bomb(final Position position, final BombSprites bombSprite, final World world) {
         super(Solidity.BREAKABLE, position);
@@ -56,26 +57,27 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     public void update(final long elapsedTime) {
         this.elapsedTime += elapsedTime;
         if (this.elapsedTime >= BOMB_LIFE_TIME) {
-            this.physicsComponent.explosion(world);
+            ((BombPhysicsComponent) this.physicsComponent).explosion(world);
             this.explosionSound.play();
         }
     }
 
     /**
-     * Getter to World.
+     * Gets the {@link World}.
      *
-     * @return the world
+     * @return the {@link World}
      */
     public World getWorld() {
         return this.world;
     }
 
     /**
+     *Gets the {@link BombPhysicsComponent}.
      *
-     *
-     * @return the physicsComponent
+     * @return the {@link BombPhysicsComponent}
      */
     public BombPhysicsComponent getPhysicsComponent() {
-        return physicsComponent;
+        return (BombPhysicsComponent) physicsComponent;
     }
+
 }
