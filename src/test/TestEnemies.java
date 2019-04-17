@@ -132,12 +132,13 @@ public class TestEnemies {
         // Collision test
         final GhostEnemy ghostEnemy = new GhostEnemy(
                 new Position(GHOST_ENEMY_START_X_COORDINATE * GAME_SCALE, GHOST_ENEMY_START_Y_COORDINATE * GAME_SCALE),
-                null, null, null);
+                             null, null, null);
         final SmartEnemy smartEnemy = new SmartEnemy(
                 new Position(SMART_ENEMY_START_X_COORDINATE * GAME_SCALE, SMART_ENEMY_START_Y_COORDINATE * GAME_SCALE),
-                null, null, null);
+                             null, null, null);
         final BalloomEnemy balloomEnemy = new BalloomEnemy(new Position(BALLOOM_ENEMY_START_X_COORDINATE * GAME_SCALE,
-                BALLOOM_ENEMY_START_Y_COORDINATE * GAME_SCALE), null, null, null);
+                                                                        BALLOOM_ENEMY_START_Y_COORDINATE * GAME_SCALE),
+                                                                        null, null, null);
         Assert.assertTrue(ghostEnemy.getPhysics().checkGenericCollision(world.getPlayer()));
         ghostEnemy.getPosition().setX(GHOST_ENEMY_NEW_X_COORDINATE * GAME_SCALE);
         Assert.assertFalse(ghostEnemy.getPhysics().checkGenericCollision(world.getPlayer()));
