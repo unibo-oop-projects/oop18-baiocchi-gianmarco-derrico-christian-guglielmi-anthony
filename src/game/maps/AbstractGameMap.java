@@ -31,9 +31,7 @@ public abstract class AbstractGameMap implements GameMap {
     public AbstractGameMap(final GameObjectFactory factory) {
         this.layout = new HashSet<>();
         this.freePositions = new HashSet<>();
-        this.initializeFreePositions();
-        this.initializeMap(factory);
-        this.removeBlocksPosition();
+        this.createMap(factory);
     }
 
     /**
@@ -69,6 +67,12 @@ public abstract class AbstractGameMap implements GameMap {
                  .mapToObj(y -> new Position(y * SPRITE_SIZE, x * SPRITE_SIZE))
                  .collect(Collectors.toSet()))
                  .forEach(s -> this.freePositions.addAll(s));
+    }
+
+    private void createMap(final GameObjectFactory factory) {
+        this.initializeFreePositions();
+        this.initializeMap(factory);
+        this.removeBlocksPosition();
     }
 
 }
