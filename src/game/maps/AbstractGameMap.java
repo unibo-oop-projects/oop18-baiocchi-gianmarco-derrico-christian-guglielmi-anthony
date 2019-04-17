@@ -55,7 +55,7 @@ public abstract class AbstractGameMap implements GameMap {
      *
      * @param factory to create the {@link Block} in the map
      */
-    protected abstract void initializeMap(GameObjectFactory factory);
+    protected abstract void initializeMapLayout(GameObjectFactory factory);
 
     private void removeBlocksPosition() {
         this.freePositions.removeAll(this.layout.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
@@ -71,7 +71,7 @@ public abstract class AbstractGameMap implements GameMap {
 
     private void createMap(final GameObjectFactory factory) {
         this.initializeFreePositions();
-        this.initializeMap(factory);
+        this.initializeMapLayout(factory);
         this.removeBlocksPosition();
     }
 
