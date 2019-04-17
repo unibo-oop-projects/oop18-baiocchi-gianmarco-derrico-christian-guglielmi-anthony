@@ -1,10 +1,8 @@
 package game.maps;
 
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import game.graphics.SpriteSheet;
-import game.utilities.Position;
 import game.world.GameObjectFactory;
 
 /**
@@ -18,16 +16,22 @@ public class NormalMap extends AbstractGameMap {
     /**
      * Creates a {@code NormalMap} composed by blocks with same distance between them.
      *
-     * @param freePositions to place the blocks
      * @param factory {@link GameObjectFactory} to create blocks
      */
-    public NormalMap(final Set<Position> freePositions, final GameObjectFactory factory) {
-        super(freePositions);
-        this.getMapLayout().addAll(freePositions.stream()
-                                                .filter(p -> (p.getX() / SPRITE_SIZE) % EVEN_INDEX == 0
-                                                              && (p.getY() / SPRITE_SIZE) % EVEN_INDEX == 0)
-                                                .map(a -> factory.createUnbreakableBlock(a))
-                                                .collect(Collectors.toSet()));
+    public NormalMap(final GameObjectFactory factory) {
+        super(factory);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void initializeMap(final GameObjectFactory factory) {
+        this.getMapLayout().addAll(super.getFreePositions().stream()
+                           .filter(p -> (p.getX() / SPRITE_SIZE) % EVEN_INDEX == 0
+                                         && (p.getY() / SPRITE_SIZE) % EVEN_INDEX == 0)
+                           .map(a -> factory.createUnbreakableBlock(a))
+                           .collect(Collectors.toSet()));
     }
 
 }
