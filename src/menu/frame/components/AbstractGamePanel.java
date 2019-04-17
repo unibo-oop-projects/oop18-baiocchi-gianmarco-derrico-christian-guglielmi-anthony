@@ -2,15 +2,14 @@ package menu.frame.components;
 
 import java.awt.Color;
 import java.awt.LayoutManager;
-import java.net.URL;
 
-import javax.swing.ImageIcon;
+import javax.swing.Icon;
 import javax.swing.JPanel;
 
 /**
- * This abstract class extends {@link JPanel}, and must be implemented to
+ * This class provides a skeletal implementation of game panel and should be implemented to
  * standardize the game design. This class allows easy management of the common
- * basic settings of the game panel. For further information see {@link JPanel} super class.
+ * basic settings of the game panel.
  *
  */
 public abstract class AbstractGamePanel extends JPanel {
@@ -19,11 +18,10 @@ public abstract class AbstractGamePanel extends JPanel {
      * 
      */
     private static final long serialVersionUID = 1L;
-//    private static final Color BACKGROUND = new Color(81, 81, 81);
     private static final Color BACKGROUND_COLOR = Color.BLACK;
 
     /**
-     * Creates a new GamePanel with a double buffer, a flow layout and a default background color.
+     * Constructor of {@code AbstractGamePanel} with a double buffer, a flowLayout manager and a default background {@link Color}.
      */
     public AbstractGamePanel() {
         super();
@@ -31,9 +29,9 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Creates a new buffered GamePanel with the specified layout manager.
+     * Constructor of {@code AbstractGamePanel} with the specified {@link LayoutManager}.
      * 
-     * @param manager the LayoutManager to use
+     * @param manager the {@link LayoutManager} to use
      */
     public AbstractGamePanel(final LayoutManager manager) {
         this();
@@ -41,64 +39,13 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Creates a new buffered GamePanel with the specified background image.
+     * Constructor of {@code AbstractGamePanel} with the specified background {@link Icon}.
      * 
-     * @param imgIcon the image to be load.
+     * @param icon the {@link Icon} image to be load
      */
-    public AbstractGamePanel(final ImageIcon imgIcon) {
+    public AbstractGamePanel(final Icon icon) {
         this();
-        super.add(new GameLabelImpl(imgIcon));
+        super.add(new GameLabelImpl(icon));
     }
 
-    /**
-     * Creates a new buffered GamePanel with the specified background image loaded from the specified URL and resized
-     * using a specified real scalar.
-     * 
-     * @param imgURL the URL pointer to get image "resource"
-     * @param scale the real scalar value to resize the image
-     */
-    public AbstractGamePanel(final URL imgURL, final double scale) {
-        this();
-        super.add(new GameLabelImpl(imgURL, scale));
-    }
-
-    /**
-     * Creates a new buffered GamePanel with the specified background image loaded from the specified URL, resized 
-     * using a specified real scalar and using a specified image-scaling algorithm.
-     * 
-     * @param imgURL the URL pointer to get image "resource"
-     * @param scale the real scalar value to resize the image
-     * @param hints  flags to indicate the type of algorithm to use for image resampling.
-     */
-    public AbstractGamePanel(final URL imgURL, final double scale, final int hints) {
-        this();
-        super.add(new GameLabelImpl(imgURL, scale, hints));
-    }
-
-    /**
-     * Creates a new buffered GamePanel with the specified layout manager and the specified background image loaded
-     * from the specified URL and resized using a specified real scalar.
-     * 
-     * @param manager the LayoutManager to use
-     * @param imgURL the URL pointer to get image "resource"
-     * @param scale the real scalar value to resize the image
-     */
-    public AbstractGamePanel(final LayoutManager manager, final URL imgURL, final double scale) {
-        this(imgURL, scale);
-        super.setLayout(manager);
-    }
-
-    /**
-     * Creates a new buffered GamePanel with the specified layout manager, the specified background image loaded from
-     * the specified URL, resized using a specified real scalar and using a specified image-scaling algorithm.
-     * 
-     * @param manager the LayoutManager to use
-     * @param imgURL the URL pointer to get image "resource"
-     * @param scale the real scalar value to resize the image
-     * @param hints  flags to indicate the type of algorithm to use for image resampling.
-     */
-    public AbstractGamePanel(final LayoutManager manager, final URL imgURL, final double scale, final int hints) {
-        this(imgURL, scale, hints);
-        super.setLayout(manager);
-    }
 }

@@ -7,6 +7,7 @@ import java.net.URL;
 import javax.swing.JPanel;
 
 import game.state.GameContext;
+import menu.frame.components.GameImgIcon;
 import menu.frame.components.GamePanelImpl;
 import menu.frame.components.InfoLabel;
 import menu.frame.themebuttons.BackButtonImpl;
@@ -33,7 +34,7 @@ public class InfoMenu extends GameFrameImpl {
     public InfoMenu(final GameContext gameContext) {
         super(new BorderLayout());
         final JPanel north = new GamePanelImpl();
-        final JPanel center = new GamePanelImpl(IMG_URL, IMAGE_SCALE);
+        final JPanel center = new GamePanelImpl(new GameImgIcon(IMG_URL, IMAGE_SCALE));
         final JPanel south = new GamePanelImpl();
         north.add(new InfoLabel());
         south.add(new BackButtonImpl(gameContext));

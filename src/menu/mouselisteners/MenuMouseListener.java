@@ -19,9 +19,9 @@ public class MenuMouseListener extends AbstractMouseListener {
     private Color buttonColor;
 
     /**
-     * Creates a mouse listener for menu buttons.
+     * Creates a {@code MenuMouseListener}.
      *
-     * @param sound the sound to play in mouseEntered
+     * @param sound the {@link Sound} to play when mouse is on button
      * @param button the button reference
      */
     public MenuMouseListener(final Sound sound, final JButton button) {
@@ -40,11 +40,19 @@ public class MenuMouseListener extends AbstractMouseListener {
     }
 
     /**
-     * It restore the  button text default color.
+     * It restore the button text default color.
      */
     @Override
     public void mouseExited(final MouseEvent e) {
         this.button.setForeground(this.buttonColor);
+    }
+
+    /**
+     * Resets the initial text color when mouse click is released.
+     */
+    @Override
+    public void mouseReleased(final MouseEvent e) {
+        this.button.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
     }
 
     @Override
@@ -55,11 +63,4 @@ public class MenuMouseListener extends AbstractMouseListener {
     public void mousePressed(final MouseEvent e) {
     }
 
-    /**
-     *
-     */
-    @Override
-    public void mouseReleased(final MouseEvent e) {
-        this.button.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
-    }
 }
