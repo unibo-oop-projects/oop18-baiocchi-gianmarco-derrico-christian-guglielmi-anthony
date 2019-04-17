@@ -15,9 +15,10 @@ import game.world.World;
  * This class implements Balloom Enemy.
  * It randomly moves in the space, trying to reach the player.
  */
-public class BalloomEnemy extends AbstractEnemy {
+public class BalloomEnemy extends AbstractEnemy implements Enemy {
 
-    private static final double BALLOM_TILE_PER_SECOND = 2;
+    private static final double BALLOOM_TILE_PER_SECOND = 2;
+    private static final int BALLOOM_SCORE = 10;
     private final EnemyInputComponent randomInputComponent;
     private final GraphicsComponent gfxBalloomComponent;
 
@@ -31,7 +32,7 @@ public class BalloomEnemy extends AbstractEnemy {
      */
     public BalloomEnemy(final Position position, final Solidity breakable, final World world, final EnemySprites sprite) {
         super(position, breakable, world);
-        this.randomInputComponent = new RandomInputComponent(this, BALLOM_TILE_PER_SECOND);
+        this.randomInputComponent = new RandomInputComponent(this, BALLOOM_TILE_PER_SECOND);
         this.gfxBalloomComponent = new DynamicEntityGraphicsComponent(this, sprite);
     }
 
@@ -65,6 +66,22 @@ public class BalloomEnemy extends AbstractEnemy {
     @Override
     public void render(final Graphics2D g) {
         this.gfxBalloomComponent.render(g);
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public int getEnemyScore() {
+        return BALLOOM_SCORE;
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public double getVelocity() {
+        return BALLOOM_TILE_PER_SECOND;
     }
 
 }

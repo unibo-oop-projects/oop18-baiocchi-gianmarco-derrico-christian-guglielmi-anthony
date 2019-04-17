@@ -15,9 +15,10 @@ import game.world.World;
  * This class models the SmartEnemy.
  * It follows the {@link Player}, if there's a path between them.
  */
-public class SmartEnemy extends AbstractEnemy {
+public class SmartEnemy extends AbstractEnemy implements Enemy {
 
     private static final double SMART_TILE_PER_SECOND = 1.5;
+    private static final int SMART_ENEMY_SCORE = 50;
     private final EnemyInputComponent smartInputComponent;
     private final GraphicsComponent gfxBalloomComponent;
 
@@ -65,6 +66,22 @@ public class SmartEnemy extends AbstractEnemy {
     @Override
     public void render(final Graphics2D g) {
         this.gfxBalloomComponent.render(g);
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public int getEnemyScore() {
+        return SMART_ENEMY_SCORE;
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public double getVelocity() {
+        return SMART_TILE_PER_SECOND;
     }
 
 }

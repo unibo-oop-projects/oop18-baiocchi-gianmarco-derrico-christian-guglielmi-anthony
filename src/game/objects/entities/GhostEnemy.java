@@ -16,9 +16,10 @@ import game.world.World;
  * It randomly moves, like Balloom Enemy, but it doesn't collide with walls or bomb.
  */
 
-public class GhostEnemy extends AbstractEnemy {
+public class GhostEnemy extends AbstractEnemy implements Enemy {
 
     private static final double GHOST_TILE_PER_SECOND = 1;
+    private static final int GHOST_ENEMY_SCORE = 25;
     private final GraphicsComponent gfxEnemyComponent;
     private final EnemyInputComponent randomInputComponent;
 
@@ -57,6 +58,22 @@ public class GhostEnemy extends AbstractEnemy {
     @Override
     public void render(final Graphics2D g) {
         this.gfxEnemyComponent.render(g);
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public int getEnemyScore() {
+        return GHOST_ENEMY_SCORE;
+    }
+
+    /**
+     * {@inheritDoc}.
+     */
+    @Override
+    public double getVelocity() {
+        return GHOST_TILE_PER_SECOND;
     }
 
 }
