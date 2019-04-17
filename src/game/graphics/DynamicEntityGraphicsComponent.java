@@ -44,11 +44,6 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
     public void render(final Graphics2D g) {
         this.nextFrame();
         switch (this.entity.getPhysics().getVelocity().getDirection()) {
-        case STOP:
-            g.drawImage(this.sprites.getStopSprites().get(this.frame).getImage(),
-                        AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
-                                                             this.entity.getPosition().getY()), null);
-            break;
         case UP:
             g.drawImage(this.sprites.getUpSprites().get(this.frame).getImage(),
                         AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
@@ -70,8 +65,20 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
                                                              this.entity.getPosition().getY()), null);
             break;
         default:
+            g.drawImage(this.sprites.getStopSprites().get(this.frame).getImage(),
+                    AffineTransform.getTranslateInstance(this.entity.getPosition().getX(),
+                                                         this.entity.getPosition().getY()), null);
             break;
         }
+    }
+
+    /**
+     * Gets the entity's container.
+     *
+     * @return the reference to the {@link AbstractEntity}
+     */
+    public AbstractEntity getEntity() {
+        return this.entity;
     }
 
     private void nextFrame() {
@@ -99,14 +106,6 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
 
     private void resetUpdateFrameCounter() {
         this.updateFrame = this.updateFrame >= COUNTER_FRAME_LIMITER ? 0 : this.updateFrame;
-    }
-
-    /**
-     * Gets the entity's container.
-     * @return the reference to the container.
-     */
-    public AbstractEntity getEntity() {
-        return this.entity;
     }
 
 }

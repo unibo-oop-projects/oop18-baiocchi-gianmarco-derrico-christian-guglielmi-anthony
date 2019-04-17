@@ -43,12 +43,4 @@ public class SpriteSheet {
                                       REAL_SPRITE_SIZE, REAL_SPRITE_SIZE);
     }
 
-    /**
-     * Gets the sprite size to draw it.
-     *
-     * @return the {@link Sprite} size used in game
-     */
-    public int getSpriteSize() {
-        return SPRITE_SIZE_IN_GAME;
-    }
 }
