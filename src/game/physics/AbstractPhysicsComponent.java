@@ -5,13 +5,14 @@ import java.util.Set;
 import game.object.GameObject;
 
 /**
- * Class to manage any entity physics.
+ * Class to manage any alive object physics.
  */
 public abstract class AbstractPhysicsComponent extends PhysicComponentImpl implements CollisionPhysics {
 
     /**
-     * Constructor.
-     * @param entity : to manage its physics
+     * Creates {@code AbstractPhysicsComponent}
+     * .
+     * @param entity to manage its physics
      */
     public AbstractPhysicsComponent(final GameObject entity) {
         super(entity);
@@ -30,4 +31,5 @@ public abstract class AbstractPhysicsComponent extends PhysicComponentImpl imple
      */
     @Override
     public abstract void checksCollisions(Set<? extends GameObject> objects);
+
 }

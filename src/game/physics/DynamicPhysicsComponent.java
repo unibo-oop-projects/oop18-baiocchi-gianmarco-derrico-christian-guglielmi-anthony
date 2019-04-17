@@ -11,42 +11,48 @@ public interface DynamicPhysicsComponent extends CollisionPhysics, PhysicCompone
 
     /**
      * Moves the DynamicObject.
+     *
      * @param elapsedTime : time between two frames
      */
     void move(long elapsedTime);
 
     /**
-     * Gets an entity shape.
+     * Gets an entity upper shape.
+     *
      * @return a rectangle to check a upper bound collision
      */
     Rectangle2D getTopBound();
 
     /**
-     * Gets an entity shape.
+     * Gets an entity lower shape.
+     *
      * @return a rectangle to check a lower bound collision
      */
     Rectangle2D getLowerBound();
 
     /**
-     * Gets an entity shape.
+     * Gets an entity left shape.
+     *
      * @return a rectangle to check a left bound collision
      */
     Rectangle2D getLeftBound();
 
     /**
-     * Gets an entity shape.
+     * Gets an entity right shape.
+     *
      * @return a rectangle to check a right bound collision
      */
     Rectangle2D getRightBound();
 
     /**
-     * Gets the dynamic object's {@link VelocityImpl}.
-     * @return the dynamic object velocity
+     * Gets the dynamic object's velocity.
+     *
+     * @return the dynamic object {@link VelocityImpl}.
      */
     VelocityImpl getVelocity();
 
     /**
-     * Checks collisions with bombs.
+     * Checks any collisions with bombs.
      */
     void checkBombCollisions();
 

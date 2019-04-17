@@ -25,7 +25,7 @@ public class HorizontalMap extends AbstractGameMap {
      * @param factory {@link GameObjectFactory} to create blocks
      */
     public HorizontalMap(final Set<Position> freePositions, final GameObjectFactory factory) {
-        super();
+        super(freePositions);
         this.getMapLayout().addAll(freePositions.stream()
                                                 .filter(p -> (p.getY() / SPRITE_SIZE) >= EVEN_INDEX
                                                               && (p.getY() / SPRITE_SIZE) < NUM_TILES - EVEN_INDEX

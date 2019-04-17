@@ -9,7 +9,7 @@ import game.physics.Direction;
 import game.state.GameContext;
 
 /**
- * KeyInput to move the player.
+ * KeyInput that implements {@link KeyListener} to manage the running state input.
  */
 public class KeyInput implements KeyListener {
 
@@ -17,9 +17,10 @@ public class KeyInput implements KeyListener {
     private final GameContext context;
 
     /**
-     * Constructor takes player reference.
-     * @param player to move
-     * @param context controller used to set state Pause.
+     * Creates {@code KeyInput}.
+     *
+     * @param player reference  to move
+     * @param context controller used to set state Pause
      */
     public KeyInput(final Player player, final GameContext context) {
         this.player = player;
@@ -27,9 +28,9 @@ public class KeyInput implements KeyListener {
     }
 
     /**
-     * It generates a direction when specific key is pressed and
-     * call specific method on player to move. If space is pressed
-     * player drops bomb.
+     * It generates a {@link Direction} when specific key is pressed and
+     * call specific method on player to move it. If space is pressed
+     * {@link Player} drops bomb.
      */
     @Override
     public void keyPressed(final KeyEvent e) {

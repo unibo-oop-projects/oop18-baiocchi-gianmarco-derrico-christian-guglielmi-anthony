@@ -8,7 +8,7 @@ import game.utilities.Position;
 import game.world.World;
 
 /**
- * Input component for the player.
+ * Input component for the player. It implements {@link PlayerInputComponent}.
  */
 public class PlayerInputComponentImpl extends AbstractInputComponent implements PlayerInputComponent {
 
@@ -19,7 +19,8 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
     private final int limit;
 
     /**
-     * Constructor that takes player reference.
+     * Creates {@code PlayerInputComponentImpl}.
+     *
      * @param player reference
      */
     public PlayerInputComponentImpl(final Player player) {
