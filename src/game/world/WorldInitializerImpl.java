@@ -56,7 +56,7 @@ public class WorldInitializerImpl implements WorldInitializer {
      * {@inheritDoc}
      */
     @Override
-    public Set<Block> initializeUnbreakableBlocks(final Set<Position> freeTiles) {
+    public Set<Block> initializeUnbreakableBlocks() {
         return this.map.getMapType().getMapLayout();
     }
 
@@ -76,7 +76,6 @@ public class WorldInitializerImpl implements WorldInitializer {
                         .filter(p -> !this.getSafeZone().stream().filter(q -> q.equals(p)).findFirst().isPresent())
                         .collect(Collectors.toList()).get(i)))
                 .collect(Collectors.toSet()));
-        freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
         return breakableBlocks;
     }
 
