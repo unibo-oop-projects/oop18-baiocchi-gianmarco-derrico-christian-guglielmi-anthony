@@ -36,7 +36,6 @@ public class TestEnemies {
 
     private static final int SECOND_TO_MILLISECOND = 1000;
     private static final int FPS = GameEngineImpl.FPS;
-    private static final int BALLOOM_COVERED_DISTANCE = 2;
     private static final int GAME_SCALE = SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final double GHOST_ENEMY_START_X_COORDINATE = 1.40;
     private static final double GHOST_ENEMY_START_Y_COORDINATE = 1.00;
@@ -96,7 +95,7 @@ public class TestEnemies {
     public void testEnemiesBehaviour() {
         //Enemy move test.
         final BalloomEnemy balloom = new BalloomEnemy(new Position(1 * GAME_SCALE, 1 * GAME_SCALE), null, null, null);
-        final double distance = (BALLOOM_COVERED_DISTANCE * GAME_SCALE) * FPS;
+        final double distance = (balloom.getVelocity() * GAME_SCALE) * FPS;
         final RandomInputComponent randComponent = new RandomInputComponent(balloom, distance);
         final Position previousPos = new Position(balloom.getPosition());
         randComponent.createCommand(Direction.RIGHT, distance);
