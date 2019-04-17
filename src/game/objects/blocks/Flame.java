@@ -8,30 +8,31 @@ import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
 import game.physics.FlamePhysicsComponent;
+import game.physics.PhysicComponent;
 import game.theme.FlameSprites;
 import game.utilities.Position;
 import game.world.World;
 
 /**
- * This class represents the flame, with its components.
+ * This class represents the {@link Flame}, with its components.
  */
 public class Flame extends AbstractStillObject implements AliveObject {
 
     private static final int FLAME_LIFE_TIME = 200;
 
     private final GraphicsComponent graphicComponent;
-    private final FlamePhysicsComponent physicsComponent;
-    private final Bomb bomb;
+    private final PhysicComponent physicsComponent;
+    private final AliveObject bomb;
     private int elapsedTime;
 
     /**
-     * Creates the flame entity.
+     * Creates the {@code Flame} entity.
      *
-     * @param position    the flame position.
-     * @param flameSprite the flame sprite.
-     * @param bomb the game world.
+     * @param position the {@link Flame} {@link Position}.
+     * @param flameSprite the {@link FlameSprites}.
+     * @param bomb the game {@link Bomb}.
      */
-    public Flame(final Position position, final FlameSprites flameSprite, final Bomb bomb) {
+    public Flame(final Position position, final FlameSprites flameSprite, final AliveObject bomb) {
         super(Solidity.UNBREAKABLE, position);
         this.graphicComponent = new FlameBombGraphicsComponent(flameSprite, this);
         this.physicsComponent = new FlamePhysicsComponent(this);
@@ -52,19 +53,22 @@ public class Flame extends AbstractStillObject implements AliveObject {
      */
     @Override
     public void update(final long elapsedTime) {
-        final World world = this.bomb.getWorld();
+        final World world = ((Bomb) this.bomb).getWorld();
         this.elapsedTime += elapsedTime;
         if (this.elapsedTime >= FLAME_LIFE_TIME) {
-            this.physicsComponent.checksCollisions(world.getAllGameObjects().stream()
+            ((FlamePhysicsComponent) this.physicsComponent).checksCollisions(world.getAllGameObjects().stream()
                                                                             .collect(Collectors.toSet()));
             world.removeObject(this);
         }
     }
 
     /**
-     * @return the bomb
+     * Gets the {@link Bomb}.
+     * 
+     * @return the {@link Bomb}
      */
     public Bomb getBomb() {
-        return bomb;
+        return (Bomb) bomb;
     }
+
 }

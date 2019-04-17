@@ -13,25 +13,28 @@ import game.objects.blocks.Flame;
 import game.world.World;
 
 /**
- *
- *
+ * Class to manage {@link FlamePhysicsComponent}.
  */
 public class FlamePhysicsComponent extends AbstractPhysicsComponent {
 
-    private final Flame entity;
+    private final Flame flame;
 
     /**
+     * Creates a {@code FlamePhysicsComponent}.
      *
-     * @param entity reference
+     * @param flame the {@link Flame} where adding a physic
      */
-    public FlamePhysicsComponent(final GameObject entity) {
-        super(entity);
-        this.entity = (Flame) entity;
+    public FlamePhysicsComponent(final Flame flame) {
+        super(flame);
+        this.flame = flame;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void checksCollisions(final Set<? extends GameObject> objects) {
-        final World world = this.entity.getBomb().getWorld();
+        final World world = this.flame.getBomb().getWorld();
         detonateBomb(world.getBombs(), world);
         killPlayer(world);
         removeBurntObjects(getBurntObjectWithoutBombs(objects, world).iterator(), world);
@@ -64,4 +67,5 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
             world.getGameContext().requestGameOverState();
         }
     }
+
 }

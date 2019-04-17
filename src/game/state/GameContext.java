@@ -3,7 +3,7 @@ package game.state;
 import java.util.Optional;
 
 /**
- * This is a game context, it returns the states that can be implemented on
+ * This is a {@link GameContext}, it returns the states that can be implemented on
  * request. All incoming requests will be handled according to the finite state
  * machine principle. Consequently, this class also takes care of checking that
  * the new state request is not the same as the one in execution.
