@@ -267,8 +267,10 @@ public class WorldImpl implements World {
     private void createLevel() {
         final WorldInitializer initializer = new WorldInitializerImpl(this.theme);
         this.freeTiles.addAll(initializer.initializeFreeTiles());
-        this.blocks.addAll(initializer.initializeUnbreakableBlocks(this.freeTiles));
-        this.blocks.addAll(initializer.initializeBreakableBlocks(this.freeTiles));
+        this.blocks.addAll(initializer.initializeUnbreakableBlocks());
+        final Set<Block> breakableBlocks = initializer.initializeBreakableBlocks(this.freeTiles);
+        this.freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
+        this.blocks.addAll(breakableBlocks);
         this.key = Optional.ofNullable(initializer.initializeKey(this.blocks.stream()
                                                                        .filter(b -> b.isBreakable()
                                                                                == Solidity.BREAKABLE)

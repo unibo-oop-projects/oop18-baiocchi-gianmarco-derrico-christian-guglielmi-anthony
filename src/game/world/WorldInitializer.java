@@ -24,10 +24,9 @@ public interface WorldInitializer {
     /**
      * Initializes all unbreakable blocks.
      * 
-     * @param freeTiles tiles empty
      * @return a set of unbreakable blocks
      */
-    Set<Block> initializeUnbreakableBlocks(Set<Position> freeTiles);
+    Set<Block> initializeUnbreakableBlocks();
 
     /**
      * Initializes all breakable blocks.

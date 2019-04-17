@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -102,8 +103,11 @@ public class TestWorld {
         //Enemies positions test
         final WorldInitializer initializer = new WorldInitializerImpl(theme);
         final Set<Position> freePositions = initializer.initializeFreeTiles();
-        initializer.initializeUnbreakableBlocks(freePositions);
-        initializer.initializeBreakableBlocks(freePositions);
+        initializer.initializeUnbreakableBlocks();
+        freePositions.removeAll(initializer.initializeBreakableBlocks(freePositions)
+                                           .stream()
+                                           .map(b -> b.getPosition())
+                                           .collect(Collectors.toSet()));
         final Set<DynamicObject> enemies = initializer.initializeEnemies(freePositions, world);
         for (final DynamicObject enemy : enemies) {
             Assert.assertFalse(enemies.stream()
