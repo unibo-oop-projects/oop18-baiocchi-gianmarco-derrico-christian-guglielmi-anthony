@@ -26,7 +26,7 @@ public class NormalMap extends AbstractGameMap {
      * {@inheritDoc}
      */
     @Override
-    protected void initializeMap(final GameObjectFactory factory) {
+    protected void initializeMapLayout(final GameObjectFactory factory) {
         this.getMapLayout().addAll(super.getFreePositions().stream()
                            .filter(p -> (p.getX() / SPRITE_SIZE) % EVEN_INDEX == 0
                                          && (p.getY() / SPRITE_SIZE) % EVEN_INDEX == 0)

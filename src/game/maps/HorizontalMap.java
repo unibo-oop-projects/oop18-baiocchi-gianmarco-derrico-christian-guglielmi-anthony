@@ -29,7 +29,7 @@ public class HorizontalMap extends AbstractGameMap {
      * {@inheritDoc}
      */
     @Override
-    protected void initializeMap(final GameObjectFactory factory) {
+    protected void initializeMapLayout(final GameObjectFactory factory) {
         super.getMapLayout().addAll(super.getFreePositions().stream()
                             .filter(p -> (p.getY() / SPRITE_SIZE) >= EVEN_INDEX
                                           && (p.getY() / SPRITE_SIZE) < NUM_TILES - EVEN_INDEX
