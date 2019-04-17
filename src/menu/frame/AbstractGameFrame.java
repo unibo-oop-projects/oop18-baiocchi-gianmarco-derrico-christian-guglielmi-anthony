@@ -12,9 +12,9 @@ import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 
 /**
- * This abstract class extends {@link JFrame}, and must be implemented to
- * standardize the game design. This class allows easy management of the common
- * basic settings of the game frame. For further information see {@link JFrame} super class.
+ * This class provides a skeletal implementation of game frame and should be
+ * implemented to standardize the game design. This class allows easy management
+ * of the common basic settings of the game frame.
  */
 public abstract class AbstractGameFrame extends JFrame {
 
@@ -28,7 +28,7 @@ public abstract class AbstractGameFrame extends JFrame {
     private static final double SCALE = 2;
 
     /**
-     * Creates a new game frame with default settings.
+     * Constructor of {@code AbstractGameFrame} with default settings.
      */
     public AbstractGameFrame() {
         super();
@@ -44,7 +44,7 @@ public abstract class AbstractGameFrame extends JFrame {
     }
 
     /**
-     * Creates a new game frame with default settings and layout manager.
+     * Constructor of {@code AbstractGameFrame} with default settings and {@link LayoutManager}.
      * 
      * @param manager the LayoutManager
      */

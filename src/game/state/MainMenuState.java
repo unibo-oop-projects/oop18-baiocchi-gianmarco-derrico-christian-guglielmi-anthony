@@ -1,14 +1,15 @@
 package game.state;
 
-import menu.frame.AbstractGameFrame;
+import javax.swing.JFrame;
+
 import menu.frame.GameMenuMain;
 
 /**
- * The {@link GameState} that's run {@link GameMenuMain}.
+ * The {@link GameState} that's run the {@link GameMenuMain}.
  */
 public class MainMenuState implements GameState {
 
-    private final AbstractGameFrame mainMenu;
+    private final JFrame mainMenu;
 
     /**
      * Creates a {@code MainMenuState}.

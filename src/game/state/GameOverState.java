@@ -1,6 +1,7 @@
 package game.state;
 
-import menu.frame.AbstractGameMenu;
+import javax.swing.JFrame;
+
 import menu.frame.GameMenuGameOver;
 
 /***
@@ -8,7 +9,7 @@ import menu.frame.GameMenuGameOver;
  */
 public class GameOverState implements GameState {
 
-    private final AbstractGameMenu gameOver;
+    private final JFrame gameOver;
 
     /**
      * Creates a {@code GameOverState}.

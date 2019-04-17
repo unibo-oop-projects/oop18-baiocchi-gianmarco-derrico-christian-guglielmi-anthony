@@ -40,23 +40,20 @@ public class GameMenuMain extends GameFrameImpl {
     private static final double SCALE_IMG_EAST = 0.3;
 
     /**
-     * Creates a new GameMenuStart frame with default settings.
-     * @param gameContext the game context handler.
+     * Creates a {@code GameMenuMain} frame with default settings.
+     * @param gameContext the {@link GameContext} handler
      */
     public GameMenuMain(final GameContext gameContext) {
-        super();
+        super(new BorderLayout());
         final JPanel eastPanel = new GamePanelImpl(new BorderLayout());
         final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST, SCALE_IMG_WEST);
         final JPanel internalJpanel = new GamePanelImpl(new GridBagLayout());
-
         drawButtonInPanel(gameContext, internalJpanel);
         eastPanel.add(new GameLabelImpl(IMG_URL_EAST, SCALE_IMG_EAST), BorderLayout.NORTH);
         eastPanel.add(internalJpanel, BorderLayout.CENTER);
-
-        super.setLayout(new BorderLayout());
-        super.add(westPanel, BorderLayout.WEST);
-        super.add(new GamePanelImpl(), BorderLayout.CENTER);
-        super.add(eastPanel, BorderLayout.EAST);
+        super.getContentPane().add(westPanel, BorderLayout.WEST);
+        super.getContentPane().add(new GamePanelImpl(), BorderLayout.CENTER);
+        super.getContentPane().add(eastPanel, BorderLayout.EAST);
         super.pack();
         super.setResizable(false);
         super.setLocationRelativeTo(null);
@@ -64,23 +61,22 @@ public class GameMenuMain extends GameFrameImpl {
 
     private void drawButtonInPanel(final GameContext gameContext, final JPanel panel) {
         final GridBagConstraints cnst = new GridBagConstraints();
-        final JPanel n = new GamePanelImpl();
-        final JPanel c = new GamePanelImpl();
-        final JPanel s = new GamePanelImpl();
+        final JPanel northPanel = new GamePanelImpl();
+        final JPanel centerPanel = new GamePanelImpl();
+        final JPanel southPanel = new GamePanelImpl();
         final JButton startGame = new NewGameButton(gameContext);
         final JButton optionGame = new InfoButton(gameContext);
         final JButton exitGame = new ExitButton();
-        n.add(startGame);
-        c.add(optionGame);
-        s.add(exitGame);
-
+        northPanel.add(startGame);
+        centerPanel.add(optionGame);
+        southPanel.add(exitGame);
         cnst.insets = new Insets(DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON, DISTANCE_BUTTON);
         cnst.gridy = 0;
-        panel.add(n, cnst);
+        panel.add(northPanel, cnst);
         cnst.gridy++;
-        panel.add(c, cnst);
+        panel.add(centerPanel, cnst);
         cnst.gridy++;
-        panel.add(s, cnst);
+        panel.add(southPanel, cnst);
     }
 
 }

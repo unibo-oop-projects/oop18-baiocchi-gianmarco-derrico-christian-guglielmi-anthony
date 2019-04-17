@@ -16,8 +16,8 @@ import menu.frame.themebuttons.SoraButtonImpl;
 import menu.frame.themebuttons.ZeldaButtonImpl;
 
 /**
- * This class is the choosing theme menu window, that shows a group of buttons relative to the game themes
- * you want to choose.
+ * This class is the choosing theme menu window, that shows a group of buttons
+ * relative to the game themes you want to choose.
  */
 public class ThemeMenu extends GameFrameImpl {
 
@@ -33,7 +33,7 @@ public class ThemeMenu extends GameFrameImpl {
     private final GameContext gameContext;
 
     /**
-     * Creates {@code ThemeMenu}.
+     * Creates a {@code ThemeMenu}.
      *
      * @param gameContext handler
      */
@@ -52,13 +52,11 @@ public class ThemeMenu extends GameFrameImpl {
     private void drawFrame() {
         final JPanel westCenterPanel = new GamePanelImpl(new BorderLayout());
         final JPanel eastCenterPanel = new GamePanelImpl(new BorderLayout());
-        final JPanel westInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
-        final JPanel eastInternalSouthPanel = new GamePanelImpl(new GridBagLayout());
-        this.northPanel = new GamePanelImpl(new GridBagLayout());
+        final JPanel westInternalSouthPanel = drawComponentInGridBagPanel(new BackButtonImpl(this.gameContext),
+                                                                            DISTANCE_BUTTON);
+        final JPanel eastInternalSouthPanel = drawComponentInGridBagPanel(new ExitButton(), DISTANCE_BUTTON);
+        this.northPanel = drawComponentInGridBagPanel(new ChooseThemeLabelImpl(), DISTANCE_LABEL);
         this.centerPanel = new GamePanelImpl(new BorderLayout());
-        drawComponentInPanel(northPanel, new ChooseThemeLabelImpl(), DISTANCE_LABEL);
-        drawComponentInPanel(westInternalSouthPanel, new BackButtonImpl(this.gameContext), DISTANCE_BUTTON);
-        drawComponentInPanel(eastInternalSouthPanel, new ExitButton(), DISTANCE_BUTTON);
         westCenterPanel.add(new SoraButtonImpl(this, this.gameContext), BorderLayout.NORTH);
         westCenterPanel.add(new ZeldaButtonImpl(this, this.gameContext), BorderLayout.CENTER);
         westCenterPanel.add(westInternalSouthPanel, BorderLayout.SOUTH);
