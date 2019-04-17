@@ -19,7 +19,7 @@ import game.utilities.Position;
 import game.world.World;
 
 /**
- * This class represents the player, with its components.
+ * This class represents the player entity, with its components (graphics, input and physics).
  */
 public class Player extends AbstractEntity {
 
@@ -33,11 +33,12 @@ public class Player extends AbstractEntity {
     private int doorDelay;
 
     /**
-     * Constructor.
-     * @param position : set player position
-     * @param breakable : set if it's breakable or not
-     * @param sprites : object that contains every player's sprite
-     * @param world : world reference
+     * Creates {@code Player}.
+     *
+     * @param position to set player position
+     * @param breakable indicates if the entity is breakable or not
+     * @param sprites object that contains every player's sprite
+     * @param world reference
      */
     public Player(final Position position, final Solidity breakable, final PlayerSprites sprites, final World world) {
         super(position, breakable, world);
@@ -70,7 +71,9 @@ public class Player extends AbstractEntity {
     }
 
     /**
-     * @return player input component
+     * Gets the player's input component.
+     *
+     * @return {@link PlayerInputComponentImpl}
      */
     public PlayerInputComponent getInput() {
         return this.input;
@@ -92,23 +95,6 @@ public class Player extends AbstractEntity {
         this.input.processInput();
     }
 
-    private void checkKey() {
-        if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
-            this.key.get().getAction().execute(this);
-        }
-    }
-
-    private void checkWinGame() {
-        if (this.door.isOpen() && this.physics.checkGenericCollision(door)) {
-            this.doorDelay++;
-        } else if (this.doorDelay > 0) {
-            this.doorDelay = 0;
-        }
-        if (this.doorDelay >= DOOR_DELAY) {
-            this.getWorld().getGameContext().requestWinningState();
-        }
-    }
-
     /**
      * {@inheritDoc}
      */
@@ -125,6 +111,23 @@ public class Player extends AbstractEntity {
             this.door.open();
             this.getWorld().removeObject(this.key.get());
             this.key = Optional.empty();
+        }
+    }
+
+    private void checkKey() {
+        if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
+            this.key.get().getAction().execute(this);
+        }
+    }
+
+    private void checkWinGame() {
+        if (this.door.isOpen() && this.physics.checkGenericCollision(door)) {
+            this.doorDelay++;
+        } else if (this.doorDelay > 0) {
+            this.doorDelay = 0;
+        }
+        if (this.doorDelay >= DOOR_DELAY) {
+            this.getWorld().getGameContext().requestWinningState();
         }
     }
 

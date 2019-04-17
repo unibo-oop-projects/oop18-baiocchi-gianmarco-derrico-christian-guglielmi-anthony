@@ -9,7 +9,7 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
- * Class that store a sound.
+ * Class that stores a sound, and it plays it.
  */
 public class SoundImpl implements Sound {
 
@@ -17,11 +17,12 @@ public class SoundImpl implements Sound {
     private final Clip clip;
 
     /**
-     * Constructor for a sound.
-     * @param path : audio file
-     * @throws UnsupportedAudioFileException : wrong audio file format
-     * @throws IOException : problem during input/output
-     * @throws LineUnavailableException : audio line can't be opened because it is unavailable
+     * Creates {@code SoundImpl}.
+     *
+     * @param path to load the audio file
+     * @throws UnsupportedAudioFileException wrong audio file format
+     * @throws IOException problem during input/output
+     * @throws LineUnavailableException audio line can't be opened because it's unavailable
      */
     public SoundImpl(final String path) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         final AudioInputStream ais = AudioSystem.getAudioInputStream(this.getClass().getResource(path));
@@ -54,4 +55,5 @@ public class SoundImpl implements Sound {
     public boolean isPlaying() {
         return this.clip.isRunning();
     }
+
 }

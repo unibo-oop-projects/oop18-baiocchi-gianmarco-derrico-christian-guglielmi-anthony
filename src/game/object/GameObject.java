@@ -6,7 +6,7 @@ import java.awt.geom.Rectangle2D;
 import game.utilities.Position;
 
 /**
- * This interface declares all method of all the objects in the game.
+ * This interface declares all method of all objects in the game.
  */
 public interface GameObject {
 
@@ -34,7 +34,7 @@ public interface GameObject {
     /**
      * Renders object's sprite.
      * 
-     * @param g : component that draw the sprite
+     * @param g component that draw the sprite
      */
     void render(Graphics2D g);
 }

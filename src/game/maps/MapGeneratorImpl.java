@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import game.graphics.SpriteSheet;
-import game.objects.blocks.Block;
 import game.utilities.FrameSizeUtils;
 import game.utilities.Position;
 import game.world.GameObjectFactory;
@@ -41,16 +40,8 @@ public class MapGeneratorImpl implements MapGenerator {
      * {@inheritDoc}
      */
     @Override
-    public Set<Block> getRandomUnbreakableBlocksLayout() {
-        return this.map.getMapLayout();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Set<Position> getFreePositions() {
-        return this.freePositions;
+    public GameMap getMapType() {
+        return this.map;
     }
 
     private void initializeFreePositions() {

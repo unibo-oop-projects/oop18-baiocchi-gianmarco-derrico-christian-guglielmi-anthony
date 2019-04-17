@@ -17,7 +17,9 @@ public interface Sound {
 
     /**
      * Gets the sound state.
+     *
      * @return true if sound is playing, otherwise false
      */
     boolean isPlaying();
+
 }

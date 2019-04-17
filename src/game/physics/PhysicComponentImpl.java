@@ -13,9 +13,9 @@ public class PhysicComponentImpl implements PhysicComponent {
     private final GameObject object;
 
     /**
-     * Creates a physic component.
+     * Creates a {@code PhysicComponentImpl}.
      * 
-     * @param object : the entire object
+     * @param object the entire object
      */
     public PhysicComponentImpl(final GameObject object) {
         this.object = object;

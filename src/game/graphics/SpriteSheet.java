@@ -8,7 +8,7 @@ import javax.imageio.ImageIO;
 import game.utilities.FrameSizeUtils;
 
 /**
- * Class that loads a sprite sheet from path.
+ * Class that loads and stores a sprite sheet from a path.
  */
 public class SpriteSheet {
 
@@ -21,19 +21,21 @@ public class SpriteSheet {
     private final BufferedImage sheet;
 
     /**
-     * Constructor.
-     * @param path : sprite sheet location
-     * @throws IOException : while loading
+     * Creates {@code SpriteSheet}.
+     *
+     * @param path to load the sprite sheet
+     * @throws IOException launched while loading
      */
     public SpriteSheet(final String path) throws IOException {
         this.sheet = ImageIO.read(getClass().getResource(path));
     }
 
     /**
-     * Get a single sprite from sheet.
-     * @param x : coordinate to select the sprite
-     * @param y : coordinate to select the sprite
-     * @return a buffered image of the sprite
+     * Gets a single sprite taken from sheet.
+     *
+     * @param x coordinate to select the {@link Sprite}
+     * @param y coordinate to select the {@link Sprite}
+     * @return a buffered image of the {@link Sprite}
      */
     public BufferedImage getSingleSprite(final int x, final int y) {
         return this.sheet.getSubimage(x * REAL_SPRITE_SIZE - REAL_SPRITE_SIZE,
@@ -42,8 +44,9 @@ public class SpriteSheet {
     }
 
     /**
-     * Getter for sprite size to draw.
-     * @return the sprite size to use in game
+     * Gets the sprite size to draw it.
+     *
+     * @return the {@link Sprite} size used in game
      */
     public int getSpriteSize() {
         return SPRITE_SIZE_IN_GAME;

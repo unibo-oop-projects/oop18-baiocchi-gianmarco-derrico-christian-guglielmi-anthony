@@ -6,7 +6,8 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
- * This class stores .
+ * This class stores any sound and any sprite about the game theme.
+ * It takes a folder to specify which theme to choose.
  */
 public class ThemeImpl implements Theme {
 

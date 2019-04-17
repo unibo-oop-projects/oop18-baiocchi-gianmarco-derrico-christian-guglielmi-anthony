@@ -10,32 +10,36 @@ import game.utilities.Position;
  */
 public interface Graph {
 
-    /**Indicates if a node is present or not in the Graph.
-     * @param position : position of a tile.
-     * @return a boolean that indicates if a node is present in the Graph.
+    /**Indicates if a node is present or not in graph.
+     *
+     * @param position of a node
+     * @return true if a node is present in the graph, otherwise false
      */
     boolean containsNode(Position position);
 
     /**
      * Gets a {@link Direction} path from a source node to a destination node.
-     * @param s : source node position.
-     * @param t : destination node position.
-     * @return a direction list that links source to destination.
+     *
+     * @param source node position
+     * @param destination node position
+     * @return list of {@link Direction} that links source to destination
      */
-    List<Direction> search(Position s, Position t);
+    List<Direction> search(Position source, Position destination);
 
     /**
      * Adds a node to the graph.
-     * @param pos : position of the node that has to be added to the Graph.
+     *
+     * @param position of the node that has to be added to the graph
      */
-    void addNode(Position pos);
+    void addNode(Position position);
 
     /**
-     * Adds an Edge from source node to destination node.
-     * @param source : position of source node.
-     * @param destination : position of destination node.
-     * @param dir : direction of Edge.
+     * Adds an edge from source node to destination node.
+     *
+     * @param sourcePosition {@link Position} of source node
+     * @param destinationPosition {@link Position} of destination node
+     * @param direction of edge
      */
-    void addEdge(Position source, Position destination, Direction dir);
+    void addEdge(Position sourcePosition, Position destinationPosition, Direction direction);
 
 }

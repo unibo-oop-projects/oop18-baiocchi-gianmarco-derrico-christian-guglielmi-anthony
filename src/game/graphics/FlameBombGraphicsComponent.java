@@ -8,7 +8,7 @@ import game.objects.entities.AliveObject;
 import game.theme.AbstractFlameBombSprites;
 
 /**
- * Abstract class to manage bomb and flames animations.
+ * This class manages any alive object graphics component in the game.
  */
 public class FlameBombGraphicsComponent implements GraphicsComponent {
 
@@ -21,9 +21,10 @@ public class FlameBombGraphicsComponent implements GraphicsComponent {
     private int updateFrame;
 
     /**
-     * It builds a graphics component for bomb and flames.
-     * @param sprites to animate flames and bomb
-     * @param object reference to represents by sprites
+     * Creates {@code FlameBombGraphicsComponent}.
+     *
+     * @param sprites to animate an alive object
+     * @param object reference to draw it with its {@link Sprite}
      */
     public FlameBombGraphicsComponent(final AbstractFlameBombSprites sprites, final AliveObject object) {
         this.frame = 0;
@@ -38,14 +39,12 @@ public class FlameBombGraphicsComponent implements GraphicsComponent {
     @Override
     public void render(final Graphics2D g) {
         this.nextFrame();
+        System.out.println(Thread.currentThread());
         g.drawImage(this.sprites.getSprites().get(this.frame).getImage(),
                 AffineTransform.getTranslateInstance(this.object.getPosition().getX(),
                                                      this.object.getPosition().getY()), null);
     }
 
-    /**
-     * Calculates next index frame to show.
-     */
     private void nextFrame() {
         this.updateFrame++;
         if (this.updateFrame % FRAME_DELAY == 0) {
@@ -54,4 +53,5 @@ public class FlameBombGraphicsComponent implements GraphicsComponent {
             this.frame = this.frame >= this.sprites.getNumMaxSprites() ? 0 : this.frame;
         }
     }
+
 }

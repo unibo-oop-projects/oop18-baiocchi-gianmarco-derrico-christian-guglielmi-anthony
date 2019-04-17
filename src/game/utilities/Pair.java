@@ -2,8 +2,9 @@ package game.utilities;
 
 /**
  * Utility class that models a couple of generic values.
- * @param <X> : First value.
- * @param <Y> : Second value.
+ *
+ * @param <X> first value
+ * @param <Y> second value
  */
 public class Pair<X, Y> {
 
@@ -11,9 +12,10 @@ public class Pair<X, Y> {
     private final Y second;
 
     /**
-     * Builds a pair.
-     * @param first : first value.
-     * @param second : second value.
+     * Creates {@code Pair}.
+     *
+     * @param first value
+     * @param second value
      */
     public Pair(final X first, final Y second) {
         this.first = first;
@@ -22,7 +24,8 @@ public class Pair<X, Y> {
 
     /**
      * Gets first value.
-     * @return first value.
+     *
+     * @return first value
      */
     public X getFirst() {
         return this.first;
@@ -30,7 +33,8 @@ public class Pair<X, Y> {
 
     /**
      * Gets second value.
-     * @return second value.
+     *
+     * @return second value
      */
     public Y getSecond() {
         return this.second;

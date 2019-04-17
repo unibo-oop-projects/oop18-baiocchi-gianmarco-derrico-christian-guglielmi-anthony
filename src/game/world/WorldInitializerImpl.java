@@ -35,8 +35,8 @@ public class WorldInitializerImpl implements WorldInitializer {
     private final MapGenerator map;
 
     /**
-     * Creates the world initializer.
-     * 
+     * Creates {@code WorldInitializerImpl} that initialize world's objects.
+     *
      * @param theme objects theme
      */
     public WorldInitializerImpl(final Theme theme) {
@@ -49,7 +49,7 @@ public class WorldInitializerImpl implements WorldInitializer {
      */
     @Override
     public Set<Position> initializeFreeTiles() {
-        return this.map.getFreePositions();
+        return this.map.getMapType().getFreePositions();
     }
 
     /**
@@ -57,7 +57,7 @@ public class WorldInitializerImpl implements WorldInitializer {
      */
     @Override
     public Set<Block> initializeUnbreakableBlocks(final Set<Position> freeTiles) {
-        final Set<Block> unbrekableBlocks = this.map.getRandomUnbreakableBlocksLayout();
+        final Set<Block> unbrekableBlocks = this.map.getMapType().getMapLayout();
         freeTiles.removeAll(unbrekableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
         return unbrekableBlocks;
     }
@@ -72,11 +72,12 @@ public class WorldInitializerImpl implements WorldInitializer {
         final Set<Integer> positions = IntStream.range(0, nBreakableBlocks)
                 .mapToObj(i -> r.nextInt(freeTiles.size() - this.getSafeZone().size()))
                 .collect(Collectors.toSet());
-        final Set<Block> breakableBlocks = positions.stream()
+        final Set<Block> breakableBlocks = this.getProtectiveBlocks();
+        breakableBlocks.addAll(positions.stream()
                 .map(i -> factory.createBreakableBlock(freeTiles.stream()
                         .filter(p -> !this.getSafeZone().stream().filter(q -> q.equals(p)).findFirst().isPresent())
                         .collect(Collectors.toList()).get(i)))
-                .collect(Collectors.toSet());
+                .collect(Collectors.toSet()));
         freeTiles.removeAll(breakableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
         return breakableBlocks;
     }
@@ -172,5 +173,16 @@ public class WorldInitializerImpl implements WorldInitializer {
                         .collect(Collectors.toSet()))
                 .forEach(s -> safeZone.addAll(s));
         return safeZone;
+    }
+
+    private Set<Block> getProtectiveBlocks() {
+        final Set<Block> blocks = new HashSet<>();
+        blocks.add(this.factory.createBreakableBlock(
+                   new Position(END_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME)));
+        blocks.add(this.factory.createBreakableBlock(
+                new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                             END_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME)));
+        return blocks;
     }
 }

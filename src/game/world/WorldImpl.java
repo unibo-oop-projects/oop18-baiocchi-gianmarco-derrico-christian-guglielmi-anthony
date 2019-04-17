@@ -29,7 +29,7 @@ import game.utilities.GameTimer;
 import game.utilities.PlayerScore;
 import game.utilities.PlayerScoreImpl;
 import game.utilities.Position;
-import menu.frame.GameRunning;
+import menu.frame.WorldGraphicComponentImpl;
 
 /**
  * This class manages the whole game world.
@@ -64,13 +64,13 @@ public class WorldImpl implements World {
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
     private Player player;
-    private final GameRunning graphicComponent;
+    private final WorldGraphicComponentImpl graphicComponent;
     private final GameContext gameContext;
     private final GameTimer timer;
     private final PlayerScore score;
 
     /**
-     * Creates the world.
+     * Creates a {@code WorldImpl}.
      *
      * @param theme the theme of the sprite
      * @param gameContext the game context handler.
@@ -85,7 +85,7 @@ public class WorldImpl implements World {
         this.flames = new LinkedBlockingQueue<>();
         this.pickableObjects = new HashSet<>();
         this.createLevel();
-        this.graphicComponent = new GameRunning(this);
+        this.graphicComponent = new WorldGraphicComponentImpl(this);
         this.timer = new GameTimer();
         this.score = new PlayerScoreImpl();
     }
@@ -166,12 +166,12 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public GameRunning getRunningFrame() {
+    public WorldGraphicComponentImpl getGraphicComponent() {
         return this.graphicComponent;
     }
 
     /**
-     * @return the gameContext
+     * {@inheritDoc}
      */
     @Override
     public GameContext getGameContext() {

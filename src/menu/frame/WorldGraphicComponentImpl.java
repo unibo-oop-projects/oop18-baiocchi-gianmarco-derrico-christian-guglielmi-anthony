@@ -11,21 +11,18 @@ import menu.frame.components.WorldCanvasImpl;
 /**
  * This class is the JFrame of running state.
  */
-public class GameRunning extends GameFrameImpl {
+public class WorldGraphicComponentImpl extends GameFrameImpl {
 
-    /**
-     *
-     */ 
     private static final long serialVersionUID = 1L;
     private final WorldCanvas canvas;
     private final GameInfoRunningPanel panel;
 
     /**
-     * Creates the running frame.
+     * Creates {@code WorldGraphicComponentImpl}.
      * 
      * @param world the link to {@link World}
      */
-    public GameRunning(final World world) {
+    public WorldGraphicComponentImpl(final World world) {
         super();
         this.canvas = new WorldCanvasImpl(world, world.getTheme());
         this.panel = new GameInfoRunningPanel(world);
@@ -33,7 +30,7 @@ public class GameRunning extends GameFrameImpl {
     }
 
     /**
-     * Renders all the components.
+     * Renders all world's objects.
      */
     public void render() {
         this.canvas.render();

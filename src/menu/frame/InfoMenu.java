@@ -25,9 +25,10 @@ public class InfoMenu extends GameFrameImpl {
     private static final double IMAGE_SCALE = 0.6;
 
     /**
-     *  It builds the info window with back button on bottom,
+     *  Creates {@code InfoMenu} window with back button on bottom,
      *  info label on top, and a little game description in the center.
-     *  @param gameContext the game context handler.
+     *
+     *  @param gameContext handler.
      */
     public InfoMenu(final GameContext gameContext) {
         super(new BorderLayout());

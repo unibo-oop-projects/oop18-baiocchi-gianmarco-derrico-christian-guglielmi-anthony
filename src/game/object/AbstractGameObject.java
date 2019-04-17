@@ -12,7 +12,7 @@ public abstract class AbstractGameObject implements GameObject {
     private final Position position;
 
     /**
-     * Creates a game object.
+     * Creates a {@code AbstractGameObject}.
      * 
      * @param breakable the possibility to break the object
      * @param position object's position

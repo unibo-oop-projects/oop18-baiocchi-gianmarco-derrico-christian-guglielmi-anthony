@@ -16,7 +16,7 @@ public abstract class AbstractStillObject extends AbstractGameObject {
     private final PhysicComponent physicComponent;
 
     /**
-     * Creates a still object.
+     * Creates an {@code AbstractStillObject}.
      * 
      * @param breakable the possibility to break the object
      * @param position object's position

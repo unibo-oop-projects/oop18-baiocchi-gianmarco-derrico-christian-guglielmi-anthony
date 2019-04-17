@@ -15,16 +15,17 @@ import game.utilities.Position;
 public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
 
     /**
-     * Builds {@code GhostGraphicComponent}.
-     * @param entity : GhostEnemy to draw.
-     * @param sprites : Ghost sprite images.
+     * Creates {@code GhostGraphicComponent}.
+     *
+     * @param entity GhostEnemy to draw
+     * @param sprites Ghost {@link Sprite} images
      */
     public GhostGraphicComponent(final AbstractEntity entity, final AbstractEntitySprites sprites) {
         super(entity, sprites);
     }
 
     /**
-     * Renders BalloomEnemy only if they are not on a Block or a Bomb.
+     * {@inheritDoc}
      */
     @Override
     public void render(final Graphics2D graphics) {

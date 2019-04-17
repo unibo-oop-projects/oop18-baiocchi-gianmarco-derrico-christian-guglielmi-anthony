@@ -11,7 +11,7 @@ public class WinningState implements GameState {
     private final GameMenuWinning menuWinning;
 
     /**
-     * Creates a WinningState.
+     * Creates a {@code WinningState}.
      * 
      * @param gameContext the game context handler. 
      */

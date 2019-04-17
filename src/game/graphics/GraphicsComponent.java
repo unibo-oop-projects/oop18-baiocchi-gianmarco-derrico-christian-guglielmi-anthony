@@ -9,8 +9,8 @@ public interface GraphicsComponent {
 
     /**
      * Renders method for any component.
-     * 
-     * @param g : graphics to draw.
+     *
+     * @param g graphics to draw.
      */
     void render(Graphics2D g);
 }

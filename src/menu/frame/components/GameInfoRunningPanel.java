@@ -29,7 +29,7 @@ public class GameInfoRunningPanel extends GamePanelImpl {
     private final JLabel key;
 
     /**
-     * Creates a new GameInfoRunningPanel.
+     * Creates a {@code GameInfoRunningPanel}.
      * 
      * @param world link to {@link WorldImpl}
      */

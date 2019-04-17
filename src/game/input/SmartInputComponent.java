@@ -15,21 +15,23 @@ import game.utilities.Pair;
 import game.utilities.Position;
 
 /**
- * This realizes {@link EnemyInputComponent}.
+ * This class models a {@link EnemyInputComponent}.
  * It determines the SmartEnemy's behavior: a path of {@link Direction} is calculated
- * and used in order to guide the SmartEnemy.
+ * and used in order to guide the SmartEnemy to the player.
  */
 public class SmartInputComponent extends AbstractInputComponent implements EnemyInputComponent {
 
     private final double pixelOnSecond;
+
     private int difficultyLevel = 1;
     private int tileNumber;
     private Graph graph;
 
     /**
      * Builds {@code SmartInputComponent}.
-     * @param entity : {@link DynamicObject} that gains the input.
-     * @param distance distance covered by the enemy in a second.
+     *
+     * @param entity {@link DynamicObject}.
+     * @param distance covered by the enemy in a second.
      */
     public SmartInputComponent(final DynamicObject entity, final double distance) {
         super(entity);
@@ -49,7 +51,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
      */
     @Override
     public void incrementDifficultyLevel() {
-        this.difficultyLevel++;
+        this.difficultyLevel += 1;
     }
 
     /**
