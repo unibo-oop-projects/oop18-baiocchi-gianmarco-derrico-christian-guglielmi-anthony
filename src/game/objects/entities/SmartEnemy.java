@@ -17,7 +17,7 @@ import game.world.World;
  */
 public class SmartEnemy extends AbstractEnemy implements Enemy {
 
-    private static final double SMART_TILE_PER_SECOND = 1.5;
+    private static final double SMART_TILE_PER_SECOND = 2.5;
     private static final int SMART_ENEMY_SCORE = 50;
     private final EnemyInputComponent smartInputComponent;
     private final GraphicsComponent gfxBalloomComponent;
