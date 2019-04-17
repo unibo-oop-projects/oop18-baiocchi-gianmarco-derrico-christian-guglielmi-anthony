@@ -22,9 +22,9 @@ public class GameMenuWinning extends AbstractGameMenu {
     private static final double SCALE = 0.6;
 
     /**
-     * Creates the {@code GameMenuWinning}.
+     * Creates a {@code GameMenuWinning}.
      * 
-     * @param gameContext the game context handler. 
+     * @param gameContext the {@link GameContext} handler. 
      */
     public GameMenuWinning(final GameContext gameContext) {
         super(gameContext, new GameImgIcon(IMAGE_URL_WINNING, SCALE, Image.SCALE_DEFAULT));

@@ -3,12 +3,11 @@ package menu.frame.buttons;
 import game.state.GameContext;
 
 /**
- * This class extends {@link GameButtonImpl}. It allows easy management of the
- * commons behaviors and settings of the NewGame button in case of one or
- * multiple uses within its own program. For further information see
- * {@link JButton} super class.
+ * This class extends {@link AbstractGameButton}. It allows easy management of
+ * the commons behaviors and settings of the NewGame button in case of one or
+ * multiple uses within its own program.
  */
-public class NewGameButton extends GameButtonImpl {
+public class NewGameButton extends AbstractGameButton {
 
     /**
      * 
@@ -18,12 +17,13 @@ public class NewGameButton extends GameButtonImpl {
     private static final String START = "NEW GAME";
 
     /**
-     * Creates a "new game" button.
+     * Creates a {@code NewGameButton}.
      * 
-     * @param gameContext the game context handler. 
+     * @param gameContext the {@link GameContext} handler
      */
     public NewGameButton(final GameContext gameContext) {
         super(START);
         super.addActionListener(l -> gameContext.requestChooseThemeState());
     }
+
 }

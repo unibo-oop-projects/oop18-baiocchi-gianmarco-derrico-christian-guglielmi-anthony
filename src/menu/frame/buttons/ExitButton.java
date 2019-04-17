@@ -1,11 +1,11 @@
 package menu.frame.buttons;
 
 /**
- * This class extends {@link GameButtonImpl}. It allows easy management
- * of the commons behaviors and settings of the Exit button in case of one or
+ * This class extends {@link AbstractGameButton}. It allows easy management of
+ * the commons behaviors and settings of the Exit button in case of one or
  * multiple uses within its own program.
  */
-public class ExitButton extends GameButtonImpl {
+public class ExitButton extends AbstractGameButton {
 
     /**
      * 
@@ -14,10 +14,11 @@ public class ExitButton extends GameButtonImpl {
     private static final String EXIT = "EXIT";
 
     /**
-     * Creates a exit game button.
+     * Creates a {@code ExitButton}.
      */
     public ExitButton() {
         super(EXIT);
         super.addActionListener(l -> System.exit(0));
     }
+
 }

@@ -1,19 +1,20 @@
 package game.state;
 
+import javax.swing.JFrame;
+
 import menu.frame.GameMenuWinning;
 
 /**
- * This class models the state of win in the game.
- * It models {@link GameState}.
+ * The {@link GameState} that's run the {@link GameMenuWinning}.
  */
 public class WinningState implements GameState {
 
-    private final GameMenuWinning menuWinning;
+    private final JFrame menuWinning;
 
     /**
      * Creates a {@code WinningState}.
      * 
-     * @param gameContext the game context handler. 
+     * @param gameContext the {@link GameContext} handler. 
      */
     public WinningState(final GameContext gameContext) {
         this.menuWinning = new GameMenuWinning(gameContext);

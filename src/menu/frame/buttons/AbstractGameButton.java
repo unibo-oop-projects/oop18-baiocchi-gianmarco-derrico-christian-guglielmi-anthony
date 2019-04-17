@@ -14,9 +14,9 @@ import menu.mouselisteners.MenuMouseListener;
 import sounds.SoundImpl;
 
 /**
- * This abstract class extends {@link JButton}, and must be implemented to
- * standardize the game design. This class allows easy management of the common
- * basic settings of the game button. For further information see {@link JButton} super class.
+ * This class provides a skeletal implementation of game button and should be
+ * implemented to standardize the game design. This class allows easy management
+ * of the common basic settings of the game button.
  */
 public abstract class AbstractGameButton extends JButton {
 
@@ -28,12 +28,12 @@ public abstract class AbstractGameButton extends JButton {
     private static final String SOUND_PATH = "/ChooseThemeMenu/select.wav";
 
     /**
-     * the default menu button color. 
+     * The default menu button color.
      */
     public static final Color TEXT_BUTTON_COLOR = Color.YELLOW;
 
     /**
-     * Creates a button with no set text or icon.
+     * Constructor of {@code AbstractGameButton} with default setting.
      */
     public AbstractGameButton() {
         super();
@@ -50,9 +50,9 @@ public abstract class AbstractGameButton extends JButton {
     }
 
     /**
-     * Creates a button with initial text.
+     * Constructor of {@code AbstractGameButton} with default setting and text.
      * 
-     * @param textButton button with text.
+     * @param textButton the button with text.
      */
     public AbstractGameButton(final String textButton) {
         this();
@@ -60,18 +60,16 @@ public abstract class AbstractGameButton extends JButton {
     }
 
     /**
-     * Creates a button with an icon.
+     * Constructor of {@code AbstractGameButton} with default setting and
+     * {@link Icon}.
      * 
-     * @param icon the Icon image to display on the button.
+     * @param icon the {@link Icon} to display on the button.
      */
     public AbstractGameButton(final Icon icon) {
         this();
         super.setIcon(icon);
     }
 
-    /**
-     * It adds a new mouseListener to the button.
-     */
     private void loadMouseListener() {
         try {
             this.addMouseListener(new MenuMouseListener(new SoundImpl(SOUND_PATH), this));
@@ -79,4 +77,5 @@ public abstract class AbstractGameButton extends JButton {
             e.printStackTrace();
         }
     }
+
 }

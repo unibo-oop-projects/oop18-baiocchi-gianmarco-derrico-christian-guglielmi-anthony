@@ -1,6 +1,7 @@
 package game.state;
 
-import menu.frame.GameFrameImpl;
+import javax.swing.JFrame;
+
 import menu.frame.InfoMenu;
 
 /**
@@ -8,7 +9,7 @@ import menu.frame.InfoMenu;
  */
 public class InfoMenuState implements GameState {
 
-    private final GameFrameImpl info;
+    private final JFrame info;
 
     /**
      * Creates the {@code InfoMenuState}.
