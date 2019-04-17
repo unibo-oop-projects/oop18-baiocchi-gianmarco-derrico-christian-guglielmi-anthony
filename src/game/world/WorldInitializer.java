@@ -5,7 +5,7 @@ import java.util.Set;
 import game.objects.blocks.Block;
 import game.objects.blocks.Door;
 import game.objects.blocks.PickableObject;
-import game.objects.entities.DynamicObject;
+import game.objects.entities.Enemy;
 import game.objects.entities.Player;
 import game.utilities.Position;
 
@@ -67,6 +67,6 @@ public interface WorldInitializer {
      * @param world where to add the enemies
      * @return a set of enemies
      */
-    Set<DynamicObject> initializeEnemies(Set<Position> freeTiles, World world);
+    Set<Enemy> initializeEnemies(Set<Position> freeTiles, World world);
 
 }

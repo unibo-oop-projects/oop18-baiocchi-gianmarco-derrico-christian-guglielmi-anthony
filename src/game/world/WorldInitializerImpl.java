@@ -12,7 +12,7 @@ import game.maps.MapGeneratorImpl;
 import game.objects.blocks.Block;
 import game.objects.blocks.Door;
 import game.objects.blocks.PickableObject;
-import game.objects.entities.DynamicObject;
+import game.objects.entities.Enemy;
 import game.objects.entities.Player;
 import game.theme.Theme;
 import game.utilities.FrameSizeUtils;
@@ -116,12 +116,12 @@ public class WorldInitializerImpl implements WorldInitializer {
      * {@inheritDoc}
      */
     @Override
-    public Set<DynamicObject> initializeEnemies(final Set<Position> freeTiles, final World world) {
+    public Set<Enemy> initializeEnemies(final Set<Position> freeTiles, final World world) {
         final Random r = new Random();
         final Set<Integer> positions = IntStream.range(0, N_ENEMIES)
                                         .mapToObj(n -> r.nextInt(freeTiles.size() - this.getSafeZone().size()))
                                         .collect(Collectors.toSet());
-        final Set<DynamicObject> enemies = new HashSet<>();
+        final Set<Enemy> enemies = new HashSet<>();
         enemies.addAll(
                       positions.stream()
                                .limit(N_GHOST_ENEMY)

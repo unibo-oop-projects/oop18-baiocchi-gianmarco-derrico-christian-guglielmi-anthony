@@ -20,7 +20,7 @@ import game.objects.blocks.Bomb;
 import game.objects.blocks.Door;
 import game.objects.blocks.Flame;
 import game.objects.blocks.PickableObject;
-import game.objects.entities.DynamicObject;
+import game.objects.entities.Enemy;
 import game.objects.entities.Player;
 import game.state.GameContext;
 import game.theme.Theme;
@@ -53,11 +53,10 @@ public class WorldImpl implements World {
      */
     public static final int LOWER_BOUND_IN_PIXEL = 0 + SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int N_BOMBS = 5;
-    private static final int ENEMY_SCORE = 10;
     private final Theme theme;
     private final Set<Block> blocks;
     private final Set<Position> freeTiles;
-    private final Set<DynamicObject> enemies;
+    private final Set<Enemy> enemies;
     private final BlockingQueue<Bomb> bombs;
     private final BlockingQueue<Flame> flames;
     private Door door;
@@ -209,7 +208,7 @@ public class WorldImpl implements World {
             }
         } else if (this.enemies.contains(object)) {
             this.enemies.remove(object);
-            this.score.addScore(ENEMY_SCORE);
+            this.score.addScore(((Enemy) object).getEnemyScore());
         } else if (this.bombs.contains(object)) {
             this.bombs.poll();
         } else if (this.flames.contains(object)) {

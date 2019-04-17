@@ -20,6 +20,7 @@ import game.objects.blocks.Bomb;
 import game.objects.blocks.Door;
 import game.objects.blocks.PickableObject;
 import game.objects.entities.DynamicObject;
+import game.objects.entities.Enemy;
 import game.theme.Theme;
 import game.theme.ThemeImpl;
 import game.utilities.GameTimer;
@@ -108,7 +109,7 @@ public class TestWorld {
                                            .stream()
                                            .map(b -> b.getPosition())
                                            .collect(Collectors.toSet()));
-        final Set<DynamicObject> enemies = initializer.initializeEnemies(freePositions, world);
+        final Set<Enemy> enemies = initializer.initializeEnemies(freePositions, world);
         for (final DynamicObject enemy : enemies) {
             Assert.assertFalse(enemies.stream()
                                       .filter(e -> !e.equals(enemy))
