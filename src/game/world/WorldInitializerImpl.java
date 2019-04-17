@@ -36,7 +36,7 @@ public class WorldInitializerImpl implements WorldInitializer {
 
     /**
      * Creates {@code WorldInitializerImpl} that initialize world's objects.
-     * 
+     *
      * @param theme objects theme
      */
     public WorldInitializerImpl(final Theme theme) {
@@ -49,7 +49,7 @@ public class WorldInitializerImpl implements WorldInitializer {
      */
     @Override
     public Set<Position> initializeFreeTiles() {
-        return this.map.getFreePositions();
+        return this.map.getMapType().getFreePositions();
     }
 
     /**
@@ -57,7 +57,7 @@ public class WorldInitializerImpl implements WorldInitializer {
      */
     @Override
     public Set<Block> initializeUnbreakableBlocks(final Set<Position> freeTiles) {
-        final Set<Block> unbrekableBlocks = this.map.getRandomUnbreakableBlocksLayout();
+        final Set<Block> unbrekableBlocks = this.map.getMapType().getMapLayout();
         freeTiles.removeAll(unbrekableBlocks.stream().map(b -> b.getPosition()).collect(Collectors.toSet()));
         return unbrekableBlocks;
     }

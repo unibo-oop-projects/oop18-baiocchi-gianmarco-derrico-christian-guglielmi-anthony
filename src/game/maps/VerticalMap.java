@@ -25,7 +25,7 @@ public class VerticalMap extends AbstractGameMap {
      * @param factory {@link GameObjectFactory} to create blocks
      */
     public VerticalMap(final Set<Position> freePositions, final GameObjectFactory factory) {
-        super();
+        super(freePositions);
         this.getMapLayout().addAll(freePositions.stream()
                                                 .filter(p -> (p.getX() / SPRITE_SIZE) >= EVEN_INDEX
                                                               && (p.getX() / SPRITE_SIZE) < NUM_TILES - EVEN_INDEX

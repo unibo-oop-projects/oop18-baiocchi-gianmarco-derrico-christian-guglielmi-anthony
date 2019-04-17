@@ -22,7 +22,7 @@ public class NormalMap extends AbstractGameMap {
      * @param factory {@link GameObjectFactory} to create blocks
      */
     public NormalMap(final Set<Position> freePositions, final GameObjectFactory factory) {
-        super();
+        super(freePositions);
         this.getMapLayout().addAll(freePositions.stream()
                                                 .filter(p -> (p.getX() / SPRITE_SIZE) % EVEN_INDEX == 0
                                                               && (p.getY() / SPRITE_SIZE) % EVEN_INDEX == 0)
