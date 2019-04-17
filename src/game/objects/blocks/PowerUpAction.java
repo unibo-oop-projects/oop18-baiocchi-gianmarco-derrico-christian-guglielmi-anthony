@@ -1,6 +1,6 @@
 package game.objects.blocks;
 
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 
 /**
  * This functional interface is created for the propriety of any pickable object.
@@ -12,5 +12,5 @@ public interface PowerUpAction {
      * 
      * @param p player that takes the power up
      */
-    void execute(Player p);
+    void execute(PlayerImpl p);
 }

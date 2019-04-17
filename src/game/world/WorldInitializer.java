@@ -6,7 +6,7 @@ import game.objects.blocks.Block;
 import game.objects.blocks.Door;
 import game.objects.blocks.PickableObject;
 import game.objects.entities.Enemy;
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 import game.utilities.Position;
 
 /**
@@ -58,7 +58,7 @@ public interface WorldInitializer {
      * @param world where to add the player
      * @return the player
      */
-    Player initializePlayer(World world);
+    PlayerImpl initializePlayer(World world);
 
     /**
      * Initializes all enemies.

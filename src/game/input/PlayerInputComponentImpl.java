@@ -2,7 +2,7 @@ package game.input;
 
 import game.graphics.SpriteSheet;
 import game.objects.blocks.Bomb;
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 import game.physics.Direction;
 import game.utilities.Position;
 import game.world.World;
@@ -15,7 +15,7 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
     private static final int PIXEL_PER_SECOND = 4 * SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int INITIAL_LIMIT_BOMB = 2;
 
-    private final Player player;
+    private final PlayerImpl player;
     private final int limit;
 
     /**
@@ -23,7 +23,7 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
      *
      * @param player reference
      */
-    public PlayerInputComponentImpl(final Player player) {
+    public PlayerInputComponentImpl(final PlayerImpl player) {
         super(player);
         this.player = player;
         this.limit = INITIAL_LIMIT_BOMB;

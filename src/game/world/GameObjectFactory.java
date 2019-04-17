@@ -5,7 +5,7 @@ import game.objects.blocks.Door;
 import game.objects.blocks.PickableObject;
 import game.objects.entities.BalloomEnemy;
 import game.objects.entities.GhostEnemy;
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 import game.objects.entities.SmartEnemy;
 import game.utilities.Position;
 
@@ -15,13 +15,13 @@ import game.utilities.Position;
 public interface GameObjectFactory {
 
     /**
-     * Creates a {@link Player}.
+     * Creates a {@link PlayerImpl}.
      * 
      * @param position player's position.
      * @param world the world where to add the player
      * @return a new player
      */
-    Player createPlayer(Position position, World world);
+    PlayerImpl createPlayer(Position position, World world);
 
     /**
      * Creates a {@link BalloomEnemy}.
