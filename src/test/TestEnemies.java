@@ -34,16 +34,27 @@ import game.world.WorldImpl;
  */
 public class TestEnemies {
 
-    private static final int SECOND = 1000;
+    private static final int SECOND_TO_MILLISECOND = 1000;
     private static final int FPS = GameEngineImpl.FPS;
-    private static final int BALLOOM_DISTANCE = 2;
+    private static final int BALLOOM_COVERED_DISTANCE = 2;
     private static final int GAME_SCALE = SpriteSheet.SPRITE_SIZE_IN_GAME;
-    private static final int GHOST_ENEMY_NEW_X_COORDINATE = 5;
-    private static final int SMART_ENEMY_NEW_X_COORDINATE = 2;
+    private static final double GHOST_ENEMY_START_X_COORDINATE = 1.40;
+    private static final double GHOST_ENEMY_START_Y_COORDINATE = 1.00;
+    private static final double SMART_ENEMY_START_X_COORDINATE = 5.00;
+    private static final double SMART_ENEMY_START_Y_COORDINATE = 1.00;
+    private static final double BALLOOM_ENEMY_START_X_COORDINATE = 2.60;
+    private static final double BALLOOM_ENEMY_START_Y_COORDINATE = 1.80;
+    private static final double GHOST_ENEMY_NEW_X_COORDINATE = 5.00;
+    private static final double SMART_ENEMY_NEW_X_COORDINATE = 2.00;
     private static final double SMART_ENEMY_NEW_Y_COORDINATE = 1.6;
+    private static final double BALLOOM_ENEMY_NEW_Y_COORDINATE = 1;
+    private static final double BOMB_X_COORDINATE = 2.00;
+    private static final double BOMB_Y_COORDINATE = 2.00;
+    private static final double SAFE_BLOCK_X_COORDINATE = 3.00;
+    private static final double SAFE_BLOCK_Y_COORDINATE = 1.00;
 
     /**
-     * Test graph implementation for Smart Enemy.
+     * Test graph implementation.
      */
     @Test
     public void testGraph() {
@@ -85,13 +96,14 @@ public class TestEnemies {
     public void testEnemiesBehaviour() {
         //Enemy move test.
         final BalloomEnemy balloom = new BalloomEnemy(new Position(1 * GAME_SCALE, 1 * GAME_SCALE), null, null, null);
-        final double distance = (BALLOOM_DISTANCE * GAME_SCALE) * FPS;
+        final double distance = (BALLOOM_COVERED_DISTANCE * GAME_SCALE) * FPS;
         final RandomInputComponent randComponent = new RandomInputComponent(balloom, distance);
         final Position previousPos = new Position(balloom.getPosition());
         randComponent.createCommand(Direction.RIGHT, distance);
         randComponent.processInput();
-        balloom.getPhysics().move(SECOND);
-        Assert.assertEquals(balloom.getPosition(), new Position(previousPos.getX() + 2 * GAME_SCALE, previousPos.getY()));
+        balloom.getPhysics().move(SECOND_TO_MILLISECOND);
+        Assert.assertEquals(balloom.getPosition(),
+                                  new Position(previousPos.getX() + 2 * GAME_SCALE, previousPos.getY()));
     }
 
     /**
@@ -107,18 +119,25 @@ public class TestEnemies {
         final World world = new WorldImpl(theme, null);
         world.getGraphicComponent().dispose();
         //Game Objects initialization
-        final Bomb bomb = new Bomb(new Position(2 * GAME_SCALE, 2 * GAME_SCALE), null, world);
+        final Bomb bomb = new Bomb(new Position(BOMB_X_COORDINATE * GAME_SCALE,
+                                                BOMB_Y_COORDINATE * GAME_SCALE),
+                                   null, world);
         final Block safeBlock = world.getBlocks()
                                      .stream()
                                      .filter(p -> p.getPosition()
-                                                   .equals(new Position(3 * GAME_SCALE,
-                                                                       1 * GAME_SCALE)))
+                                                   .equals(new Position(SAFE_BLOCK_X_COORDINATE * GAME_SCALE,
+                                                                       SAFE_BLOCK_Y_COORDINATE * GAME_SCALE)))
                                      .findFirst()
                                      .get();
-        //Collision test
-        final GhostEnemy ghostEnemy = new GhostEnemy(new Position(1.4 * GAME_SCALE, 1 * GAME_SCALE), null, null, null);
-        final SmartEnemy smartEnemy = new SmartEnemy(new Position(5 * GAME_SCALE, 1 * GAME_SCALE), null, null, null);
-        final BalloomEnemy balloomEnemy = new BalloomEnemy(new Position(2.6 * GAME_SCALE, 1.8 * GAME_SCALE), null, null, null);
+        // Collision test
+        final GhostEnemy ghostEnemy = new GhostEnemy(
+                new Position(GHOST_ENEMY_START_X_COORDINATE * GAME_SCALE, GHOST_ENEMY_START_Y_COORDINATE * GAME_SCALE),
+                null, null, null);
+        final SmartEnemy smartEnemy = new SmartEnemy(
+                new Position(SMART_ENEMY_START_X_COORDINATE * GAME_SCALE, SMART_ENEMY_START_Y_COORDINATE * GAME_SCALE),
+                null, null, null);
+        final BalloomEnemy balloomEnemy = new BalloomEnemy(new Position(BALLOOM_ENEMY_START_X_COORDINATE * GAME_SCALE,
+                BALLOOM_ENEMY_START_Y_COORDINATE * GAME_SCALE), null, null, null);
         Assert.assertTrue(ghostEnemy.getPhysics().checkGenericCollision(world.getPlayer()));
         ghostEnemy.getPosition().setX(GHOST_ENEMY_NEW_X_COORDINATE * GAME_SCALE);
         Assert.assertFalse(ghostEnemy.getPhysics().checkGenericCollision(world.getPlayer()));
@@ -128,7 +147,7 @@ public class TestEnemies {
         smartEnemy.getPosition().setX(SMART_ENEMY_NEW_X_COORDINATE * GAME_SCALE);
         smartEnemy.getPosition().setY(SMART_ENEMY_NEW_Y_COORDINATE * GAME_SCALE);
         Assert.assertTrue(smartEnemy.getPhysics().checkGenericCollision(bomb));
-        balloomEnemy.getPosition().setY(1 * GAME_SCALE);
+        balloomEnemy.getPosition().setY(BALLOOM_ENEMY_NEW_Y_COORDINATE * GAME_SCALE);
         Assert.assertTrue(balloomEnemy.getPhysics().checkGenericCollision(safeBlock));
     }
 }
