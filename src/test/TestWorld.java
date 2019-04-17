@@ -12,6 +12,7 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import org.junit.Assert;
 import org.junit.Test;
 
+import game.graphics.SpriteSheet;
 import game.object.Solidity;
 import game.objects.blocks.Block;
 import game.objects.blocks.Bomb;
@@ -63,6 +64,8 @@ public class TestWorld {
         Assert.assertNotEquals(blockPosition.getY(), blockList.get(0).getPosition().getY(), 0);
         //Changed player position test
         final Position playerPosition = world.getPlayer().getPosition();
+        Assert.assertTrue(playerPosition.equals(new Position(SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                             SpriteSheet.SPRITE_SIZE_IN_GAME)));
         playerPosition.setX(playerPosition.getX() + 100);
         playerPosition.setY(playerPosition.getY() + 100);
         Assert.assertEquals(world.getPlayer().getPosition().getX(), playerPosition.getX(), 0);
@@ -98,13 +101,20 @@ public class TestWorld {
                                                  .isPresent());
         //Enemies positions test
         final WorldInitializer initializer = new WorldInitializerImpl(theme);
-        final Set<DynamicObject> enemies = initializer.initializeEnemies(initializer.initializeFreeTiles(), world);
+        final Set<Position> freePositions = initializer.initializeFreeTiles();
+        initializer.initializeUnbreakableBlocks(freePositions);
+        initializer.initializeBreakableBlocks(freePositions);
+        final Set<DynamicObject> enemies = initializer.initializeEnemies(freePositions, world);
         for (final DynamicObject enemy : enemies) {
             Assert.assertFalse(enemies.stream()
                                       .filter(e -> !e.equals(enemy))
                                       .filter(e -> e.getPosition().equals(enemy.getPosition()))
                                       .findAny()
                                       .isPresent());
+            Assert.assertTrue(freePositions.stream()
+                                           .filter(p -> p.equals(enemy.getPosition()))
+                                           .findAny()
+                                           .isPresent());
         }
     }
 
