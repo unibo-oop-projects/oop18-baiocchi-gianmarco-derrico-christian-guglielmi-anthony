@@ -3,6 +3,7 @@ package game.input;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import game.graphics.SpriteSheet;
 import game.objects.entities.DynamicObject;
@@ -27,7 +28,10 @@ public class RandomInputComponent extends AbstractInputComponent implements Enem
      */
     public RandomInputComponent(final DynamicObject en, final double distance) {
         super(en);
-        this.directions = Arrays.asList(Direction.values());
+        this.directions = Arrays.asList(Direction.values())
+                                .stream()
+                                .filter(d -> !d.equals(Direction.STOP))
+                                .collect(Collectors.toList());
         this.pixelToSeconds = (distance * SpriteSheet.SPRITE_SIZE_IN_GAME) * difficultyLvl;
         this.randomizer = new Random();
     }
