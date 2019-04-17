@@ -3,12 +3,10 @@ package menu.frame.buttons;
 import game.state.GameContext;
 
 /**
- * This class extends {@link GameButtonImpl}. It allows easy management
- * of the commons behaviors and settings of the Info button in case of one or
- * multiple uses within its own program. For further information see
- * {@link JButton} super class.
+ * This class extends {@link AbstractGameButton}. It allows easy management of
+ * the commons behaviors and settings of the Info button in case of one or
  */
-public class InfoButton extends GameButtonImpl {
+public class InfoButton extends AbstractGameButton {
 
     /**
      * 
@@ -17,13 +15,13 @@ public class InfoButton extends GameButtonImpl {
     private static final String INFO = "INFO";
 
     /**
-     * Creates a "info" button.
+     * Creates a {@code InfoButton}.
      * 
-     * @param gameContext the game context handler. 
+     * @param gameContext the {@link GameContext} handler
      */
     public InfoButton(final GameContext gameContext) {
         super(INFO);
         super.addActionListener(l -> gameContext.requestInfoState());
     }
-    
+
 }

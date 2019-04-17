@@ -1,18 +1,20 @@
 package game.state;
 
+import javax.swing.JFrame;
+
 import menu.frame.ThemeMenu;
 
 /**
- * Game state that launches the choosing theme men.
+ * The {@link GameState} that's run the {@link ThemeMenu}.
  */
 public class ChooseThemeState implements GameState {
 
-    private final ThemeMenu themeMenu;
+    private final JFrame themeMenu;
 
     /**
      * Creates a {@code ChooseThemeState}.
      *
-     * @param gameContext the game context handler.
+     * @param gameContext the {@link GameContext} handler.
      */
     public ChooseThemeState(final GameContext gameContext) {
         super();
@@ -34,4 +36,5 @@ public class ChooseThemeState implements GameState {
     public void closeFrameState() {
         this.themeMenu.dispose();
     }
+
 }

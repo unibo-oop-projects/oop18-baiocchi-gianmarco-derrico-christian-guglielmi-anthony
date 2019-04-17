@@ -23,8 +23,8 @@ public class GameMenuGameOver extends AbstractGameMenu {
     private static final double SCALE = 0.6;
 
     /**
-     * Creates a new {@link GameMenuGameOver} frame with default settings.
-     * @param gameContext the {@link GameContext} handler. 
+     * Creates a {@code GameMenuGameOver} frame with default settings.
+     * @param gameContext the {@link GameContext} handler
      */
     public GameMenuGameOver(final GameContext gameContext) {
         super(gameContext, new GameImgIcon(IMG_URL_GAME_OVER, SCALE, Image.SCALE_DEFAULT));
