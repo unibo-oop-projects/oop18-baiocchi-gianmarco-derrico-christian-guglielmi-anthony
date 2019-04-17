@@ -13,7 +13,7 @@ import game.world.World;
 
 /**
  * This class models the SmartEnemy.
- * It follows the {@link Player}, if there's a path between them.
+ * It follows the {@link PlayerImpl}, if there's a path between them.
  */
 public class SmartEnemy extends AbstractEnemy implements Enemy {
 

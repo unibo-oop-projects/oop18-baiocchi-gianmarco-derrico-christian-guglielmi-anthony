@@ -11,7 +11,7 @@ import game.objects.blocks.Bomb;
 import game.objects.blocks.Door;
 import game.objects.blocks.Flame;
 import game.objects.blocks.PickableObject;
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 import game.state.GameContext;
 import game.theme.Theme;
 import game.utilities.GameTimer;
@@ -74,7 +74,7 @@ public interface World {
      * 
      * @return the player
      */
-    Player getPlayer();
+    PlayerImpl getPlayer();
 
     /**
      * Gets all bombs in game.

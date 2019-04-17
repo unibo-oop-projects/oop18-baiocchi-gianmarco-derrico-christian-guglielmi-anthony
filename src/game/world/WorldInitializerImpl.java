@@ -13,7 +13,7 @@ import game.objects.blocks.Block;
 import game.objects.blocks.Door;
 import game.objects.blocks.PickableObject;
 import game.objects.entities.DynamicObject;
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 import game.theme.Theme;
 import game.utilities.FrameSizeUtils;
 import game.utilities.Position;
@@ -107,7 +107,7 @@ public class WorldInitializerImpl implements WorldInitializer {
      * {@inheritDoc}
      */
     @Override
-    public Player initializePlayer(final World world) {
+    public PlayerImpl initializePlayer(final World world) {
         return this.factory.createPlayer(new Position(START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME,
                     START_SAFE_ZONE * SpriteSheet.SPRITE_SIZE_IN_GAME), world);
     }

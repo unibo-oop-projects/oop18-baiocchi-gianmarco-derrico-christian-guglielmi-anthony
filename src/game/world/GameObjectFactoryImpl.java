@@ -6,7 +6,7 @@ import game.objects.blocks.Door;
 import game.objects.blocks.PickableObject;
 import game.objects.entities.BalloomEnemy;
 import game.objects.entities.GhostEnemy;
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 import game.objects.entities.SmartEnemy;
 import game.theme.Theme;
 import game.utilities.Position;
@@ -31,8 +31,8 @@ public class GameObjectFactoryImpl implements GameObjectFactory {
      * {@inheritDoc}
      */
     @Override
-    public Player createPlayer(final Position position, final World world) {
-        return new Player(new Position(position), Solidity.BREAKABLE, this.theme.getSprites().getPlayerSprite(), world);
+    public PlayerImpl createPlayer(final Position position, final World world) {
+        return new PlayerImpl(new Position(position), Solidity.BREAKABLE, this.theme.getSprites().getPlayerSprite(), world);
     }
 
     /**

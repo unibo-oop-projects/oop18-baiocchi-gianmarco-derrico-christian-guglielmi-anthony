@@ -21,7 +21,7 @@ import game.objects.blocks.Door;
 import game.objects.blocks.Flame;
 import game.objects.blocks.PickableObject;
 import game.objects.entities.DynamicObject;
-import game.objects.entities.Player;
+import game.objects.entities.PlayerImpl;
 import game.state.GameContext;
 import game.theme.Theme;
 import game.utilities.FrameSizeUtils;
@@ -63,7 +63,7 @@ public class WorldImpl implements World {
     private Door door;
     private final Set<PickableObject> pickableObjects;
     private Optional<PickableObject> key;
-    private Player player;
+    private PlayerImpl player;
     private final WorldGraphicComponentImpl graphicComponent;
     private final GameContext gameContext;
     private final GameTimer timer;
@@ -134,7 +134,7 @@ public class WorldImpl implements World {
      * {@inheritDoc}
      */
     @Override
-    public Player getPlayer() {
+    public PlayerImpl getPlayer() {
         return this.player;
     }
 
