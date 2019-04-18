@@ -15,7 +15,7 @@ import game.world.World;
  * This class models the SmartEnemy.
  * It follows the {@link PlayerImpl}, if there's a path between them.
  */
-public class SmartEnemy extends AbstractEnemy implements Enemy {
+public class SmartEnemy extends AbstractEnemy {
 
     private static final double SMART_TILE_PER_SECOND = 1.5;
     private static final int SMART_ENEMY_SCORE = 50;

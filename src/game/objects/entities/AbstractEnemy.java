@@ -13,7 +13,7 @@ import game.world.World;
 /**
  * This class provides a skeletal implementation of enemy.
  */
-public abstract class AbstractEnemy extends AbstractEntity {
+public abstract class AbstractEnemy extends AbstractEntity implements Enemy {
 
     private static final int MILLISECONDS_BETWEEN_COMMAND = 500;
     private final DynamicPhysicsComponent phyEnemyComponent;

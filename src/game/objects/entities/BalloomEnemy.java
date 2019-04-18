@@ -15,7 +15,7 @@ import game.world.World;
  * This class implements Balloom Enemy.
  * It randomly moves in the space, trying to reach the player.
  */
-public class BalloomEnemy extends AbstractEnemy implements Enemy {
+public class BalloomEnemy extends AbstractEnemy {
 
     private static final double BALLOOM_TILE_PER_SECOND = 2;
     private static final int BALLOOM_SCORE = 10;

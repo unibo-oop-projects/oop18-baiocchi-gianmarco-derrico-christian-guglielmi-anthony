@@ -16,7 +16,7 @@ import game.world.World;
  * It randomly moves, like Balloom Enemy, but it doesn't collide with walls or bomb.
  */
 
-public class GhostEnemy extends AbstractEnemy implements Enemy {
+public class GhostEnemy extends AbstractEnemy {
 
     private static final double GHOST_TILE_PER_SECOND = 1;
     private static final int GHOST_ENEMY_SCORE = 25;
