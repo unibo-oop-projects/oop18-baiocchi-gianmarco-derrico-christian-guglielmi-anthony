@@ -71,9 +71,9 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
                                                                .getPlayer()
                                                                .getPosition());
         if (!list.isEmpty()) {
-            super.createCommand(list.remove(0), (this.pixelOnSecond * SpriteSheet.SPRITE_SIZE_IN_GAME) * this.difficultyLevel);
+            super.createDirectionCommand(list.remove(0), (this.pixelOnSecond * SpriteSheet.SPRITE_SIZE_IN_GAME) * this.difficultyLevel);
         } else {
-            super.createCommand(Direction.STOP, 0);
+            super.createDirectionCommand(Direction.STOP, 0);
         }
     }
 
