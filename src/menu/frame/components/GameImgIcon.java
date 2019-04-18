@@ -8,7 +8,7 @@ import java.net.URL;
 import javax.swing.ImageIcon;
 
 /**
- * An extension of the class {@link ImageIcon} that allows you to create icons
+ * An extension of the class {@link ImageIcon} that allows you to create {@link ImageIcon}
  * with an image resized by a real scalar inserted at will and using, if
  * necessary, a specified image-scaling algorithm (See {@link Image}. If the
  * scalar is between 0 and 1, the image will be reduced, if it is greater than 1
@@ -16,9 +16,7 @@ import javax.swing.ImageIcon;
  * class also has the task of automatically adjusting the image size previously
  * loaded, in ratio from main monitor. Your image will always be displayed
  * correctly, maintaining the resizing ratio previously entered, regardless of
- * the size of the main monitor used.Images that are created from a URL or
- * filename. For further information see {@link ImageIcon} super class.
- *
+ * the size of the main monitor used.Images that are created from a {@link URL}.
  */
 public class GameImgIcon extends ImageIcon {
 
@@ -29,13 +27,13 @@ public class GameImgIcon extends ImageIcon {
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
     /**
-     * Creates a scaled ImageIcon from the specified URL, using a specified real
+     * Creates a {@code GameImgIcon} from the specified {@link URL}, using a specified real
      * scalar and using a specified image-scaling algorithm (See {@link Image}
      * class).
      * 
-     * @param imgURL the URL pointer to get image "resource".
-     * @param scale  the real scalar value to resize the image.
-     * @param hints  flags to indicate the type of algorithm to use for image resampling.
+     * @param imgURL the {@link URL} pointer to get image "resource"
+     * @param scale  the real scalar value to resize the image
+     * @param hints  flags to indicate the type of algorithm to use for {@link Image} scale back
      */
     public GameImgIcon(final URL imgURL, final double scale, final int hints) {
         super(imgURL);
@@ -43,42 +41,14 @@ public class GameImgIcon extends ImageIcon {
     }
 
     /**
-     * Creates a scaled ImageIcon from the specified URL, using a specified real
-     * scalar and using a Image.SCALE_SMOOTH image-scaling algorithm (See
-     * {@link Image} class).
+     * Creates a {@code GameImgIcon} from the specified {@link URL}, using a specified real
+     * scalar and using a Image.SCALE_SMOOTH image-scaling algorithm (See {@link Image} class).
      * 
-     * @param imgURL the URL pointer to get image "resource".
-     * @param scale  the real scalar value to resize the image.
+     * @param imgURL the {@link URL} pointer to get image "resource"
+     * @param scale  the real scalar value to resize the image
      */
     public GameImgIcon(final URL imgURL, final double scale) {
         this(imgURL, scale, Image.SCALE_SMOOTH);
-    }
-
-    /**
-     * Creates a scaled ImageIcon from the specified file,using a specified real
-     * scalar and using a specified image-scaling algorithm (See {@link Image}
-     * class).
-     * 
-     * @param filename the image file name to be load.
-     * @param scale    the real scalar value to resize the image.
-     * @param hints    flags to indicate the type of algorithm to use for image
-     *                 resampling.
-     */
-    public GameImgIcon(final String filename, final double scale, final int hints) {
-        super(ClassLoader.getSystemResource(filename));
-        this.scaleGameImageIcon(scale, hints);
-    }
-
-    /**
-     * Creates a scaled ImageIcon from the specified file, using a specified real
-     * scalar and using a Image.SCALE_SMOOTH image-scaling algorithm (See
-     * {@link Image} class).
-     * 
-     * @param filename the image file name to be load.
-     * @param scale    the real scalar value to resize the image.
-     */
-    public GameImgIcon(final String filename, final double scale) {
-        this(filename, scale, Image.SCALE_SMOOTH);
     }
 
     private void scaleGameImageIcon(final double scale, final int hints) {
@@ -90,4 +60,5 @@ public class GameImgIcon extends ImageIcon {
     private double getScreenAndImageRatio() {
         return (SCREEN_SIZE.getHeight() / getIconHeight());
     }
+
 }

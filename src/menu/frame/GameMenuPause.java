@@ -40,20 +40,20 @@ public class GameMenuPause extends GameFrameImpl {
         this.setVisible(false);
         this.setUndecorated(true);
         this.setOpacity(OPACITY);
-        final JButton exit = new ExitButton();
-        final JButton resume = new ResumeButton(pause);
         final JPanel centerPanel = new GamePausePanel(new BorderLayout());
-        final JPanel westInternalCenterPanel = drawComponentInGridBagPanel(resume, DISTANCE_BUTTON);
-        final JPanel eastInternalcenterPanel = drawComponentInGridBagPanel(exit, DISTANCE_BUTTON);
+        final JPanel westInternalCenterPanel = new GamePausePanel(new GridBagLayout());
+        final JPanel eastInternalcenterPanel = new GamePausePanel(new GridBagLayout());
         final JPanel northPanel = new GamePausePanel(new GridBagLayout());
         northPanel.add(new PauseMenuLabel());
+        final JButton exit = new ExitButton();
         exit.setForeground(Color.black);
-        centerPanel.add(resume, BorderLayout.EAST);
-        centerPanel.add(exit, BorderLayout.WEST);
+        final JButton resume = new ResumeButton(pause);
+        drawComponentInPanel(westInternalCenterPanel, resume, DISTANCE_BUTTON);
+        drawComponentInPanel(eastInternalcenterPanel, exit, DISTANCE_BUTTON);
         centerPanel.add(westInternalCenterPanel, BorderLayout.WEST);
         centerPanel.add(eastInternalcenterPanel, BorderLayout.EAST);
-        this.add(northPanel, BorderLayout.CENTER);
-        this.add(centerPanel, BorderLayout.SOUTH);
+        this.getContentPane().add(northPanel, BorderLayout.CENTER);
+        this.getContentPane().add(centerPanel, BorderLayout.SOUTH);
         this.setSize(gameRunningSize);
         this.setLocationRelativeTo(null);
     }

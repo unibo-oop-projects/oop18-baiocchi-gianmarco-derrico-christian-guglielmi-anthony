@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * This class generates an instance designed to create a new font. Use getters to get the font created.
+ * This class generates an instance designed to create a new {@link Font}. Use getters to get the font created.
  *
  */
 public class GameFont {
@@ -20,7 +20,7 @@ public class GameFont {
     private Font font;
 
     /**
-     * Creates a new GameFont.
+     * Creates a {@code Font}.
      */
     public GameFont() {
         final InputStream is = this.getClass().getResourceAsStream(URL_FONT);
@@ -34,19 +34,19 @@ public class GameFont {
     }
 
     /**
-     * Getter a default GameFont with commons settings.
+     * Gets a default {@link GameFont} with commons settings.
      * 
-     * @return the font with default settings
+     * @return the {@link Font} with default settings
      */
     public Font getDefaultGameFont() {
         return getScaledGameFont(FONT_SCALE);
     }
 
     /**
-     * Getter a default GameFont with commons settings and personal font size.
+     * Gets a default {@link GameFont} with commons settings and personal {@link Font} size.
      * 
-     * @param fontScale the real number to scale font size.
-     * @return the font with default settings with personal size.
+     * @param fontScale the real number to scale {@link Font} size
+     * @return the {@link Font} with default settings with personal size
      */
     public Font getScaledGameFont(final double fontScale) {
         final long fontSize = Math.round(SCREEN_SIZE.getHeight() / fontScale);

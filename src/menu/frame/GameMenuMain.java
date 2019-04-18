@@ -13,6 +13,7 @@ import game.state.GameContext;
 import menu.frame.buttons.ExitButton;
 import menu.frame.buttons.InfoButton;
 import menu.frame.buttons.NewGameButton;
+import menu.frame.components.GameImgIcon;
 import menu.frame.components.GameLabelImpl;
 import menu.frame.components.GamePanelImpl;
 
@@ -46,7 +47,7 @@ public class GameMenuMain extends GameFrameImpl {
     public GameMenuMain(final GameContext gameContext) {
         super(new BorderLayout());
         final JPanel eastPanel = new GamePanelImpl(new BorderLayout());
-        final JPanel westPanel = new GamePanelImpl(IMG_URL_WEST, SCALE_IMG_WEST);
+        final JPanel westPanel = new GamePanelImpl(new GameImgIcon(IMG_URL_WEST, SCALE_IMG_WEST));
         final JPanel internalJpanel = new GamePanelImpl(new GridBagLayout());
         drawButtonInPanel(gameContext, internalJpanel);
         eastPanel.add(new GameLabelImpl(IMG_URL_EAST, SCALE_IMG_EAST), BorderLayout.NORTH);
