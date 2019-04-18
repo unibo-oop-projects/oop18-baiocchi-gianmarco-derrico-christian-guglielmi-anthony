@@ -10,7 +10,7 @@ import game.theme.AbstractFlameBombSprites;
 /**
  * This class manages any alive object graphics component in the game.
  */
-public class FlameBombGraphicsComponent implements GraphicsComponent {
+public class AliveEntityGraphicsComponent implements GraphicsComponent {
 
     private static final int DIVISION_BY_ZERO_PROTECTION = 1;
     private static final int FRAME_DELAY = Math.round(GameEngineImpl.FPS / 15) + DIVISION_BY_ZERO_PROTECTION;
@@ -26,7 +26,7 @@ public class FlameBombGraphicsComponent implements GraphicsComponent {
      * @param sprites to animate an alive object
      * @param object reference to draw it with its {@link Sprite}
      */
-    public FlameBombGraphicsComponent(final AbstractFlameBombSprites sprites, final AliveObject object) {
+    public AliveEntityGraphicsComponent(final AbstractFlameBombSprites sprites, final AliveObject object) {
         this.frame = 0;
         this.updateFrame = 0;
         this.object = object;

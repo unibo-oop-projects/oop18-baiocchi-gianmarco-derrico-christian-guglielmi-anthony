@@ -3,7 +3,7 @@ package game.objects.blocks;
 import java.awt.Graphics2D;
 import java.util.stream.Collectors;
 
-import game.graphics.FlameBombGraphicsComponent;
+import game.graphics.AliveEntityGraphicsComponent;
 import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
@@ -34,7 +34,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
      */
     public Flame(final Position position, final FlameSprites flameSprite, final AliveObject bomb) {
         super(Solidity.UNBREAKABLE, position);
-        this.graphicComponent = new FlameBombGraphicsComponent(flameSprite, this);
+        this.graphicComponent = new AliveEntityGraphicsComponent(flameSprite, this);
         this.physicsComponent = new FlamePhysicsComponent(this);
         this.bomb = bomb;
         this.elapsedTime = 0;
