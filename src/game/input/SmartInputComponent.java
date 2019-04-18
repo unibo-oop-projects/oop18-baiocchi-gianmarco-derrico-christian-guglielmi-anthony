@@ -9,7 +9,6 @@ import java.util.Set;
 import game.graphics.SpriteSheet;
 import game.input.graph.Graph;
 import game.input.graph.GraphImpl;
-import game.objects.entities.DynamicObject;
 import game.objects.entities.Enemy;
 import game.physics.Direction;
 import game.utilities.Pair;
@@ -32,7 +31,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
     /**
      * Builds {@code SmartInputComponent}.
      *
-     * @param entity {@link DynamicObject}.
+     * @param entity {@link Enemy}.
      * @param distance covered by the enemy in a second.
      */
     public SmartInputComponent(final Enemy entity, final double distance) {
