@@ -32,16 +32,16 @@ public class TestBomb {
     private static final String GAME_THEME = "/ZeldaTheme";
 
     /**
-     * 
+     * Test to verify the in tile correct positioning of the bomb.
      */
     @Test
-    public void testPositionBomb() {
-        // Position Bomb initialization
+    public void testBombPosition() {
+        // Bomb Position initialization
         final Position playerPosition = new Position(PLAYER_POSITION_X, PLAYER_POSITION_Y);
         final Position bombPosition = new Position(GAME_SCALE, GAME_SCALE * 2);
-        // X Position Bomb test
+        // Bomb X Position test
         Assert.assertEquals((int) bombPosition.getX(), (int) playerPosition.setInTile(playerPosition).getX());
-        // Y Position Bomb test
+        // Bomb Y Position test
         Assert.assertEquals((int) bombPosition.getY(), (int) playerPosition.setInTile(playerPosition).getY());
     }
 
@@ -54,39 +54,34 @@ public class TestBomb {
      * 
      */
     @Test
-    public void testExplosionBomb() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-
-        // World's initialization
+    public void testBombExplosion() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
+        // World initialization
         final Theme theme = new ThemeImpl(GAME_THEME);
         final World world = new WorldImpl(theme, null);
         final Random random = new Random();
         world.getGraphicComponent().dispose();
         world.addBomb(new Bomb(new Position(0, 0), world.getTheme().getSprites().getBomb(), world));
         int totalElapsedTime = 0;
-
         // GameLoop simulation
         while (!firstEpxlosion(totalElapsedTime) && totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND) {
             final long elapsedTimeSimulate = random.nextInt(8) + MIN_GAMELOOP_ELAPSED_TIME; // 10÷17
             totalElapsedTime += elapsedTimeSimulate;
             world.update(elapsedTimeSimulate);
             if (totalElapsedTime <= BOMB_LIFETIME_LOWER_TIME) {
-
                 // Bomb's life time is 3 sec, so it's still running and present in queue
                 Assert.assertFalse(world.getBombs().isEmpty());
             }
         }
-
-        // Max Acceptable limit to explodes is 3050 milliseconds.
+        // Max Acceptable limit to explodes
         Assert.assertTrue(totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND);
-
-        // at 3 sec more, bomb explodes and his relative queue is empty
+        // at about 3 sec more, bomb explodes and his relative queue is empty
         Assert.assertTrue(world.getBombs().isEmpty());
     }
 
     /*
-     * If the condition occurs the bomb should be exploded. In this way I can verify
-     * that the first chance the bomb has to explode really explodes, making the
-     * test as true as possible.
+     * If the condition occurs, the bomb should be exploded. In this way I can
+     * verify that at the first possibility that the bomb could explode, it really
+     * explodes, making the test as faithful as possible.
      */
     private boolean firstEpxlosion(final int totalElapsedTime) {
         return totalElapsedTime >= BOMB_LIFETIME && totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND;
