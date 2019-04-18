@@ -1,7 +1,5 @@
 package test;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-
 import java.io.IOException;
 
 import javax.sound.sampled.LineUnavailableException;
@@ -10,14 +8,10 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import org.junit.Assert;
 import org.junit.Test;
 
-import game.engine.GameEngine;
-import game.engine.GameEngineImpl;
 import game.graphics.SpriteSheet;
 import game.objects.blocks.Bomb;
-import game.theme.BombSprites;
 import game.theme.Theme;
 import game.theme.ThemeImpl;
-import game.utilities.GameTimer;
 import game.utilities.Position;
 import game.world.World;
 import game.world.WorldImpl;
@@ -30,9 +24,10 @@ public class TestBombFlame {
     private static final int GAME_SCALE = SpriteSheet.SPRITE_SIZE_IN_GAME;
     private static final int PLAYER_POSITION_X = 59;
     private static final int PLAYER_POSITION_Y = 89;
-    private static final int ELAPSED_TIME = 12;
-    private static final int BOMB_LIFE_TIME = 3030;
-    private static final int PREVIOUS_BOMB_LIFE_TIME = 2970;
+//    private static final int ELAPSED_TIME = 12;
+//    private static final int BOMB_LIFE_TIME = 3030;
+//    private static final int PREVIOUS_BOMB_LIFE_TIME = 2970;
+    private static final long ELAPSED_TIME = 1500;
     private static final String GAME_THEME = "/ZeldaTheme";
 
     /**
@@ -60,19 +55,14 @@ public class TestBombFlame {
     public void testExplosionBomb() throws UnsupportedAudioFileException, IOException, LineUnavailableException, InterruptedException {
       //World's initialization
         final Theme theme = new ThemeImpl(GAME_THEME);
-        final GameEngine gameEngine = new GameEngineImpl(theme, null);
-        gameEngine.startLoop();
-        final World world = gameEngine.getWorld();
-        //World graphic component closed
-        world.getGraphicComponent().setVisible(false);
-        world.getTheme().getSounds().getExplosionSound().play();
+        final World world = new WorldImpl(theme, null);
+        world.getGraphicComponent().dispose();
         world.addBomb(new Bomb(new Position(0, 0), world.getTheme().getSprites().getBomb(), world));
-        Thread.sleep(PREVIOUS_BOMB_LIFE_TIME);
-        gameEngine.unsetUpdatable();
+        world.update(ELAPSED_TIME);
+        //Bomb's life time is 3 sec, so it's still running
         Assert.assertFalse(world.getBombs().isEmpty());
-        gameEngine.setUpdatable();
-        Thread.sleep(BOMB_LIFE_TIME - PREVIOUS_BOMB_LIFE_TIME);
-        gameEngine.stopLoop();
+        world.update(ELAPSED_TIME);
+        //After 1,5 sec more, bomb explodes and his relative queue is empty
         Assert.assertTrue(world.getBombs().isEmpty());
     }
 
