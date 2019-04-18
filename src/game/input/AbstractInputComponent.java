@@ -66,16 +66,7 @@ public abstract class AbstractInputComponent implements InputComponent {
                 });
                 break;
         }
-        this.entity.getPhysics().getVelocity().setDirection(direction);
-    }
-
-    /**
-     * Gets the entity.
-     *
-     * @return {@link DynamicObject}
-     */
-    protected final DynamicObject getEntity() {
-        return this.entity;
+        this.setDirection(direction);
     }
 
     /**
@@ -94,5 +85,9 @@ public abstract class AbstractInputComponent implements InputComponent {
         IntStream.range(0, this.commandQueue.size())
                  .mapToObj(c -> this.commandQueue.poll())
                  .forEach(command -> command.execute());
+    }
+
+    private void setDirection(final Direction dir) {
+        this.entity.getPhysics().getVelocity().setDirection(dir);
     }
 }

@@ -10,6 +10,7 @@ import game.graphics.SpriteSheet;
 import game.input.graph.Graph;
 import game.input.graph.GraphImpl;
 import game.objects.entities.DynamicObject;
+import game.objects.entities.Enemy;
 import game.physics.Direction;
 import game.utilities.Pair;
 import game.utilities.Position;
@@ -26,6 +27,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
     private int difficultyLevel = 1;
     private int tileNumber;
     private Graph graph;
+    private final Enemy enemy;
 
     /**
      * Builds {@code SmartInputComponent}.
@@ -33,9 +35,10 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
      * @param entity {@link DynamicObject}.
      * @param distance covered by the enemy in a second.
      */
-    public SmartInputComponent(final DynamicObject entity, final double distance) {
+    public SmartInputComponent(final Enemy entity, final double distance) {
         super(entity);
         this.pixelOnSecond = distance;
+        this.enemy = entity;
     }
 
     /**
@@ -60,14 +63,12 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
     @Override
     public void generateCommand() {
         List<Direction> list = new ArrayList<>();
-        final int tileNumber = this.getEntity().getWorld().getFreePosition().size();
+        final int tileNumber = this.enemy.getWorld().getFreePosition().size();
         if (this.tileNumber < tileNumber) {
             this.tileNumber = tileNumber;
             this.createGraph();
         }
-        list = this.graph
-                   .search(this.getEntity().getPosition(), this.getEntity()
-                                                               .getWorld()
+        list = this.graph.search(this.enemy.getPosition(), this.enemy.getWorld()
                                                                .getPlayer()
                                                                .getPosition());
         if (!list.isEmpty()) {
@@ -79,7 +80,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
 
     private void createGraph() {
         this.graph = new GraphImpl();
-        final Set<Position> freePos = this.getEntity().getWorld().getFreePosition();
+        final Set<Position> freePos = this.enemy.getWorld().getFreePosition();
         freePos.forEach(p -> {
             final Position pos = new Position(p);
             if (!this.graph.containsNode(pos)) {

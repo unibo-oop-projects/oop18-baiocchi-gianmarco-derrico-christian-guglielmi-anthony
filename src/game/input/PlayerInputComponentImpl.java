@@ -35,7 +35,6 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
     @Override
     public void move(final Direction way) {
         super.createDirectionCommand(way, PIXEL_PER_SECOND);
-        super.getEntity().getPhysics().getVelocity().setDirection(way);
     }
 
     /**
@@ -44,7 +43,6 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
     @Override
     public void stop() {
         super.createDirectionCommand(Direction.STOP, 0);
-        super.getEntity().getPhysics().getVelocity().setDirection(Direction.STOP);
     }
 
     /**
