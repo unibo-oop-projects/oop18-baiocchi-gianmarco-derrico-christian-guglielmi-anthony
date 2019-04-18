@@ -49,18 +49,16 @@ public class KeyInput implements KeyListener {
             way = Optional.ofNullable(Direction.UP);
             break;
         case KeyEvent.VK_SPACE:
-            this.player.getInput().dropBomb(this.player.getPosition());
+            this.dropBomb();
             way = Optional.empty();
             break;
         case KeyEvent.VK_P:
-            this.context.requestPauseState();
+            this.launchPause();
         default:
             way = Optional.ofNullable(Direction.STOP);
             break;
         }
-        if (way.isPresent()) {
-            this.player.getInput().move(way.get());
-        }
+        this.moveEntity(way);
     }
 
     /**
@@ -76,4 +74,19 @@ public class KeyInput implements KeyListener {
     @Override
     public void keyTyped(final KeyEvent e) {
     }
+
+    private void dropBomb() {
+        this.player.getInput().dropBomb(this.player.getPosition());
+    }
+
+    private void launchPause() {
+        this.context.requestPauseState();
+    }
+
+    private void moveEntity(final Optional<Direction> way) {
+        if (way.isPresent()) {
+            this.player.getInput().move(way.get());
+        }
+    }
+
 }
