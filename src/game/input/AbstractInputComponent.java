@@ -33,7 +33,7 @@ public abstract class AbstractInputComponent implements InputComponent {
      * {@inheritDoc}.
      */
     @Override
-    public void createCommand(final Direction direction, final double distance) {
+    public void createDirectionCommand(final Direction direction, final double distance) {
         switch (direction) {
             case UP:
                 this.commandQueue.add(() -> {
@@ -66,16 +66,15 @@ public abstract class AbstractInputComponent implements InputComponent {
                 });
                 break;
         }
-        this.getEntity().getPhysics().getVelocity().setDirection(direction);
+        this.setDirection(direction);
     }
 
     /**
-     * Gets the entity.
-     *
-     * @return {@link DynamicObject}
+     * {@inheritDoc}.
      */
-    public DynamicObject getEntity() {
-        return this.entity;
+    @Override
+    public void createGenericCommand(final Command command) {
+        this.commandQueue.add(command);
     }
 
     /**
@@ -86,5 +85,9 @@ public abstract class AbstractInputComponent implements InputComponent {
         IntStream.range(0, this.commandQueue.size())
                  .mapToObj(c -> this.commandQueue.poll())
                  .forEach(command -> command.execute());
+    }
+
+    private void setDirection(final Direction dir) {
+        this.entity.getPhysics().getVelocity().setDirection(dir);
     }
 }

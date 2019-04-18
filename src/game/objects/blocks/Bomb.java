@@ -2,7 +2,7 @@ package game.objects.blocks;
 
 import java.awt.Graphics2D;
 
-import game.graphics.FlameBombGraphicsComponent;
+import game.graphics.AliveEntityGraphicsComponent;
 import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
@@ -35,7 +35,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
      */
     public Bomb(final Position position, final BombSprites bombSprite, final World world) {
         super(Solidity.BREAKABLE, position);
-        this.graphicComponent = new FlameBombGraphicsComponent(bombSprite, this);
+        this.graphicComponent = new AliveEntityGraphicsComponent(bombSprite, this);
         this.physicsComponent = new BombPhysicsComponent(this);
         this.world = world;
         this.explosionSound = this.world.getTheme().getSounds().getExplosionSound();

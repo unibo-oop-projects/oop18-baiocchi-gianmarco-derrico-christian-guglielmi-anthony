@@ -109,13 +109,13 @@ public class TestPlayer {
         //Checks if player is not moving
         Assert.assertTrue(player.getPhysics().getVelocity().getDirection().equals(Direction.STOP));
         //Simulates an input command
-        player.getInput().createCommand(Direction.RIGHT, SPACE);
+        player.getInput().createDirectionCommand(Direction.RIGHT, SPACE);
         player.processInput();
         player.update(ELAPSED_TIME);
         //Checks if player is moved from his starting position
         Assert.assertFalse(player.getPosition().equals(INITIAL_POSITION));
         //Simulates another input command
-        player.getInput().createCommand(Direction.LEFT, SPACE);
+        player.getInput().createDirectionCommand(Direction.LEFT, SPACE);
         player.processInput();
         player.update(ELAPSED_TIME);
         //Checks if player is back to the starting position

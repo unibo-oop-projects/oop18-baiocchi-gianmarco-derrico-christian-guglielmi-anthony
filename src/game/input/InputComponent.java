@@ -13,11 +13,18 @@ public interface InputComponent {
      * @param direction of the command
      * @param distance covered by the entity in a second
      */
-    void createCommand(Direction direction, double distance);
+    void createDirectionCommand(Direction direction, double distance);
 
     /**
      * Process input entity.
      */
     void processInput();
+
+    /**
+     * Adds generic command.
+     *
+     * @param command to be added to the queue
+     */
+    void createGenericCommand(Command command);
 
 }

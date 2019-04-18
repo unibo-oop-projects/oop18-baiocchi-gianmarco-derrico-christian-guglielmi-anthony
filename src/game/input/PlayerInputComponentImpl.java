@@ -34,8 +34,7 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
      */
     @Override
     public void move(final Direction way) {
-        super.createCommand(way, PIXEL_PER_SECOND);
-        super.getEntity().getPhysics().getVelocity().setDirection(way);
+        super.createDirectionCommand(way, PIXEL_PER_SECOND);
     }
 
     /**
@@ -43,8 +42,7 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
      */
     @Override
     public void stop() {
-        super.createCommand(Direction.STOP, 0);
-        super.getEntity().getPhysics().getVelocity().setDirection(Direction.STOP);
+        super.createDirectionCommand(Direction.STOP, 0);
     }
 
     /**
@@ -52,9 +50,11 @@ public class PlayerInputComponentImpl extends AbstractInputComponent implements 
      */
     @Override
     public void dropBomb(final Position position) {
-        final World world = this.player.getWorld();
-        if (world.getBombs().size() < limit) {
-            world.addBomb(new Bomb(position.setInTile(position), world.getTheme().getSprites().getBomb(), world));
-        }
+        super.createGenericCommand(() -> {
+            final World world = this.player.getWorld();
+            if (world.getBombs().size() < limit) {
+                world.addBomb(new Bomb(position.setInTile(position), world.getTheme().getSprites().getBomb(), world));
+            }
+        });
     }
 }

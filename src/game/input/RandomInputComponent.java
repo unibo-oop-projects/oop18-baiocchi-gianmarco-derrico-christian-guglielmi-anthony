@@ -59,8 +59,7 @@ public class RandomInputComponent extends AbstractInputComponent implements Enem
     public void generateCommand() {
         final int directionsNumber = this.directions.size();
         final Direction dir = this.directions.get(this.randomizer.nextInt(directionsNumber));
-        super.createCommand(dir, pixelToSeconds);
-        super.getEntity().getPhysics().getVelocity().setDirection(dir);
+        super.createDirectionCommand(dir, pixelToSeconds);
     }
 
 }

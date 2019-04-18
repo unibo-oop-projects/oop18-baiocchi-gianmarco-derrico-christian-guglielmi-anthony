@@ -98,7 +98,7 @@ public class TestEnemies {
         final double distance = (balloom.getVelocity() * GAME_SCALE) * FPS;
         final RandomInputComponent randComponent = new RandomInputComponent(balloom, distance);
         final Position previousPos = new Position(balloom.getPosition());
-        randComponent.createCommand(Direction.RIGHT, distance);
+        randComponent.createDirectionCommand(Direction.RIGHT, distance);
         randComponent.processInput();
         balloom.getPhysics().move(SECOND_TO_MILLISECOND);
         Assert.assertEquals(balloom.getPosition(),

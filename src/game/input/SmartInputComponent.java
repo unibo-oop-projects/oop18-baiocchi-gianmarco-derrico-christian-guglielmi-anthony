@@ -9,7 +9,7 @@ import java.util.Set;
 import game.graphics.SpriteSheet;
 import game.input.graph.Graph;
 import game.input.graph.GraphImpl;
-import game.objects.entities.DynamicObject;
+import game.objects.entities.Enemy;
 import game.physics.Direction;
 import game.utilities.Pair;
 import game.utilities.Position;
@@ -26,16 +26,18 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
     private int difficultyLevel = 1;
     private int tileNumber;
     private Graph graph;
+    private final Enemy enemy;
 
     /**
      * Builds {@code SmartInputComponent}.
      *
-     * @param entity {@link DynamicObject}.
+     * @param entity {@link Enemy}.
      * @param distance covered by the enemy in a second.
      */
-    public SmartInputComponent(final DynamicObject entity, final double distance) {
+    public SmartInputComponent(final Enemy entity, final double distance) {
         super(entity);
         this.pixelOnSecond = distance;
+        this.enemy = entity;
     }
 
     /**
@@ -60,26 +62,24 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
     @Override
     public void generateCommand() {
         List<Direction> list = new ArrayList<>();
-        final int tileNumber = this.getEntity().getWorld().getFreePosition().size();
+        final int tileNumber = this.enemy.getWorld().getFreePosition().size();
         if (this.tileNumber < tileNumber) {
             this.tileNumber = tileNumber;
             this.createGraph();
         }
-        list = this.graph
-                   .search(this.getEntity().getPosition(), this.getEntity()
-                                                               .getWorld()
+        list = this.graph.search(this.enemy.getPosition(), this.enemy.getWorld()
                                                                .getPlayer()
                                                                .getPosition());
         if (!list.isEmpty()) {
-            super.createCommand(list.remove(0), (this.pixelOnSecond * SpriteSheet.SPRITE_SIZE_IN_GAME) * this.difficultyLevel);
+            super.createDirectionCommand(list.remove(0), (this.pixelOnSecond * SpriteSheet.SPRITE_SIZE_IN_GAME) * this.difficultyLevel);
         } else {
-            super.createCommand(Direction.STOP, 0);
+            super.createDirectionCommand(Direction.STOP, 0);
         }
     }
 
     private void createGraph() {
         this.graph = new GraphImpl();
-        final Set<Position> freePos = this.getEntity().getWorld().getFreePosition();
+        final Set<Position> freePos = this.enemy.getWorld().getFreePosition();
         freePos.forEach(p -> {
             final Position pos = new Position(p);
             if (!this.graph.containsNode(pos)) {
