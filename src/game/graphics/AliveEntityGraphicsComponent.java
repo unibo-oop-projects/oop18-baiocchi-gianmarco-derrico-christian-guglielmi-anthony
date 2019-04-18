@@ -5,7 +5,7 @@ import java.awt.geom.AffineTransform;
 
 import game.engine.GameEngineImpl;
 import game.objects.entities.AliveObject;
-import game.theme.AbstractFlameBombSprites;
+import game.theme.AbstractAliveEntitySprites;
 
 /**
  * This class manages any alive object graphics component in the game.
@@ -16,7 +16,7 @@ public class AliveEntityGraphicsComponent implements GraphicsComponent {
     private static final int FRAME_DELAY = Math.round(GameEngineImpl.FPS / 15) + DIVISION_BY_ZERO_PROTECTION;
 
     private final AliveObject object;
-    private final AbstractFlameBombSprites sprites;
+    private final AbstractAliveEntitySprites sprites;
     private int frame;
     private int updateFrame;
 
@@ -26,7 +26,7 @@ public class AliveEntityGraphicsComponent implements GraphicsComponent {
      * @param sprites to animate an alive object
      * @param object reference to draw it with its {@link Sprite}
      */
-    public AliveEntityGraphicsComponent(final AbstractFlameBombSprites sprites, final AliveObject object) {
+    public AliveEntityGraphicsComponent(final AbstractAliveEntitySprites sprites, final AliveObject object) {
         this.frame = 0;
         this.updateFrame = 0;
         this.object = object;
@@ -49,7 +49,7 @@ public class AliveEntityGraphicsComponent implements GraphicsComponent {
         if (this.updateFrame % FRAME_DELAY == 0) {
             this.frame++;
             this.updateFrame = 0;
-            this.frame = this.frame >= this.sprites.getNumMaxSprites() ? 0 : this.frame;
+            this.frame = this.frame >= this.sprites.getSpritesNumber() ? 0 : this.frame;
         }
     }
 

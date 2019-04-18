@@ -9,7 +9,7 @@ import game.graphics.SpriteSheet;
 /**
  * This class stores any player {@link Sprite}.
  */
-public class PlayerSprites extends AbstractEntitySprites {
+public class PlayerSprites extends AbstractDynamicEntitySprites {
 
     private static final int SPRITES_TO_MOVE = 7;
     private static final int SPRITES_TO_STAY = 2;
@@ -41,7 +41,7 @@ public class PlayerSprites extends AbstractEntitySprites {
      * {@inheritDoc}
      */
     @Override
-    public int getMaxSizeSprites() {
+    public int getSpritesNumberToMove() {
         return SPRITES_TO_MOVE;
     }
 

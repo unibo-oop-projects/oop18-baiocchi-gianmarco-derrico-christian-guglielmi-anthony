@@ -9,7 +9,7 @@ import game.graphics.SpriteSheet;
 /**
  * This class stores any enemy {@link Sprite}.
  */
-public class EnemySprites extends AbstractEntitySprites {
+public class EnemySprites extends AbstractDynamicEntitySprites {
 
     private static final int SPRITES_TO_MOVE = 4;
     private static final int SPRITES_TO_STAY = 2;
@@ -42,7 +42,7 @@ public class EnemySprites extends AbstractEntitySprites {
      * {@inheritDoc}
      */
     @Override
-    public int getMaxSizeSprites() {
+    public int getSpritesNumberToMove() {
         return SPRITES_TO_MOVE;
     }
 

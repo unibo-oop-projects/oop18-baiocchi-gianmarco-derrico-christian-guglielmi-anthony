@@ -9,7 +9,7 @@ import game.graphics.SpriteSheet;
 /**
  * This class stores any flame {@link Sprite}.
  */
-public class FlameSprites extends AbstractFlameBombSprites {
+public class FlameSprites extends AbstractAliveEntitySprites {
 
     private static final int Y_LOCATION = 12;
     private static final int N_SPRITES = 7;
@@ -30,7 +30,7 @@ public class FlameSprites extends AbstractFlameBombSprites {
      * {@inheritDoc}
      */
     @Override
-    public int getNumMaxSprites() {
+    public int getSpritesNumber() {
         return N_SPRITES;
     }
 

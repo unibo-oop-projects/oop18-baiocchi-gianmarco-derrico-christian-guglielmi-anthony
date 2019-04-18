@@ -8,14 +8,14 @@ import game.graphics.Sprite;
 /**
  * Class to store any {@link Sprite} about alive entities like bomb or flame.
  */
-public abstract class AbstractFlameBombSprites {
+public abstract class AbstractAliveEntitySprites {
 
     private final List<Sprite> sprites;
 
     /**
      * Creates an {@code AbstractFlameBombSprites}.
      */
-    public AbstractFlameBombSprites() {
+    public AbstractAliveEntitySprites() {
         this.sprites = new ArrayList<>();
     }
 
@@ -33,7 +33,7 @@ public abstract class AbstractFlameBombSprites {
      *
      * @return the size of the {@link Sprite} list
      */
-    public abstract int getNumMaxSprites();
+    public abstract int getSpritesNumber();
 
 }
 
