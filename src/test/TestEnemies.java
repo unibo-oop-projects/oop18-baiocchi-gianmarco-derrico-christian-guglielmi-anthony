@@ -45,8 +45,8 @@ public class TestEnemies {
     private static final double BALLOOM_ENEMY_START_Y_COORDINATE = 1.80;
     private static final double GHOST_ENEMY_NEW_X_COORDINATE = 5.00;
     private static final double SMART_ENEMY_NEW_X_COORDINATE = 2.00;
-    private static final double SMART_ENEMY_NEW_Y_COORDINATE = 1.6;
-    private static final double BALLOOM_ENEMY_NEW_Y_COORDINATE = 1;
+    private static final double SMART_ENEMY_NEW_Y_COORDINATE = 1.60;
+    private static final double BALLOOM_ENEMY_NEW_Y_COORDINATE = 1.00;
     private static final double BOMB_X_COORDINATE = 2.00;
     private static final double BOMB_Y_COORDINATE = 2.00;
     private static final double SAFE_BLOCK_X_COORDINATE = 3.00;
@@ -102,14 +102,15 @@ public class TestEnemies {
         randComponent.processInput();
         balloom.getPhysics().move(SECOND_TO_MILLISECOND);
         Assert.assertEquals(balloom.getPosition(),
-                                  new Position(previousPos.getX() + 2 * GAME_SCALE, previousPos.getY()));
+                                  new Position(previousPos.getX() + balloom.getVelocity() * GAME_SCALE, previousPos.getY()));
     }
 
     /**
      * Test interactions enemies - environment.
+     *
      * @throws LineUnavailableException s
-     * @throws IOException 
-     * @throws UnsupportedAudioFileException 
+     * @throws IOException
+     * @throws UnsupportedAudioFileException
      */
     @Test
     public void testEnemyCollision() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
@@ -128,7 +129,7 @@ public class TestEnemies {
                                                                        SAFE_BLOCK_Y_COORDINATE * GAME_SCALE)))
                                      .findFirst()
                                      .get();
-        // Collision test
+        //Enemies creation
         final GhostEnemy ghostEnemy = new GhostEnemy(
                 new Position(GHOST_ENEMY_START_X_COORDINATE * GAME_SCALE, GHOST_ENEMY_START_Y_COORDINATE * GAME_SCALE),
                              null, null, null);
@@ -138,6 +139,7 @@ public class TestEnemies {
         final BalloomEnemy balloomEnemy = new BalloomEnemy(new Position(BALLOOM_ENEMY_START_X_COORDINATE * GAME_SCALE,
                                                                         BALLOOM_ENEMY_START_Y_COORDINATE * GAME_SCALE),
                                                                         null, null, null);
+        // Collision test
         Assert.assertTrue(ghostEnemy.getPhysics().checkGenericCollision(world.getPlayer()));
         ghostEnemy.getPosition().setX(GHOST_ENEMY_NEW_X_COORDINATE * GAME_SCALE);
         Assert.assertFalse(ghostEnemy.getPhysics().checkGenericCollision(world.getPlayer()));
