@@ -29,7 +29,7 @@ public class GameMenuPause extends GameFrameImpl {
     private static final long serialVersionUID = 1L;
     private static final int DISTANCE_BUTTON = 40;
     private static final float OPACITY = 0.7f;
-    private static final int SCALE = 4;
+    private static final int SCALE = 3;
     private static final int HEIGHT = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() / SCALE;
     private static final int WIDTH = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() / SCALE;
 
