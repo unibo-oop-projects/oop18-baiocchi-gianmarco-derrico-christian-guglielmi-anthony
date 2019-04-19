@@ -24,7 +24,7 @@ import menu.frame.components.PauseMenuLabel;
 /**
  * This class models the Game Menu Pause.
  */
-public class GameMenuPause extends GameFrameImpl {
+public class GameMenuPause extends AbstractGameFrame {
 
     /**
      *

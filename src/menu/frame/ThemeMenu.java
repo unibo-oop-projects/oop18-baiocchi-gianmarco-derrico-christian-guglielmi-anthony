@@ -19,7 +19,7 @@ import menu.frame.themebuttons.ZeldaButtonImpl;
  * This class is the choosing theme menu window, that shows a group of buttons relative to the game themes
  * you want to choose.
  */
-public class ThemeMenu extends GameFrameImpl {
+public class ThemeMenu extends AbstractGameFrame {
 
     /**
      *

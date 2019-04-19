@@ -22,12 +22,12 @@ import menu.frame.components.GamePanelImpl;
  * including new game, options and exits. This class is designed to
  * automatically scale down based of the main screen size. It implements
  * specific game components that make standard the overall design. For further
- * information see {@link GameFrameImpl}, {@link GamePanelImpl},
+ * information see {@link AbstractGameFrame}, {@link GamePanelImpl},
  * {@link GameLabelImpl}, {@link NewGameButton}, {@link InfoButton} and
  * {@link ExitButton} classes.
  *
  */
-public class GameMenuMain extends GameFrameImpl {
+public class GameMenuMain extends AbstractGameFrame {
 
     /**
      * 

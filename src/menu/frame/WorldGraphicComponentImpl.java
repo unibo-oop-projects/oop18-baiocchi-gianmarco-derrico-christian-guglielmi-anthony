@@ -11,7 +11,7 @@ import menu.frame.components.WorldCanvasImpl;
 /**
  * This class is the JFrame of running state.
  */
-public class WorldGraphicComponentImpl extends GameFrameImpl {
+public class WorldGraphicComponentImpl extends AbstractGameFrame {
 
     private static final long serialVersionUID = 1L;
     private final WorldCanvas canvas;

@@ -15,7 +15,7 @@ import menu.frame.themebuttons.BackButtonImpl;
 /**
  * Windows that shows game controls and a little game description.
  */
-public class InfoMenu extends GameFrameImpl {
+public class InfoMenu extends AbstractGameFrame {
 
     /**
      *
@@ -27,9 +27,9 @@ public class InfoMenu extends GameFrameImpl {
 
     /**
      *  Creates {@code InfoMenu} window with back button on bottom,
-     *  info label on top, and a little game description in the center.
+     *  {@link InfoLabel} on top, and a little game description in the center.
      *
-     *  @param gameContext handler.
+     *  @param gameContext the {@link GameContext} handler.
      */
     public InfoMenu(final GameContext gameContext) {
         super(new BorderLayout());
