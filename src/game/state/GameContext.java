@@ -73,16 +73,20 @@ public class GameContext {
      *
      * @param folder the theme folder.
      */
-    public void requestRunningState(final String folder) {
-        runningState = Optional.of(new RunningState(this, folder));
-        setNewState(runningState.get());
+    public void requestRunningState(final Optional<String> folder) {
+        if (folder.isPresent()) {
+            runningState = Optional.of(new RunningState(this, folder.get()));
+            setNewState(runningState.get());
+        } else {
+            setNewState(runningState.get());
+        }
     }
 
     /**
      * Request to set the {@link PauseState}.
     */
     public void requestPauseState() {
-        pauseState = Optional.of(new PauseState(this.runningState.get()));
+        pauseState = Optional.of(new PauseState(this));
         setNewState(pauseState.get());
     }
 
@@ -91,7 +95,6 @@ public class GameContext {
         final String newStateName = newState.getClass().getSimpleName();
         if (!currentStateName.equals(newStateName)) {
             changeState(newState);
-            newState.runState();
         }
     }
 

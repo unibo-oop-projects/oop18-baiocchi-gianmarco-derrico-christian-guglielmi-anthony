@@ -1,8 +1,9 @@
 package menu.frame.buttons;
 
 import java.awt.Color;
+import java.util.Optional;
 
-import game.state.GameState;
+import game.state.GameContext;
 
 /**
  * This class models the Resume Button.
@@ -16,13 +17,14 @@ public class ResumeButton extends AbstractGameButton {
 
     /**
      * Builds Resume button.
-     * @param pause : State Pause that has to be killed.
+     *
+     * @param context game-state controller
      */
-    public ResumeButton(final GameState pause) {
+    public ResumeButton(final GameContext context) {
         super("RESUME");
         this.setForeground(Color.black);
         this.addActionListener((a) -> {
-            pause.closeFrameState();
+            context.requestRunningState(Optional.empty());
         });
     }
 

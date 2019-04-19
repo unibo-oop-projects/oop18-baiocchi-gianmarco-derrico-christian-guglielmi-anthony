@@ -7,11 +7,12 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
+import java.awt.Toolkit;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import game.state.GameState;
+import game.state.GameContext;
 import menu.frame.buttons.ExitButton;
 import menu.frame.buttons.ResumeButton;
 import menu.frame.components.GamePausePanel;
@@ -28,14 +29,16 @@ public class GameMenuPause extends GameFrameImpl {
     private static final long serialVersionUID = 1L;
     private static final int DISTANCE_BUTTON = 40;
     private static final float OPACITY = 0.7f;
+    private static final int SCALE = 4;
+    private static final int HEIGHT = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() / SCALE;
+    private static final int WIDTH = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() / SCALE;
 
      /**
      * Creates {@code GameMenuPause}.
      *
-     *  @param pause {@link GameState}
-     *  @param gameRunningSize dimension of Game Running frame
+     *  @param context game-state controller
      */
-    public GameMenuPause(final GameState pause, final Dimension gameRunningSize) {
+    public GameMenuPause(final GameContext context) {
         super(new BorderLayout());
         this.setVisible(false);
         this.setUndecorated(true);
@@ -47,14 +50,14 @@ public class GameMenuPause extends GameFrameImpl {
         northPanel.add(new PauseMenuLabel());
         final JButton exit = new ExitButton();
         exit.setForeground(Color.black);
-        final JButton resume = new ResumeButton(pause);
+        final JButton resume = new ResumeButton(context);
         drawComponentInPanel(westInternalCenterPanel, resume, DISTANCE_BUTTON);
         drawComponentInPanel(eastInternalcenterPanel, exit, DISTANCE_BUTTON);
         centerPanel.add(westInternalCenterPanel, BorderLayout.WEST);
         centerPanel.add(eastInternalcenterPanel, BorderLayout.EAST);
         this.getContentPane().add(northPanel, BorderLayout.CENTER);
         this.getContentPane().add(centerPanel, BorderLayout.SOUTH);
-        this.setSize(gameRunningSize);
+        this.setSize(new Dimension(WIDTH, HEIGHT));
         this.setLocationRelativeTo(null);
     }
 

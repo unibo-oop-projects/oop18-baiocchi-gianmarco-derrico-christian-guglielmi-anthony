@@ -11,20 +11,14 @@ import menu.frame.GameMenuPause;
 public class PauseState implements GameState {
 
     private final JFrame gameMenuPause;
-    private final RunningState running;
 
     /**
      * Creates {@code PauseState}.
      *
-     * @param running previous {@link RunningState}.
+     * @param context game-state controller.
      */
-    public PauseState(final GameState running) {
-        if (running instanceof RunningState) {
-            this.running = (RunningState) running;
-        } else {
-            throw new ClassCastException();
-        }
-        this.gameMenuPause = new GameMenuPause(this, this.running.getFrameSize());
+    public PauseState(final GameContext context) {
+        this.gameMenuPause = new GameMenuPause(context);
     }
 
     /**
@@ -33,7 +27,6 @@ public class PauseState implements GameState {
     @Override
     public void runState() {
         this.gameMenuPause.setVisible(true);
-        this.running.closeFrameState();
     }
 
     /**
@@ -41,7 +34,6 @@ public class PauseState implements GameState {
      */
     @Override
     public void closeFrameState() {
-        this.running.runState();
         this.gameMenuPause.dispose();
     }
 

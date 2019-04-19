@@ -1,6 +1,7 @@
 package menu.frame.themebuttons;
 
 import java.awt.Image;
+import java.util.Optional;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -51,7 +52,7 @@ public class SoraButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        this.gameContext.requestRunningState(SORA_FOLDER_THEME);
+        this.gameContext.requestRunningState(Optional.of(SORA_FOLDER_THEME));
     }
 
 }

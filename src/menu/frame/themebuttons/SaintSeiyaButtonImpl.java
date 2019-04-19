@@ -1,6 +1,7 @@
 package menu.frame.themebuttons;
 
 import java.awt.Image;
+import java.util.Optional;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -52,7 +53,7 @@ public class SaintSeiyaButtonImpl extends AbstractThemeMenuButton {
      */
     @Override
     public void chooseTheme() {
-        this.gameContext.requestRunningState(SEIYA_FOLDER_THEME);
+        this.gameContext.requestRunningState(Optional.of(SEIYA_FOLDER_THEME));
     }
 
 }
