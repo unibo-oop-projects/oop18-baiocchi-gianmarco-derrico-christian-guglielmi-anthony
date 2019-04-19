@@ -16,7 +16,7 @@ public class GameContext {
     private final GameState gameOverState;
     private final GameState winningState;
     private final GameState infoState;
-    private Optional<GameState> pauseState;
+    private final GameState pauseState;
     private Optional<GameState> runningState;
 
     /**
@@ -29,7 +29,7 @@ public class GameContext {
         this.gameOverState = new GameOverState(this);
         this.winningState = new WinningState(this);
         this.infoState = new InfoMenuState(this);
-        this.pauseState = Optional.empty();
+        this.pauseState = new PauseState(this);
         this.runningState = Optional.empty();
     }
 
@@ -69,6 +69,13 @@ public class GameContext {
     }
 
     /**
+     * Request to set the {@link PauseState}.
+    */
+    public void requestPauseState() {
+        setNewState(pauseState);
+    }
+
+    /**
      *Request to set the {@link RunningState}.
      *
      * @param folder the theme folder.
@@ -80,14 +87,6 @@ public class GameContext {
         } else {
             setNewState(runningState.get());
         }
-    }
-
-    /**
-     * Request to set the {@link PauseState}.
-    */
-    public void requestPauseState() {
-        pauseState = Optional.of(new PauseState(this));
-        setNewState(pauseState.get());
     }
 
     private void setNewState(final GameState newState) {
