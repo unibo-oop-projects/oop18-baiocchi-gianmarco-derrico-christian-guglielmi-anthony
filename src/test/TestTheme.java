@@ -20,10 +20,11 @@ public class TestTheme {
 
     private static final long ELAPSED_TIME = 1500;
     private static final String THEME = "/KingdomHeartsTheme";
+    private static final String WRONG_THEME = "/DragonBallTheme";
 
     /**
     * Test if music is played correctly.
-    * git 
+    * 
     * @throws UnsupportedAudioFileException 
     * @throws IOException 
     * @throws LineUnavailableException 
@@ -47,9 +48,8 @@ public class TestTheme {
     */
    @Test(expected = NullPointerException.class)
    public void testLoadingTheme() throws UnsupportedAudioFileException, LineUnavailableException, IOException {
-       final Theme theme = new ThemeImpl("/ZelddaTheme");
+       final Theme theme = new ThemeImpl(WRONG_THEME);
        final World world = new WorldImpl(theme, null);
-       //World graphic component closed
        world.getGraphicComponent().dispose();
    }
 

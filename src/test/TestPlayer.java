@@ -28,8 +28,11 @@ public class TestPlayer {
     private static final Position INITIAL_POSITION = new Position(1 * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                   1 * SpriteSheet.SPRITE_SIZE_IN_GAME);
     private static final String THEME = "/KingdomHeartsTheme";
-    private static final double SAFE_BLOCK_X_COORDINATE = 3.00;
-    private static final double SAFE_BLOCK_Y_COORDINATE = 1.00;
+    private static final double SAFE_BLOCK_X_COORDINATE = 2.00;
+    private static final double SAFE_BLOCK_Y_COORDINATE = 2.00;
+    private static final int PLAYER_SPRITE_MOVE_LEFT = 5;
+
+    private World world;
 
     /**
      * Tests the player's position.
@@ -42,7 +45,7 @@ public class TestPlayer {
     public void testPlayerPosition() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         //World's initialization
         final Theme theme = new ThemeImpl(THEME);
-        final World world = new WorldImpl(theme, null);
+        this.world = new WorldImpl(theme, null);
         //World graphic component closed
         world.getGraphicComponent().dispose();
         final Player player = world.getPlayer();
@@ -75,7 +78,7 @@ public class TestPlayer {
     public void testTakeKey() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         //World's initialization
         final Theme theme = new ThemeImpl(THEME);
-        final World world = new WorldImpl(theme, null);
+        this.world = new WorldImpl(theme, null);
         //World graphic component closed
         world.getGraphicComponent().dispose();
         final Player player = world.getPlayer();
@@ -102,7 +105,7 @@ public class TestPlayer {
     public void testPlayerInput() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
        //World's initialization
         final Theme theme = new ThemeImpl(THEME);
-        final World world = new WorldImpl(theme, null);
+        this.world = new WorldImpl(theme, null);
         final Player player = world.getPlayer();
         //World graphic component closed
         world.getGraphicComponent().dispose();
@@ -132,12 +135,12 @@ public class TestPlayer {
     @Test(expected = IndexOutOfBoundsException.class)
     public void testTheme() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         final Theme theme = new ThemeImpl(THEME);
-        theme.getSprites().getPlayerSprite().getDownSprites().get(10);
+        theme.getSprites().getEnemySprite().getLeftSprites().get(PLAYER_SPRITE_MOVE_LEFT);
     }
 
     /**
      * Tests a collision with a block.
-     * 
+     *
      * @throws UnsupportedAudioFileException 
      * @throws IOException 
      * @throws LineUnavailableException 
@@ -146,22 +149,24 @@ public class TestPlayer {
     public void testCollisions() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
        //World's initialization
         final Theme theme = new ThemeImpl(THEME);
-        final World world = new WorldImpl(theme, null);
+        this.world = new WorldImpl(theme, null);
         //World graphic component closed
         world.getGraphicComponent().dispose();
         final Player player = world.getPlayer();
         //Moving the players in a new position
-        player.getPosition().setX(3 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+        player.getPosition().setX(2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+        player.getPosition().setY(2 * SpriteSheet.SPRITE_SIZE_IN_GAME);
         final Block block = world.getBlocks().stream()
                                              .filter(b -> b.getPosition()
-                                                           .equals(new Position(SAFE_BLOCK_X_COORDINATE 
-                                                                                * SpriteSheet.SPRITE_SIZE_IN_GAME, 
+                                                           .equals(new Position(SAFE_BLOCK_X_COORDINATE
+                                                                                * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                                 SAFE_BLOCK_Y_COORDINATE
                                                                                 * SpriteSheet.SPRITE_SIZE_IN_GAME)))
                                                            .findFirst().get();
         Assert.assertTrue(player.getPhysics().checkGenericCollision(block));
         //Movintg the player in his starting position
-        player.getPosition().setX(1 * SpriteSheet.SPRITE_SIZE_IN_GAME);
+        player.getPosition().setX(INITIAL_POSITION.getX());
+        player.getPosition().setX(INITIAL_POSITION.getY());
         Assert.assertFalse(player.getPhysics().checkGenericCollision(block));
     }
 
