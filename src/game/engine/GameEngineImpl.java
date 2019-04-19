@@ -40,14 +40,6 @@ public class GameEngineImpl extends Thread implements GameEngine {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    @Override
-    public World getWorld() {
-        return this.world;
-    }
-
-    /**
      * {@inheritDoc}.
      */
     @Override

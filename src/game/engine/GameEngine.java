@@ -1,7 +1,5 @@
 package game.engine;
 
-import game.world.World;
-
 /**
  * This interface models the Game Loop, the game engine.
  *
@@ -28,10 +26,4 @@ public interface GameEngine {
      */
     void unsetUpdatable();
 
-    /**
-     * Gets the world.
-     * 
-     * @return the world in game
-     */
-    World getWorld();
 }
