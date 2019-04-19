@@ -108,9 +108,9 @@ public class TestEnemies {
     /**
      * Test interactions enemies - environment.
      *
-     * @throws LineUnavailableException s
-     * @throws IOException
-     * @throws UnsupportedAudioFileException
+     * @throws LineUnavailableException 
+     * @throws IOException 
+     * @throws UnsupportedAudioFileException 
      */
     @Test
     public void testEnemyCollision() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
