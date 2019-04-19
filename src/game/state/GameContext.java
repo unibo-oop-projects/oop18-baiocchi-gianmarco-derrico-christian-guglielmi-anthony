@@ -99,11 +99,11 @@ public class GameContext {
     }
 
     private void changeState(final GameState newState) {
+        newState.runState();
         if (this.currentState.isPresent()) {
             this.currentState.get().closeFrameState();
         }
         this.currentState = Optional.of(newState);
-        newState.runState();
         if (newState.equals(gameOverState) || newState.equals(winningState)) {
             ((RunningState) this.runningState.get()).stopLoop();
         }
