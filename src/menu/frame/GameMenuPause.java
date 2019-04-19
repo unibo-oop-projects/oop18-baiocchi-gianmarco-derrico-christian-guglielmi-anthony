@@ -8,6 +8,9 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.Toolkit;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -59,6 +62,23 @@ public class GameMenuPause extends GameFrameImpl {
         this.getContentPane().add(centerPanel, BorderLayout.SOUTH);
         this.setSize(new Dimension(WIDTH, HEIGHT));
         this.setLocationRelativeTo(null);
+        this.addKeyListener(new KeyListener() {
+
+            @Override
+            public void keyPressed(final KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_P) {
+                    context.requestRunningState(Optional.empty());
+                }
+            }
+
+            @Override
+            public void keyTyped(final KeyEvent e) {
+            }
+
+            @Override
+            public void keyReleased(final KeyEvent e) {
+            }
+        });
     }
 
 }

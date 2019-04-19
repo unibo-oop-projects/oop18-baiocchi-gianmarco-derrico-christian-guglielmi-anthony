@@ -27,6 +27,7 @@ public class PauseState implements GameState {
     @Override
     public void runState() {
         this.gameMenuPause.setVisible(true);
+        this.gameMenuPause.requestFocus();
     }
 
     /**
