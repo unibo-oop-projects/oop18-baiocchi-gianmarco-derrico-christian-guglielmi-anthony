@@ -5,7 +5,6 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.JButton;
 
-import menu.frame.buttons.AbstractGameButton;
 import sounds.Sound;
 
 /**
@@ -52,7 +51,7 @@ public class MenuMouseListener extends AbstractMouseListener {
      */
     @Override
     public void mouseReleased(final MouseEvent e) {
-        this.button.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
+        this.button.setForeground(this.buttonColor);
     }
 
     @Override
