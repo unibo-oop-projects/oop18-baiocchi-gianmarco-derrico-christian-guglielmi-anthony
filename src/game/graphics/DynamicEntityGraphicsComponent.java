@@ -6,7 +6,7 @@ import java.awt.geom.AffineTransform;
 import game.engine.GameEngineImpl;
 import game.objects.entities.AbstractEntity;
 import game.physics.Direction;
-import game.theme.AbstractEntitySprites;
+import game.theme.AbstractDynamicEntitySprites;
 
 /**
  * Graphics component for any dynamic entity that it moves.
@@ -19,7 +19,7 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
     private static final int COUNTER_FRAME_LIMITER = STOP_FRAME_DELAY * 2;
 
     private final AbstractEntity entity;
-    private final AbstractEntitySprites sprites;
+    private final AbstractDynamicEntitySprites sprites;
     private int frame;
     private int updateFrame;
 
@@ -30,7 +30,7 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
      * @param sprites for player and entity animations
      */
     public DynamicEntityGraphicsComponent(final AbstractEntity entity,
-                                          final AbstractEntitySprites sprites) {
+                                          final AbstractDynamicEntitySprites sprites) {
         this.sprites = sprites;
         this.entity = entity;
         this.frame = 0;
@@ -93,7 +93,7 @@ public class DynamicEntityGraphicsComponent implements GraphicsComponent {
         this.updateFrame += 1;
         if (this.updateFrame % MOVE_FRAME_DELAY == 0) {
             this.frame += 1;
-            this.frame = this.frame >= this.sprites.getMaxSizeSprites() ? 0 : this.frame;
+            this.frame = this.frame >= this.sprites.getSpritesNumberToMove() ? 0 : this.frame;
         }
         this.resetUpdateFrameCounter();
     }

@@ -23,7 +23,7 @@ import game.world.World;
  */
 public class PlayerImpl extends AbstractEntity implements Player {
 
-    private static final int DOOR_DELAY = GameEngineImpl.FPS / 3;
+    private static final int CHECK_WIN_DELAY = GameEngineImpl.FPS / 3;
 
     private final PlayerInputComponent input;
     private final GraphicsComponent gfx;
@@ -57,9 +57,7 @@ public class PlayerImpl extends AbstractEntity implements Player {
     public void update(final long elapsedTime) {
         this.physics.move(elapsedTime);
         this.physics.checksCollisions(super.getWorld().getBlocks());
-        this.checkKey();
-        this.checkWinGame();
-        this.physics.checkBombCollisions();
+        this.checkEveryCollision();
     }
 
     /**
@@ -114,6 +112,12 @@ public class PlayerImpl extends AbstractEntity implements Player {
         }
     }
 
+    private void checkEveryCollision() {
+        this.checkKey();
+        this.checkWinGame();
+        this.physics.checkBombCollisions();
+    }
+
     private void checkKey() {
         if (this.key.isPresent() && this.physics.checkGenericCollision(this.key.get())) {
             this.key.get().getAction().execute(this);
@@ -126,7 +130,7 @@ public class PlayerImpl extends AbstractEntity implements Player {
         } else if (this.doorDelay > 0) {
             this.doorDelay = 0;
         }
-        if (this.doorDelay >= DOOR_DELAY) {
+        if (this.doorDelay >= CHECK_WIN_DELAY) {
             this.getWorld().getGameContext().requestWinningState();
         }
     }

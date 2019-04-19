@@ -52,11 +52,11 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
      */
     public void explosion(final World world) {
         final FlameSprites flameSprite = world.getTheme().getSprites().getFlame();
-        createCenterFlame(new Position(xPosition, yPosition), flameSprite); // center
-        createSideFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //over
-        createSideFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //under
-        createSideFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //right
-        createSideFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //left
+        createCenterFlame(new Position(bomb.getPosition()), flameSprite); // center
+        createSideFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //TP
+        createSideFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //DW
+        createSideFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //RT
+        createSideFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //LT
         world.addFlames(flames);
         world.removeObject(this.getObject());
     }

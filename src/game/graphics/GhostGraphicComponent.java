@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 import game.object.GameObject;
 import game.objects.entities.AbstractEntity;
-import game.theme.AbstractEntitySprites;
+import game.theme.AbstractDynamicEntitySprites;
 import game.utilities.Position;
 
 /**
@@ -20,7 +20,7 @@ public class GhostGraphicComponent extends DynamicEntityGraphicsComponent {
      * @param entity GhostEnemy to draw
      * @param sprites Ghost {@link Sprite} images
      */
-    public GhostGraphicComponent(final AbstractEntity entity, final AbstractEntitySprites sprites) {
+    public GhostGraphicComponent(final AbstractEntity entity, final AbstractDynamicEntitySprites sprites) {
         super(entity, sprites);
     }
 

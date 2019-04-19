@@ -22,6 +22,7 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     private static final int POSITION_ADJUSTMENT = 10;
     private static final int HEIGHT_ADJUSTMENT = 5;
     private static final int WIDTH_ADJUSTMENT = 20;
+
     private final DynamicObject entity;
     private final VelocityImpl vector;
     private boolean isOnBomb;

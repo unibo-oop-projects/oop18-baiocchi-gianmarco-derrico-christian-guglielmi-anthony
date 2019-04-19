@@ -8,7 +8,7 @@ import game.graphics.Sprite;
 /**
  * Class that manages enemies and player {@link Sprite}.
  */
-public abstract class AbstractEntitySprites {
+public abstract class AbstractDynamicEntitySprites {
 
     private final List<Sprite> stop;
     private final List<Sprite> left;
@@ -19,7 +19,7 @@ public abstract class AbstractEntitySprites {
     /**
      * Creates a {@code AbstractEntitySprites} that initializes all sprite lists for any movement.
      */
-    public AbstractEntitySprites() {
+    public AbstractDynamicEntitySprites() {
         this.stop = new ArrayList<>();
         this.left = new ArrayList<>();
         this.right = new ArrayList<>();
@@ -77,6 +77,6 @@ public abstract class AbstractEntitySprites {
      *
      * @return the max size of any list of {@link Sprite}
      */
-    public abstract int getMaxSizeSprites();
+    public abstract int getSpritesNumberToMove();
 
 }
