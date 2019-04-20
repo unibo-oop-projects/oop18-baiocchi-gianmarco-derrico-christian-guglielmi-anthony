@@ -9,6 +9,7 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import org.junit.Assert;
 import org.junit.Test;
 
+import game.graphics.SpriteSheet;
 import game.objects.blocks.Bomb;
 import game.theme.Theme;
 import game.theme.ThemeImpl;
@@ -21,16 +22,17 @@ import game.world.WorldImpl;
  */
 public class TestBomb {
 
-//    private static final int GAME_SCALE = SpriteSheet.SPRITE_SIZE_IN_GAME;
-    private static final int GAME_TILE_TEST = 40;
-    private static final int PLAYER_ROUNDED_DOWN_X_POSITION = GAME_TILE_TEST * 2 + 19;
-    private static final int PLAYER_ROUNDED_DOWN_Y_POSITION = GAME_TILE_TEST * 2 + 19;
-    private static final int PLAYER_ROUNDED_UP_X_POSITION = GAME_TILE_TEST * 2 + 59;
-    private static final int PLAYER_ROUNDED_UP_Y_POSITION = GAME_TILE_TEST * 2 + 49;
-    private static final int BOMB_ROUNDED_DOWN_POSITION_X = GAME_TILE_TEST * 2;
-    private static final int BOMB_ROUNDED_DOWN_POSITION_Y = GAME_TILE_TEST * 2;
-    private static final int BOMB_ROUNDED_UP_POSITION_X = GAME_TILE_TEST * 3;
-    private static final int BOMB_ROUNDED_UP_POSITION_Y = GAME_TILE_TEST * 3;
+    private static final int GAME_TILE_TEST = SpriteSheet.SPRITE_SIZE_IN_GAME;
+    // It must not be equal to or greater than half the size of the playing tile.
+    private static final int NUMBER_TO_BE_ROUNDED = 2; 
+    private static final int X_POSITION_TO_BE_ROUND_DOWN = GAME_TILE_TEST + NUMBER_TO_BE_ROUNDED;
+    private static final int Y_POSITION_TO_BE_ROUND_DOWN = GAME_TILE_TEST + NUMBER_TO_BE_ROUNDED;
+    private static final int X_POSITION_TO_BE_ROUND_UP = GAME_TILE_TEST - NUMBER_TO_BE_ROUNDED;
+    private static final int Y_POSITION_TO_BE_ROUND_UP = GAME_TILE_TEST - NUMBER_TO_BE_ROUNDED;
+    private static final int X_POSITION_ROUNDED_DOWN = GAME_TILE_TEST;
+    private static final int Y_POSITION_ROUNDED_DOWN = GAME_TILE_TEST;
+    private static final int X_POSITION_ROUNDED_UP = GAME_TILE_TEST;
+    private static final int Y_POSITION_ROUNDED_UP = GAME_TILE_TEST;
     private static final int BOMB_LIFETIME = 3000;
     private static final int BOMB_LIFETIME_UPPER_BOUND = 3050;
     private static final int BOMB_LIFETIME_LOWER_TIME = BOMB_LIFETIME - 1;
@@ -42,15 +44,15 @@ public class TestBomb {
      */
     @Test
     public void testBombPosition() {
-     // Bomb and Bomb Position initialization
-        Position playerPosition = new Position(PLAYER_ROUNDED_DOWN_X_POSITION, PLAYER_ROUNDED_DOWN_Y_POSITION);
+     // Bomb and Bomb Position initialization.
+        Position playerPosition = new Position(X_POSITION_TO_BE_ROUND_DOWN, Y_POSITION_TO_BE_ROUND_DOWN);
         Position bombPosition = new Position(playerPosition.setInTile(playerPosition));
-        // Rounded down position test
-        Assert.assertEquals(bombPosition, new Position(BOMB_ROUNDED_DOWN_POSITION_X, BOMB_ROUNDED_DOWN_POSITION_Y));
-        playerPosition = new Position(PLAYER_ROUNDED_UP_X_POSITION, PLAYER_ROUNDED_UP_Y_POSITION);
+        // Rounded down position test.
+        Assert.assertEquals(bombPosition, new Position(X_POSITION_ROUNDED_DOWN, Y_POSITION_ROUNDED_DOWN));
+        playerPosition = new Position(X_POSITION_TO_BE_ROUND_UP, Y_POSITION_TO_BE_ROUND_UP);
         bombPosition = new Position(playerPosition.setInTile(playerPosition));
-        // Rounded up position test
-        Assert.assertEquals(bombPosition, new Position(BOMB_ROUNDED_UP_POSITION_X, BOMB_ROUNDED_UP_POSITION_Y));
+        // Rounded up position test.
+        Assert.assertEquals(bombPosition, new Position(X_POSITION_ROUNDED_UP, Y_POSITION_ROUNDED_UP));
     }
 
     /**
@@ -63,26 +65,26 @@ public class TestBomb {
      */
     @Test
     public void testBombExplosion() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-        // World initialization
+        // World initialization.
         final Theme theme = new ThemeImpl(GAME_THEME);
         final World world = new WorldImpl(theme, null);
         final Random random = new Random();
         world.getGraphicComponent().dispose();
         world.addBomb(new Bomb(new Position(0, 0), world.getTheme().getSprites().getBomb(), world));
         int totalElapsedTime = 0;
-        // GameLoop simulation
+        // GameLoop simulation.
         while (!firstEpxlosion(totalElapsedTime) && totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND) {
             final long elapsedTimeSimulate = random.nextInt(8) + MIN_GAMELOOP_ELAPSED_TIME; // 10÷17
             totalElapsedTime += elapsedTimeSimulate;
             world.update(elapsedTimeSimulate);
             if (totalElapsedTime <= BOMB_LIFETIME_LOWER_TIME) {
-                // Bomb's life time is 3 sec, so it's still running and present in queue
+                // Bomb's life time is 3 sec, so it's still running and present in queue.
                 Assert.assertFalse(world.getBombs().isEmpty());
             }
         }
-        // Max Acceptable limit to explodes
+        // Max Acceptable limit to explodes.
         Assert.assertTrue(totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND);
-        // at about 3 sec more, bomb explodes and his relative queue is empty
+        // at about 3 sec more, bomb explodes and his relative queue is empty.
         Assert.assertTrue(world.getBombs().isEmpty());
     }
 
