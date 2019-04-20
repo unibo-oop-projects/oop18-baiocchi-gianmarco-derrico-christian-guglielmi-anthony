@@ -1,7 +1,6 @@
 package menu.frame;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.net.URL;
 
 import javax.swing.JPanel;
@@ -41,7 +40,6 @@ public class InfoMenu extends AbstractGameFrame {
         this.getContentPane().add(north, BorderLayout.NORTH);
         this.getContentPane().add(center, BorderLayout.CENTER);
         this.getContentPane().add(south, BorderLayout.SOUTH);
-        this.setBackground(Color.BLACK);
         this.setResizable(false);
         this.pack();
         super.setLocationRelativeTo(null);

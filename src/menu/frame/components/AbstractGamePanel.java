@@ -21,10 +21,11 @@ public abstract class AbstractGamePanel extends JPanel {
     private static final Color BACKGROUND_COLOR = Color.BLACK;
 
     /**
-     * Constructor of {@code AbstractGamePanel} with a double buffer, a flowLayout manager and a default background {@link Color}.
+     * Constructor of {@code AbstractGamePanel} with a double buffer, a flowLayout manager and default settings.
      */
     public AbstractGamePanel() {
         super();
+        super.setFont(new GameFont().getDefaultGameFont());
         super.setBackground(BACKGROUND_COLOR);
     }
 

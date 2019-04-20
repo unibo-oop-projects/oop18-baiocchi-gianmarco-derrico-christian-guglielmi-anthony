@@ -18,7 +18,7 @@ public class GamePanelImpl extends AbstractGamePanel {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Creates a {@code GamePanelImpl} with a double buffer, a flowLayout manager and a default background color.
+     * Creates a {@code GamePanelImpl} with a double buffer, a flowLayout manager and default settings.
      */
     public GamePanelImpl() {
         super();

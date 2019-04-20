@@ -5,6 +5,8 @@ import java.net.URL;
 import javax.swing.Icon;
 import javax.swing.JLabel;
 
+import menu.frame.buttons.AbstractGameButton;
+
 /**
  * This class provides a skeletal implementation of game label and should be
  * implemented to standardize the game design. In this specified case, it's a
@@ -23,6 +25,7 @@ public abstract class AbstractGameLabel extends JLabel {
      */
     public AbstractGameLabel() {
         super();
+        super.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
         super.setFont(new GameFont().getDefaultGameFont());
     }
 

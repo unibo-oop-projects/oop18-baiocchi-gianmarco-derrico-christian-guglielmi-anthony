@@ -16,6 +16,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import menu.frame.components.GameFont;
+
 /**
  * This class provides a skeletal implementation of game frame and should be
  * implemented to standardize the game design. This class allows easy management
@@ -43,6 +45,7 @@ public abstract class AbstractGameFrame extends JFrame {
         screenHeight = (int) (SCREEN_SIZE.getHeight() / SCALE);
         super.setTitle(TITLE);
         super.setIconImage(new ImageIcon(IMG_URL_ICON).getImage());
+        super.setFont(new GameFont().getDefaultGameFont());
         super.setSize(screenWidth, screenHeight);
         super.setDefaultCloseOperation(EXIT_ON_CLOSE);
         super.setLocationByPlatform(true);

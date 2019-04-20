@@ -23,9 +23,7 @@ public class ResumeButton extends AbstractGameButton {
     public ResumeButton(final GameContext context) {
         super("RESUME");
         this.setForeground(Color.black);
-        this.addActionListener((a) -> {
-            context.requestRunningState(Optional.empty());
-        });
+        this.addActionListener((a) -> context.requestRunningState(Optional.empty()));
     }
 
 }
