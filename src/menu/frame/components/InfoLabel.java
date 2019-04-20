@@ -11,13 +11,13 @@ public class InfoLabel extends AbstractGameLabel {
      *
      */
     private static final long serialVersionUID = 1L;
+    private static final String TITLE = "INFO";
 
     /**
-     * Creates the info label for info window.
+     * Creates the {@code InfoLabel} for info window.
      */
     public InfoLabel() {
-        super();
-        super.setText("INFO");
+        super(TITLE);
         super.setHorizontalAlignment(JLabel.CENTER);
     }
 

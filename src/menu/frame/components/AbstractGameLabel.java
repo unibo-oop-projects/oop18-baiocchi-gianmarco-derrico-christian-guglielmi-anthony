@@ -30,12 +30,23 @@ public abstract class AbstractGameLabel extends JLabel {
     }
 
     /**
+     * Constructor of {@code AbstractGameLabel} with string for the title.
+     * 
+     * @param title the text to be load
+     */
+    public AbstractGameLabel(final String title) {
+        this();
+        super.setText(title);
+    }
+
+    /**
      * Constructor of {@code AbstractGameLabel} with {@link Icon}.
      * 
      * @param icon the {@link Icon} image to be load.
      */
     public AbstractGameLabel(final Icon icon) {
-        super(icon);
+        this();
+        super.setIcon(icon);
     }
 
     /**

@@ -25,6 +25,15 @@ public class GameLabelImpl extends AbstractGameLabel {
     }
 
     /**
+     * Creates a {@code GameLabelImpl} with string for the title.
+     * 
+     * @param title the text to be load
+     */
+    public GameLabelImpl(final String title) {
+        super(title);
+    }
+
+    /**
      * Creates a {@code GameLabelImpl} with {@link Icon}.
      * 
      * @param icon the {@link Icon} image to be load.
