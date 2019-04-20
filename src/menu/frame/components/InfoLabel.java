@@ -2,8 +2,6 @@ package menu.frame.components;
 
 import javax.swing.JLabel;
 
-import menu.frame.buttons.AbstractGameButton;
-
 /**
  * This class is the sign in info menu.
  */
@@ -19,10 +17,7 @@ public class InfoLabel extends AbstractGameLabel {
      */
     public InfoLabel() {
         super();
-        final GameFont font = new GameFont();
         super.setText("INFO");
-        super.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
-        super.setFont(font.getDefaultGameFont());
         super.setHorizontalAlignment(JLabel.CENTER);
     }
 

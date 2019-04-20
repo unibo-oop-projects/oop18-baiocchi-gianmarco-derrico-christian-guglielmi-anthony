@@ -19,10 +19,8 @@ public class PauseMenuLabel extends GameLabelImpl {
      */
     public PauseMenuLabel() {
         super();
-        final GameFont font = new GameFont();
         super.setText("PAUSE");
         this.setForeground(Color.black);
-        super.setFont(font.getDefaultGameFont());
         super.setHorizontalAlignment(JLabel.CENTER);
     }
 

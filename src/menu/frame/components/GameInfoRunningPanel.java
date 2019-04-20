@@ -7,7 +7,6 @@ import javax.swing.JLabel;
 
 import game.graphics.SpriteSheet;
 import game.world.World;
-import menu.frame.buttons.AbstractGameButton;
 
 /**
  * This class models a {@link GamePanelImpl}.
@@ -31,7 +30,7 @@ public class GameInfoRunningPanel extends GamePanelImpl {
     /**
      * Creates a {@code GameInfoRunningPanel}.
      * 
-     * @param world link to {@link WorldImpl}
+     * @param world link to {@link World}
      */
     public GameInfoRunningPanel(final World world) {
         super(new GridLayout());
@@ -56,14 +55,8 @@ public class GameInfoRunningPanel extends GamePanelImpl {
 
     private void initializeLabels() {
         this.timer.setText("00:00");
-        this.timer.setFont(new GameFont().getDefaultGameFont());
-        this.timer.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
         this.points.setText("0 points");
-        this.points.setFont(new GameFont().getDefaultGameFont());
-        this.points.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
         this.key.setText("Key : false");
-        this.key.setFont(new GameFont().getDefaultGameFont());
-        this.key.setForeground(AbstractGameButton.TEXT_BUTTON_COLOR);
     }
 
     private void disposeComponents() {
