@@ -9,7 +9,8 @@ public interface AliveObject extends GameObject {
 
     /**
      * Updates entity state.
-     * @param elapsedTime : passed time between two consecutive frames
+     * 
+     * @param elapsedTime between two consecutive frames
      */
     void update(long elapsedTime);
 }

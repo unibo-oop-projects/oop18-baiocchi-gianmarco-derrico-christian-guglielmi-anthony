@@ -7,8 +7,8 @@ import game.graphics.AliveEntityGraphicsComponent;
 import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
+import game.physics.CollisionPhysics;
 import game.physics.FlamePhysicsComponent;
-import game.physics.PhysicComponent;
 import game.theme.FlameSprites;
 import game.utilities.Position;
 import game.world.World;
@@ -21,7 +21,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
     private static final int FLAME_LIFE_TIME = 200;
 
     private final GraphicsComponent graphicComponent;
-    private final PhysicComponent physicsComponent;
+    private final CollisionPhysics physicsComponent;
     private final AliveObject bomb;
     private int elapsedTime;
 
@@ -64,7 +64,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
 
     /**
      * Gets the {@link Bomb}.
-     * 
+     *
      * @return the {@link Bomb}
      */
     public Bomb getBomb() {

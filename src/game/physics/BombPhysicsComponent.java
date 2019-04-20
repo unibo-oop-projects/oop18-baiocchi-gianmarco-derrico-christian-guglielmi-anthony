@@ -21,8 +21,6 @@ import game.world.World;
 public class BombPhysicsComponent extends AbstractPhysicsComponent {
 
     private final BlockingQueue<Flame> flames;
-    private final double xPosition;
-    private final double yPosition;
     private final Bomb bomb;
 
     /**
@@ -32,8 +30,6 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
      */
     public BombPhysicsComponent(final Bomb bomb) {
         super(bomb);
-        this.xPosition = this.getObject().getPosition().getX();
-        this.yPosition = this.getObject().getPosition().getY();
         this.bomb = bomb;
         this.flames = new LinkedBlockingQueue<>();
     }
@@ -52,13 +48,15 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
      */
     public void explosion(final World world) {
         final FlameSprites flameSprite = world.getTheme().getSprites().getFlame();
+        final double xPosition = this.bomb.getPosition().getX();
+        final double yPosition = this.bomb.getPosition().getY();
         createCenterFlame(new Position(bomb.getPosition()), flameSprite); // center
         createSideFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //TP
         createSideFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //DW
         createSideFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //RT
         createSideFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //LT
         world.addFlames(flames);
-        world.removeObject(this.getObject());
+        world.removeObject(this.bomb);
     }
 
     private void createCenterFlame(final Position bombPosition, final FlameSprites flameSprite) {

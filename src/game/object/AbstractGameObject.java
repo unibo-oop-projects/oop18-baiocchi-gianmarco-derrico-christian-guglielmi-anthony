@@ -1,6 +1,9 @@
 package game.object;
 
 
+import java.awt.geom.Rectangle2D;
+
+import game.graphics.SpriteSheet;
 import game.utilities.Position;
 
 /**
@@ -36,6 +39,14 @@ public abstract class AbstractGameObject implements GameObject {
     @Override
     public Solidity isBreakable() {
         return this.breakable;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public Rectangle2D getBounds() {
+        return new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(),
+                   SpriteSheet.SPRITE_SIZE_IN_GAME, SpriteSheet.SPRITE_SIZE_IN_GAME);
     }
 
 }

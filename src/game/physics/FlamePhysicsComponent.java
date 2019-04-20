@@ -44,7 +44,7 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
             final World world) {
         return objects.stream().filter(object -> object.isBreakable().equals(Solidity.BREAKABLE))
                                .filter(obj -> !world.getBombs().contains(obj))
-                               .filter(a -> a.getBounds().intersects(this.getBounds()))
+                               .filter(a -> a.getBounds().intersects(this.flame.getBounds()))
                                .collect(Collectors.toList());
     }
 
@@ -56,14 +56,14 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
 
     private void detonateBomb(final Collection<Bomb> allBombs, final World world) {
         for (final Bomb bomb : allBombs) {
-            if (this.getBounds().intersects(bomb.getBounds())) {
+            if (this.flame.getBounds().intersects(bomb.getBounds())) {
                 bomb.getPhysicsComponent().explosion(world);
             }
         }
     }
 
     private void killPlayer(final World world) {
-        if (this.getBounds().intersects(world.getPlayer().getBounds())) {
+        if (this.flame.getBounds().intersects(world.getPlayer().getBounds())) {
             world.getGameContext().requestGameOverState();
         }
     }

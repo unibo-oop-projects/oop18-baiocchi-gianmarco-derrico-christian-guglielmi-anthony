@@ -1,7 +1,5 @@
 package game.objects.entities;
 
-import java.awt.geom.Rectangle2D;
-
 import game.object.AbstractGameObject;
 import game.object.Solidity;
 import game.utilities.Position;
@@ -16,10 +14,11 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     private final World world;
 
     /**
-     * Creates AbstractEntity.
-     * @param position : initial entity position.
-     * @param breakable : a boolean value that says if entity is breakable or not.
-     * @param world : the reference to the world.
+     * Creates an {@code AbstractEntity}.
+     * 
+     * @param position initial entity
+     * @param breakable is a boolean value that says if entity is breakable or not
+     * @param world reference 
      */
     public AbstractEntity(final Position position, final Solidity breakable, final World world) {
         super(breakable, position);
@@ -33,11 +32,5 @@ public abstract class AbstractEntity extends AbstractGameObject implements Dynam
     public World getWorld() {
         return this.world;
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public abstract Rectangle2D getBounds();
 
 }

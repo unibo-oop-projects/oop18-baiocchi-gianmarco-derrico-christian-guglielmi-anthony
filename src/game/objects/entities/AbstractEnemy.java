@@ -1,6 +1,5 @@
 package game.objects.entities;
 
-import java.awt.geom.Rectangle2D;
 import java.util.stream.Collectors;
 
 import game.engine.GameEngineImpl;
@@ -98,14 +97,6 @@ public abstract class AbstractEnemy extends AbstractEntity implements Enemy {
                                                           .filter(o -> this.getWorld().getBlocks().contains(o))
                                                           .collect(Collectors.toSet()));
         this.phyEnemyComponent.checkBombCollisions();
-    }
-
-    /**
-     * {@inheritDoc}.
-     */
-    @Override
-    public Rectangle2D getBounds() {
-        return this.phyEnemyComponent.getBounds();
     }
 
 }

@@ -1,7 +1,6 @@
 package game.objects.entities;
 
 import java.awt.Graphics2D;
-import java.awt.geom.Rectangle2D;
 import java.util.Optional;
 
 import game.engine.GameEngineImpl;
@@ -74,14 +73,6 @@ public class PlayerImpl extends AbstractEntity implements Player {
     @Override
     public PlayerInputComponent getInput() {
         return this.input;
-    }
-
-    /**
-     * {@inheritDoc}.
-     */
-    @Override
-    public Rectangle2D getBounds() {
-        return this.physics.getBounds();
     }
 
     /**

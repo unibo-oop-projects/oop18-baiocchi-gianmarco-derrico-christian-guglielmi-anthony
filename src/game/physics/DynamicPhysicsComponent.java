@@ -7,7 +7,7 @@ import game.utilities.VelocityImpl;
 /**
  * Interface to models the physics for entities in movement.
  */
-public interface DynamicPhysicsComponent extends CollisionPhysics, PhysicComponent {
+public interface DynamicPhysicsComponent extends CollisionPhysics {
 
     /**
      * Moves the DynamicObject.

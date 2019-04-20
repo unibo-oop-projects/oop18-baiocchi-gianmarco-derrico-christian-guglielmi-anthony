@@ -7,7 +7,7 @@ import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
 import game.physics.BombPhysicsComponent;
-import game.physics.PhysicComponent;
+import game.physics.CollisionPhysics;
 import game.theme.BombSprites;
 import game.utilities.Position;
 import game.world.World;
@@ -21,7 +21,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     private static final int BOMB_LIFE_TIME = 3000;
 
     private final GraphicsComponent graphicComponent;
-    private final PhysicComponent physicsComponent;
+    private final CollisionPhysics physicsComponent;
     private final World world;
     private final Sound explosionSound;
     private int elapsedTime;

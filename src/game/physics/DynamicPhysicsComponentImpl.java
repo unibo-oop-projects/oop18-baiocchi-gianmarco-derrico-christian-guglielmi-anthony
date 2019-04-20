@@ -45,13 +45,13 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
     public void checksCollisions(final Set<? extends GameObject> set) {
         set.forEach(wall -> {
             if (wall.getBounds().intersects(this.getTopBound())) {
-                super.getObject().getPosition().setY(wall.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME);
+                this.entity.getPosition().setY(wall.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getLowerBound())) {
-                super.getObject().getPosition().setY(wall.getPosition().getY() - SpriteSheet.SPRITE_SIZE_IN_GAME);
+                this.entity.getPosition().setY(wall.getPosition().getY() - SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getRightBound())) {
-                super.getObject().getPosition().setX(wall.getPosition().getX() - SpriteSheet.SPRITE_SIZE_IN_GAME);
+                this.entity.getPosition().setX(wall.getPosition().getX() - SpriteSheet.SPRITE_SIZE_IN_GAME);
             } else if (wall.getBounds().intersects(this.getLeftBound())) {
-                super.getObject().getPosition().setX(wall.getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME);
+                this.entity.getPosition().setX(wall.getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME);
             }
         });
     }
@@ -61,8 +61,8 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
      */
     @Override
     public Rectangle2D getTopBound() {
-        return new Rectangle2D.Double(super.getObject().getPosition().getX() + POSITION_ADJUSTMENT,
-                                      super.getObject().getPosition().getY(),
+        return new Rectangle2D.Double(this.entity.getPosition().getX() + POSITION_ADJUSTMENT,
+                                      this.entity.getPosition().getY(),
                                       SpriteSheet.SPRITE_SIZE_IN_GAME - WIDTH_ADJUSTMENT,
                                       HEIGHT_ADJUSTMENT);
     }
@@ -72,8 +72,8 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
      */
     @Override
     public Rectangle2D getLowerBound() {
-        return new Rectangle2D.Double(super.getObject().getPosition().getX() + POSITION_ADJUSTMENT,
-                                      super.getObject().getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME
+        return new Rectangle2D.Double(this.entity.getPosition().getX() + POSITION_ADJUSTMENT,
+                                      this.entity.getPosition().getY() + SpriteSheet.SPRITE_SIZE_IN_GAME
                                                                              - HEIGHT_ADJUSTMENT,
                                       SpriteSheet.SPRITE_SIZE_IN_GAME - WIDTH_ADJUSTMENT,
                                       HEIGHT_ADJUSTMENT);
@@ -84,8 +84,8 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
      */
     @Override
     public Rectangle2D getLeftBound() {
-        return new Rectangle2D.Double(super.getObject().getPosition().getX(),
-                                      super.getObject().getPosition().getY() + POSITION_ADJUSTMENT,
+        return new Rectangle2D.Double(this.entity.getPosition().getX(),
+                                      this.entity.getPosition().getY() + POSITION_ADJUSTMENT,
                                       HEIGHT_ADJUSTMENT,
                                       SpriteSheet.SPRITE_SIZE_IN_GAME - WIDTH_ADJUSTMENT);
     }
@@ -95,9 +95,9 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
      */
     @Override
     public Rectangle2D getRightBound() {
-        return new Rectangle2D.Double(super.getObject().getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME
+        return new Rectangle2D.Double(this.entity.getPosition().getX() + SpriteSheet.SPRITE_SIZE_IN_GAME
                                                                              - HEIGHT_ADJUSTMENT,
-                                      super.getObject().getPosition().getY() + POSITION_ADJUSTMENT,
+                                      this.entity.getPosition().getY() + POSITION_ADJUSTMENT,
                                       HEIGHT_ADJUSTMENT,
                                       SpriteSheet.SPRITE_SIZE_IN_GAME - WIDTH_ADJUSTMENT);
     }
@@ -131,7 +131,7 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
      */
     @Override
     public void move(final long elapsedTime) {
-        final Position previousPos = super.getObject().getPosition();
+        final Position previousPos = this.entity.getPosition();
         final double time = elapsedTime * MILLISECONDS_TO_SECONDS;
         double velX = 0;
         double velY = 0;
@@ -140,8 +140,8 @@ public class DynamicPhysicsComponentImpl extends AbstractPhysicsComponent implem
             velY = this.vector.getSpaceY() / time;
         }
         final Pair<Double, Double> deltas = this.getDeltas(new Pair<>(velX, velY), time, previousPos);
-        super.getObject().getPosition().setX(super.getObject().getPosition().getX() + deltas.getFirst());
-        super.getObject().getPosition().setY(super.getObject().getPosition().getY() + deltas.getSecond());
+        this.entity.getPosition().setX(this.entity.getPosition().getX() + deltas.getFirst());
+        this.entity.getPosition().setY(this.entity.getPosition().getY() + deltas.getSecond());
     }
 
     private Pair<Double, Double> getDeltas(final Pair<Double, Double> velocity, final double time, final Position previousPos) {
