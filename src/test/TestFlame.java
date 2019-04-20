@@ -29,17 +29,8 @@ import game.world.WorldImpl;
 public class TestFlame {
 
     private static final int GAME_SCALE = SpriteSheet.SPRITE_SIZE_IN_GAME;
-    private static final int GAME_TILE_TEST = 40;
-    private static final int PLAYER_ROUNDED_DOWN_X_POSITION = GAME_TILE_TEST * 2 + 19;
-    private static final int PLAYER_ROUNDED_DOWN_Y_POSITION = GAME_TILE_TEST * 2 + 19;
-    private static final int PLAYER_ROUNDED_UP_X_POSITION = GAME_TILE_TEST * 2 + 79;
-    private static final int PLAYER_ROUNDED_UP_Y_POSITION = GAME_TILE_TEST * 2 + 49;
-    private static final int BOMB_ROUNDED_DOWN_POSITION_X = GAME_TILE_TEST * 2;
-    private static final int BOMB_ROUNDED_DOWN_POSITION_Y = GAME_TILE_TEST * 2;
-    private static final int BOMB_ROUNDED_UP_POSITION_X = GAME_TILE_TEST * 3;
-    private static final int BOMB_ROUNDED_UP_POSITION_Y = GAME_TILE_TEST * 3;
     private static final int FLAME_LIFETIME = 200;
-    private static final int FLAME_LIFETIME_UPPER_BOUND = 250;
+    private static final int FLAME_LIFETIME_UPPER_BOUND = 300;
     private static final int FLAME_LIFETIME_LOWER_TIME = FLAME_LIFETIME - 1;
     private static final long MIN_GAMELOOP_ELAPSED_TIME = 10;
     private static final String GAME_THEME = "/ZeldaTheme";
@@ -65,14 +56,7 @@ public class TestFlame {
     @Test
     public void testFlamePosition() {
         // Bomb and Bomb Position initialization
-        Position playerPosition = new Position(PLAYER_ROUNDED_DOWN_X_POSITION, PLAYER_ROUNDED_DOWN_Y_POSITION);
-        Position bombPosition = new Position(playerPosition.setInTile(playerPosition));
-        // Rounded down position test
-        Assert.assertEquals(bombPosition, new Position(BOMB_ROUNDED_DOWN_POSITION_X, BOMB_ROUNDED_DOWN_POSITION_Y));
-        playerPosition = new Position(PLAYER_ROUNDED_UP_X_POSITION, PLAYER_ROUNDED_UP_Y_POSITION);
-        bombPosition = new Position(playerPosition.setInTile(playerPosition));
-        // Rounded up position test
-        Assert.assertEquals(bombPosition, new Position(BOMB_ROUNDED_UP_POSITION_X, BOMB_ROUNDED_UP_POSITION_Y));
+        final Position bombPosition = new Position(GAME_SCALE * 2, GAME_SCALE * 3);
         final Bomb bomb = new Bomb(bombPosition, this.world.getTheme().getSprites().getBomb(), this.world);
         bomb.getPhysicsComponent().explosion(this.world);
         // Check if the flames have been generated
