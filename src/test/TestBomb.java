@@ -2,6 +2,8 @@ package test;
 
 import java.io.IOException;
 import java.util.Random;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -10,7 +12,9 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import game.graphics.SpriteSheet;
+import game.object.GameObject;
 import game.objects.blocks.Bomb;
+import game.objects.blocks.Flame;
 import game.theme.Theme;
 import game.theme.ThemeImpl;
 import game.utilities.Position;
@@ -86,6 +90,10 @@ public class TestBomb {
         Assert.assertTrue(totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND);
         // at about 3 sec more, bomb explodes and his relative queue is empty.
         Assert.assertTrue(world.getBombs().isEmpty());
+        // Flames initialization test.
+        final Set<GameObject> flameCheckSet = world.getAllGameObjects().stream().filter(f -> f instanceof Flame)
+                .collect(Collectors.toSet());
+        Assert.assertFalse(flameCheckSet.isEmpty());
     }
 
     /*

@@ -11,7 +11,7 @@ import game.world.World;
 /**
  * This class models a {@link GamePanelImpl}.
  */
-public class GameInfoRunningPanel extends GamePanelImpl {
+public class GameInfoRunningPanel extends AbstractGamePanel {
 
     /**
      * Panel's height.
