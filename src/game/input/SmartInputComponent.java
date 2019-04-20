@@ -23,7 +23,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
 
     private final double pixelOnSecond;
 
-    private int difficultyLevel = 1;
+    private int difficultyLevel;
     private int tileNumber;
     private Graph graph;
     private final Enemy enemy;
@@ -38,6 +38,7 @@ public class SmartInputComponent extends AbstractInputComponent implements Enemy
         super(entity);
         this.pixelOnSecond = distance;
         this.enemy = entity;
+        this.difficultyLevel = 1;
     }
 
     /**
