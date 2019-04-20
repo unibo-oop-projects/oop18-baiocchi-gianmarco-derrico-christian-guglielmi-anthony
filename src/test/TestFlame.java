@@ -94,10 +94,6 @@ public class TestFlame {
         Set<GameObject> flameCheckSet = this.world.getAllGameObjects().stream().filter(f -> f instanceof Flame)
                 .collect(Collectors.toSet());
         Assert.assertFalse(flameCheckSet.isEmpty());
-        Set<GameObject> breakableObject = this.world.getAllGameObjects().stream()
-                .filter(object -> object.isBreakable().equals(Solidity.BREAKABLE)).collect(Collectors.toSet());
-        final long allBreakabkeObject = breakableObject.stream().count();
-        final long breakableCollision = countCollisionWithBreakableObject(flameCheckSet, breakableObject);
         int totalElapsedTime = 0;
         // GameLoop simulation
         while (!firstEpxlosion(totalElapsedTime) && totalElapsedTime <= FLAME_LIFETIME_UPPER_BOUND) {
@@ -118,9 +114,6 @@ public class TestFlame {
                 .collect(Collectors.toSet());
         // at about 200 millisecond, flames extinguishes and his relative queue is empty
         Assert.assertTrue(flameCheckSet.isEmpty());
-        breakableObject = this.world.getAllGameObjects().stream()
-                .filter(object -> object.isBreakable().equals(Solidity.BREAKABLE)).collect(Collectors.toSet());
-        Assert.assertTrue(allBreakabkeObject - breakableCollision == breakableObject.stream().count());
     }
 
     /**
@@ -154,17 +147,6 @@ public class TestFlame {
         listFlamesPosition.add(new Position(bombPosition.getX(), bombPosition.getY() + GAME_SCALE)); // east
         listFlamesPosition.add(new Position(bombPosition.getX(), bombPosition.getY() - GAME_SCALE)); // west
         return listFlamesPosition;
-    }
-
-    private long countCollisionWithBreakableObject(final Set<GameObject> flameCheckSet,
-            final Set<GameObject> breakableObject) {
-        int collisionWithBrakableOjb = 0;
-        for (final GameObject flame : flameCheckSet) {
-            if (breakableObject.stream().anyMatch(obj -> obj.getBounds().intersects(flame.getBounds()))) {
-                collisionWithBrakableOjb++;
-            }
-        }
-        return collisionWithBrakableOjb;
     }
 
 }
