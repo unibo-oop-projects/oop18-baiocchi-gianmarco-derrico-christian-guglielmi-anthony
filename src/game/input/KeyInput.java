@@ -4,7 +4,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.Optional;
 
-import game.objects.entities.PlayerImpl;
+import game.objects.entities.Player;
 import game.physics.Direction;
 import game.state.GameContext;
 
@@ -13,7 +13,7 @@ import game.state.GameContext;
  */
 public class KeyInput implements KeyListener {
 
-    private final PlayerImpl player;
+    private final Player player;
     private final GameContext context;
 
     /**
@@ -22,7 +22,7 @@ public class KeyInput implements KeyListener {
      * @param player reference  to move
      * @param context controller used to set state Pause
      */
-    public KeyInput(final PlayerImpl player, final GameContext context) {
+    public KeyInput(final Player player, final GameContext context) {
         this.player = player;
         this.context = context;
     }
@@ -30,7 +30,7 @@ public class KeyInput implements KeyListener {
     /**
      * It generates a {@link Direction} when specific key is pressed and
      * call specific method on player to move it. If space is pressed
-     * {@link PlayerImpl} drops bomb.
+     * {@link Player} drops bomb.
      */
     @Override
     public void keyPressed(final KeyEvent e) {
