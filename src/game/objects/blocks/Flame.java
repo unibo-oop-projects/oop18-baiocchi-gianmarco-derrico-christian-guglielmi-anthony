@@ -7,7 +7,6 @@ import game.graphics.AliveEntityGraphicsComponent;
 import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
-import game.physics.CollisionPhysics;
 import game.physics.FlamePhysicsComponent;
 import game.theme.FlameSprites;
 import game.utilities.Position;
@@ -21,8 +20,8 @@ public class Flame extends AbstractStillObject implements AliveObject {
     private static final int FLAME_LIFE_TIME = 200;
 
     private final GraphicsComponent graphicComponent;
-    private final CollisionPhysics physicsComponent;
-    private final AliveObject bomb;
+    private final FlamePhysicsComponent physicsComponent;
+    private final Bomb bomb;
     private int elapsedTime;
 
     /**
@@ -32,7 +31,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
      * @param flameSprite the {@link FlameSprites}.
      * @param bomb the game {@link Bomb}.
      */
-    public Flame(final Position position, final FlameSprites flameSprite, final AliveObject bomb) {
+    public Flame(final Position position, final FlameSprites flameSprite, final Bomb bomb) {
         super(Solidity.UNBREAKABLE, position);
         this.graphicComponent = new AliveEntityGraphicsComponent(flameSprite, this);
         this.physicsComponent = new FlamePhysicsComponent(this);
@@ -56,8 +55,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
         final World world = ((Bomb) this.bomb).getWorld();
         this.elapsedTime += elapsedTime;
         if (this.elapsedTime >= FLAME_LIFE_TIME) {
-            ((FlamePhysicsComponent) this.physicsComponent).checksCollisions(world.getAllGameObjects().stream()
-                                                                            .collect(Collectors.toSet()));
+            this.physicsComponent.checksCollisions(world.getAllGameObjects().stream().collect(Collectors.toSet()));
             world.removeObject(this);
         }
     }
@@ -68,7 +66,7 @@ public class Flame extends AbstractStillObject implements AliveObject {
      * @return the {@link Bomb}
      */
     public Bomb getBomb() {
-        return (Bomb) bomb;
+        return this.bomb;
     }
 
 }

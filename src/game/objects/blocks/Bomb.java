@@ -7,7 +7,6 @@ import game.graphics.GraphicsComponent;
 import game.object.Solidity;
 import game.objects.entities.AliveObject;
 import game.physics.BombPhysicsComponent;
-import game.physics.CollisionPhysics;
 import game.theme.BombSprites;
 import game.utilities.Position;
 import game.world.World;
@@ -21,7 +20,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     private static final int BOMB_LIFE_TIME = 3000;
 
     private final GraphicsComponent graphicComponent;
-    private final CollisionPhysics physicsComponent;
+    private final BombPhysicsComponent physicsComponent;
     private final World world;
     private final Sound explosionSound;
     private int elapsedTime;
@@ -57,7 +56,7 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     public void update(final long elapsedTime) {
         this.elapsedTime += elapsedTime;
         if (this.elapsedTime >= BOMB_LIFE_TIME) {
-            ((BombPhysicsComponent) this.physicsComponent).explosion(world);
+            this.physicsComponent.explosion(this.world);
             this.explosionSound.play();
         }
     }
@@ -72,12 +71,12 @@ public class Bomb extends AbstractStillObject implements AliveObject {
     }
 
     /**
-     *Gets the {@link BombPhysicsComponent}.
+     * Gets the {@link BombPhysicsComponent}.
      *
      * @return the {@link BombPhysicsComponent}
      */
     public BombPhysicsComponent getPhysicsComponent() {
-        return (BombPhysicsComponent) physicsComponent;
+        return this.physicsComponent;
     }
 
 }

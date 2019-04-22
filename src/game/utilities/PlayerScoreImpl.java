@@ -17,7 +17,7 @@ public class PlayerScoreImpl implements PlayerScore {
     private int score;
 
     /**
-     * Creates a new player score manager.
+     * Creates a {@code PlayerScoreImpl} manager.
      */
     public PlayerScoreImpl() {
         super();

@@ -1,7 +1,7 @@
 package game.state;
 
 /**
- * It models the state for any {@link GameState}. 
+ * It models the state for any {@link GameState}.
  */
 public interface GameState {
 
@@ -11,7 +11,7 @@ public interface GameState {
     void runState();
 
     /**
-     * Method that close the frame implemented in the state.
+     * Method that close the implemented state.
      */
     void closeFrameState();
 

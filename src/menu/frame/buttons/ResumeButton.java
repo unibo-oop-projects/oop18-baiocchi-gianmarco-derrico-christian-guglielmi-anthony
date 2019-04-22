@@ -14,6 +14,7 @@ public class ResumeButton extends AbstractGameButton {
      *
      */
     private static final long serialVersionUID = 1L;
+    private static final String TEXT_BUTTON = "RESUME";
 
     /**
      * Builds Resume button.
@@ -21,7 +22,7 @@ public class ResumeButton extends AbstractGameButton {
      * @param context game-state controller
      */
     public ResumeButton(final GameContext context) {
-        super("RESUME");
+        super(TEXT_BUTTON);
         this.setForeground(Color.black);
         this.addActionListener((a) -> context.requestRunningState(Optional.empty()));
     }

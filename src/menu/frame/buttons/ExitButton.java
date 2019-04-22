@@ -11,13 +11,13 @@ public class ExitButton extends AbstractGameButton {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final String EXIT = "EXIT";
+    private static final String TEXT_BUTTON = "EXIT";
 
     /**
      * Creates a {@code ExitButton}.
      */
     public ExitButton() {
-        super(EXIT);
+        super(TEXT_BUTTON);
         super.addActionListener(l -> System.exit(0));
     }
 

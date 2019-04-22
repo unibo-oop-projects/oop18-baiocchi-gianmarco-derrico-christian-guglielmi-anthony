@@ -14,7 +14,7 @@ public class InfoMenuState implements GameState {
     /**
      * Creates the {@code InfoMenuState}.
      * 
-     * @param gameContext the {@link GameContext} handler. 
+     * @param gameContext the {@link GameContext} handler.
      */
     public InfoMenuState(final GameContext gameContext) {
         super();

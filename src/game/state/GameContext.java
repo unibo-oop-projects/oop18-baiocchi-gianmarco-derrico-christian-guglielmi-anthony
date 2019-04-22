@@ -3,10 +3,10 @@ package game.state;
 import java.util.Optional;
 
 /**
- * This is a {@link GameContext}, it returns the states that can be implemented on
- * request. All incoming requests will be handled according to the finite state
- * machine principle. Consequently, this class also takes care of checking that
- * the new state request is not the same as the one in execution.
+ * This is a {@link GameContext}, it returns the states that can be implemented
+ * on request. All incoming requests will be handled according to the finite
+ * state machine principle. Consequently, this class also takes care of checking
+ * that the new state request is not the same as the one in execution.
  */
 public class GameContext {
 
@@ -37,55 +37,55 @@ public class GameContext {
      * Request to set the {@link MainMenuState}.
      */
     public void requestMainMenuState() {
-        setNewState(mainMenuState);
+        setNewState(this.mainMenuState);
     }
 
     /**
      * Request to set the {@link ChooseThemeState}.
      */
     public void requestChooseThemeState() {
-        setNewState(chooseThemeState);
+        setNewState(this.chooseThemeState);
     }
 
     /**
      * Request to set the {@link GameOverState}.
      */
     public void requestGameOverState() {
-        setNewState(gameOverState);
+        setNewState(this.gameOverState);
     }
 
     /**
      * Request to set the {@link WinningState}.
      */
     public void requestWinningState() {
-        setNewState(winningState);
+        setNewState(this.winningState);
     }
 
     /**
      * Request to set the {@link InfoMenuState}.
      */
     public void requestInfoState() {
-        setNewState(infoState);
+        setNewState(this.infoState);
     }
 
     /**
      * Request to set the {@link PauseState}.
-    */
+     */
     public void requestPauseState() {
-        setNewState(pauseState);
+        setNewState(this.pauseState);
     }
 
     /**
-     *Request to set the {@link RunningState}.
+     * Request to set the {@link RunningState}.
      *
-     * @param folder the theme folder.
+     * @param folder the theme folder to be load.
      */
     public void requestRunningState(final Optional<String> folder) {
         if (folder.isPresent()) {
-            runningState = Optional.of(new RunningState(this, folder.get()));
-            setNewState(runningState.get());
+            this.runningState = Optional.of(new RunningState(this, folder.get()));
+            setNewState(this.runningState.get());
         } else {
-            setNewState(runningState.get());
+            setNewState(this.runningState.get());
         }
     }
 
@@ -103,7 +103,7 @@ public class GameContext {
             this.currentState.get().closeFrameState();
         }
         this.currentState = Optional.of(newState);
-        if (newState.equals(gameOverState) || newState.equals(winningState)) {
+        if (newState.equals(this.gameOverState) || newState.equals(this.winningState)) {
             ((RunningState) this.runningState.get()).stopLoop();
         }
     }

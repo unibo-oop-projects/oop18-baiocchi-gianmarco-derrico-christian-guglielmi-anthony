@@ -11,16 +11,17 @@ import java.io.Serializable;
 public interface PlayerScore extends Serializable {
 
     /**
-     * A getter to the actual score.
+     * Gets the actual score.
      * 
-     * @return getter the score.
+     * @return the actual score.
      */
     int getScore();
 
     /**
-     * A adder to increase or decrease the score. 
+     * An adder to increase or decrease the score.
      * 
      * @param score the score to be added.
      */
     void addScore(int score);
+
 }

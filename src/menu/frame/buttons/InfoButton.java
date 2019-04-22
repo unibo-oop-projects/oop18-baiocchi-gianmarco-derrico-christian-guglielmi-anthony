@@ -12,7 +12,7 @@ public class InfoButton extends AbstractGameButton {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final String INFO = "INFO";
+    private static final String TEXT_BUTTON = "INFO";
 
     /**
      * Creates a {@code InfoButton}.
@@ -20,7 +20,7 @@ public class InfoButton extends AbstractGameButton {
      * @param gameContext the {@link GameContext} handler
      */
     public InfoButton(final GameContext gameContext) {
-        super(INFO);
+        super(TEXT_BUTTON);
         super.addActionListener(l -> gameContext.requestInfoState());
     }
 

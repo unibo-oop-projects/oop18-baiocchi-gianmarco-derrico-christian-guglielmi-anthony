@@ -8,13 +8,13 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * This class generates an instance designed to create a new {@link Font}. Use getters to get the font created.
- *
+ * This class generates an instance designed to create a new {@link Font}. Use
+ * getters to get the font created.
  */
 public class GameFont {
 
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final int FONT_SCALE = 29; 
+    private static final int FONT_SCALE = 29;
     private static final String URL_FONT = "/MenuComponents/FontButton/Videophreak.ttf";
 
     private Font font;
@@ -43,7 +43,8 @@ public class GameFont {
     }
 
     /**
-     * Gets a default {@link GameFont} with commons settings and personal {@link Font} size.
+     * Gets a default {@link GameFont} with commons settings and personal
+     * {@link Font} size.
      * 
      * @param fontScale the real number to scale {@link Font} size
      * @return the {@link Font} with default settings with personal size

@@ -7,10 +7,9 @@ import javax.swing.Icon;
 import javax.swing.JPanel;
 
 /**
- * This class provides a skeletal implementation of game panel and should be implemented to
- * standardize the game design. This class allows easy management of the common
- * basic settings of the game panel.
- *
+ * This class provides a skeletal implementation of game panel and should be
+ * implemented to standardize the game design. This class allows easy management
+ * of the common basic settings of the game panel.
  */
 public abstract class AbstractGamePanel extends JPanel {
 
@@ -21,7 +20,8 @@ public abstract class AbstractGamePanel extends JPanel {
     private static final Color BACKGROUND_COLOR = Color.BLACK;
 
     /**
-     * Constructor of {@code AbstractGamePanel} with a double buffer, a flowLayout manager and default settings.
+     * Constructor of {@code AbstractGamePanel} with a double buffer, a flowLayout
+     * manager and default settings.
      */
     public AbstractGamePanel() {
         super();
@@ -30,7 +30,8 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Constructor of {@code AbstractGamePanel} with the specified {@link LayoutManager}.
+     * Constructor of {@code AbstractGamePanel} with the specified
+     * {@link LayoutManager}.
      * 
      * @param manager the {@link LayoutManager} to use
      */
@@ -40,7 +41,8 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Constructor of {@code AbstractGamePanel} with the specified background {@link Icon}.
+     * Constructor of {@code AbstractGamePanel} with the specified background
+     * {@link Icon}.
      * 
      * @param icon the {@link Icon} image to be load
      */

@@ -13,7 +13,7 @@ public class MainMenuButton extends AbstractGameButton {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final String MAIN_MENU = "MAIN MENU";
+    private static final String TEXT_BUTTON = "MAIN MENU";
 
     /**
      * Creates a {@code MainMenuButton}.
@@ -21,7 +21,7 @@ public class MainMenuButton extends AbstractGameButton {
      * @param gameContext the {@link GameContext} handler
      */
     public MainMenuButton(final GameContext gameContext) {
-        super(MAIN_MENU);
+        super(TEXT_BUTTON);
         super.addActionListener(l -> gameContext.requestMainMenuState());
     }
 

@@ -28,7 +28,7 @@ public class TestBomb {
 
     private static final int GAME_TILE_TEST = SpriteSheet.SPRITE_SIZE_IN_GAME;
     // It must not be equal to or greater than half the size of the playing tile.
-    private static final int NUMBER_TO_BE_ROUNDED = 2; 
+    private static final int NUMBER_TO_BE_ROUNDED = 2;
     private static final int X_POSITION_TO_BE_ROUND_DOWN = GAME_TILE_TEST + NUMBER_TO_BE_ROUNDED;
     private static final int Y_POSITION_TO_BE_ROUND_DOWN = GAME_TILE_TEST + NUMBER_TO_BE_ROUNDED;
     private static final int X_POSITION_TO_BE_ROUND_UP = GAME_TILE_TEST - NUMBER_TO_BE_ROUNDED;
@@ -48,7 +48,7 @@ public class TestBomb {
      */
     @Test
     public void testBombPosition() {
-     // Bomb and Bomb Position initialization.
+        // Bomb and Bomb Position initialization.
         Position playerPosition = new Position(X_POSITION_TO_BE_ROUND_DOWN, Y_POSITION_TO_BE_ROUND_DOWN);
         Position bombPosition = new Position(playerPosition.setInTile(playerPosition));
         // Rounded down position test.
@@ -78,7 +78,7 @@ public class TestBomb {
         int totalElapsedTime = 0;
         // GameLoop simulation.
         while (!firstEpxlosion(totalElapsedTime) && totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND) {
-            final long elapsedTimeSimulate = random.nextInt(8) + MIN_GAMELOOP_ELAPSED_TIME; // 10÷17
+            final long elapsedTimeSimulate = random.nextInt(8) + MIN_GAMELOOP_ELAPSED_TIME; // 10 ÷ 17
             totalElapsedTime += elapsedTimeSimulate;
             world.update(elapsedTimeSimulate);
             if (totalElapsedTime <= BOMB_LIFETIME_LOWER_TIME) {

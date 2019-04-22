@@ -52,9 +52,10 @@ public abstract class AbstractGameFrame extends JFrame {
     }
 
     /**
-     * Constructor of {@code AbstractGameFrame} with default settings and {@link LayoutManager}.
+     * Constructor of {@code AbstractGameFrame} with default settings and
+     * {@link LayoutManager}.
      * 
-     * @param manager the LayoutManager
+     * @param manager the {@link LayoutManager}
      */
     public AbstractGameFrame(final LayoutManager manager) {
         this();

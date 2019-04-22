@@ -13,6 +13,7 @@ public class MainMenuState implements GameState {
 
     /**
      * Creates a {@code MainMenuState}.
+     * 
      * @param gameContext the {@link GameContext} handler.
      */
     public MainMenuState(final GameContext gameContext) {

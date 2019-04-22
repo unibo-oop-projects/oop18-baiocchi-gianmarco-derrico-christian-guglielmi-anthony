@@ -51,11 +51,11 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
         final double xPosition = this.bomb.getPosition().getX();
         final double yPosition = this.bomb.getPosition().getY();
         createCenterFlame(new Position(bomb.getPosition()), flameSprite); // center
-        createSideFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //TP
-        createSideFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); //DW
-        createSideFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //RT
-        createSideFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); //LT
-        world.addFlames(flames);
+        createSideFlame(new Position(xPosition + SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); // TP
+        createSideFlame(new Position(xPosition - SpriteSheet.SPRITE_SIZE_IN_GAME, yPosition), flameSprite, world); // DW
+        createSideFlame(new Position(xPosition, yPosition + SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); // RT
+        createSideFlame(new Position(xPosition, yPosition - SpriteSheet.SPRITE_SIZE_IN_GAME), flameSprite, world); // LT
+        world.addFlames(this.flames);
         world.removeObject(this.bomb);
     }
 
@@ -76,7 +76,7 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
     private boolean isTileBreakable(final Position flamePosition, final World world) {
         final List<Position> breakableBlocks = world.getBlocks().stream()
                                                                 .filter(breakable -> breakable.isBreakable()
-                                                                                     .equals(Solidity.BREAKABLE))
+                                                                                        .equals(Solidity.BREAKABLE))
                                                                 .map(block -> block.getPosition())
                                                                 .collect(Collectors.toList());
         return breakableBlocks.contains(flamePosition);

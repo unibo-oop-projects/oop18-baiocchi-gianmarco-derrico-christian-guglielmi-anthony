@@ -14,7 +14,7 @@ public class GameOverState implements GameState {
     /**
      * Creates a {@code GameOverState}.
      * 
-     * @param gameContext the {@link GameContext} handler. 
+     * @param gameContext the {@link GameContext} handler.
      */
     public GameOverState(final GameContext gameContext) {
         this.gameOver = new GameMenuGameOver(gameContext);

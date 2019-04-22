@@ -14,7 +14,7 @@ public class NewGameButton extends AbstractGameButton {
      */
     private static final long serialVersionUID = 1L;
 
-    private static final String START = "NEW GAME";
+    private static final String TEXT_BUTTON = "NEW GAME";
 
     /**
      * Creates a {@code NewGameButton}.
@@ -22,7 +22,7 @@ public class NewGameButton extends AbstractGameButton {
      * @param gameContext the {@link GameContext} handler
      */
     public NewGameButton(final GameContext gameContext) {
-        super(START);
+        super(TEXT_BUTTON);
         super.addActionListener(l -> gameContext.requestChooseThemeState());
     }
 

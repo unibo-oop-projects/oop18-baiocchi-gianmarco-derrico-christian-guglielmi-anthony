@@ -42,6 +42,7 @@ public class GameMenuMain extends AbstractGameFrame {
 
     /**
      * Creates a {@code GameMenuMain} frame with default settings.
+     * 
      * @param gameContext the {@link GameContext} handler
      */
     public GameMenuMain(final GameContext gameContext) {
