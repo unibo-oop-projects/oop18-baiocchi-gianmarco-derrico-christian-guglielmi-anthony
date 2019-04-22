@@ -25,7 +25,6 @@ import menu.frame.components.GamePanelImpl;
  * information see {@link AbstractGameFrame}, {@link GamePanelImpl},
  * {@link GameLabelImpl}, {@link NewGameButton}, {@link InfoButton} and
  * {@link ExitButton} classes.
- *
  */
 public class GameMenuMain extends AbstractGameFrame {
 
