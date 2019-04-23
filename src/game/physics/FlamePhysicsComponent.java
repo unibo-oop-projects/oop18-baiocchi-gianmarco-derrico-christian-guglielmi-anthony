@@ -2,7 +2,6 @@ package game.physics;
 
 import java.util.Collection;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -40,12 +39,12 @@ public class FlamePhysicsComponent extends AbstractPhysicsComponent {
         removeBurntObjects(getBurntObjectWithoutBombs(objects, world).iterator(), world);
     }
 
-    private List<? extends GameObject> getBurntObjectWithoutBombs(final Set<? extends GameObject> objects,
+    private Set<? extends GameObject> getBurntObjectWithoutBombs(final Set<? extends GameObject> objects,
             final World world) {
         return objects.stream().filter(object -> object.isBreakable().equals(Solidity.BREAKABLE))
                                .filter(obj -> !world.getBombs().contains(obj))
                                .filter(a -> a.getBounds().intersects(this.flame.getBounds()))
-                               .collect(Collectors.toList());
+                               .collect(Collectors.toSet());
     }
 
     private void removeBurntObjects(final Iterator<? extends GameObject> burntObjects, final World world) {

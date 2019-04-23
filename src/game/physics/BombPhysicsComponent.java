@@ -1,6 +1,5 @@
 package game.physics;
 
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -74,11 +73,11 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
     }
 
     private boolean isTileBreakable(final Position flamePosition, final World world) {
-        final List<Position> breakableBlocks = world.getBlocks().stream()
+        final Set<Position> breakableBlocks = world.getBlocks().stream()
                                                                 .filter(breakable -> breakable.isBreakable()
                                                                                         .equals(Solidity.BREAKABLE))
                                                                 .map(block -> block.getPosition())
-                                                                .collect(Collectors.toList());
+                                                                .collect(Collectors.toSet());
         return breakableBlocks.contains(flamePosition);
     }
 

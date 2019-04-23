@@ -8,6 +8,7 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import org.junit.Assert;
 import org.junit.Test;
 
+import game.engine.GameEngineImpl;
 import game.graphics.SpriteSheet;
 import game.objects.blocks.Block;
 import game.objects.entities.Player;
@@ -24,7 +25,7 @@ import game.world.WorldImpl;
 public class TestPlayer {
 
     private static final long ELAPSED_TIME = 500;
-    private static final int SPACE = 3000;
+    private static final int SPACE = SpriteSheet.SPRITE_SIZE_IN_GAME * GameEngineImpl.FPS;
     private static final Position INITIAL_POSITION = new Position(1 * SpriteSheet.SPRITE_SIZE_IN_GAME,
                                                                   1 * SpriteSheet.SPRITE_SIZE_IN_GAME);
     private static final String THEME = "/KingdomHeartsTheme";
