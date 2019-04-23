@@ -109,7 +109,7 @@ public class TestFlame {
                 Assert.assertFalse(flameCheckSet.isEmpty());
             }
         }
-        // Max Acceptable limit to extinguishes is 250 milliseconds.
+        // Max Acceptable limit to extinguishes is 300 milliseconds.
         Assert.assertTrue(totalElapsedTime <= FLAME_LIFETIME_UPPER_BOUND);
         flameCheckSet = this.world.getAllGameObjects().stream().filter(f -> f instanceof Flame)
                 .collect(Collectors.toSet());
