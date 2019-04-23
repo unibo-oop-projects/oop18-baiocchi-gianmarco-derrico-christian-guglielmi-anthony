@@ -6,12 +6,12 @@ package game.state;
 public interface GameState {
 
     /**
-     * Method that throw the implemented state.
+     * Throws the implemented state.
      */
     void runState();
 
     /**
-     * Method that close the implemented state.
+     * Closes the implemented state.
      */
     void closeFrameState();
 

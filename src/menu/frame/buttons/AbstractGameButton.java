@@ -33,7 +33,7 @@ public abstract class AbstractGameButton extends JButton {
     public static final Color TEXT_BUTTON_COLOR = Color.YELLOW;
 
     /**
-     * Constructor of {@code AbstractGameButton} with default setting.
+     * Creates {@code AbstractGameButton} with default setting.
      */
     public AbstractGameButton() {
         super();
@@ -50,7 +50,7 @@ public abstract class AbstractGameButton extends JButton {
     }
 
     /**
-     * Constructor of {@code AbstractGameButton} with default setting and text.
+     * Creates {@code AbstractGameButton} with default setting and text.
      * 
      * @param textButton the button with text.
      */
@@ -60,7 +60,7 @@ public abstract class AbstractGameButton extends JButton {
     }
 
     /**
-     * Constructor of {@code AbstractGameButton} with default setting and
+     * Creates {@code AbstractGameButton} with default setting and
      * {@link Icon}.
      * 
      * @param icon the {@link Icon} to display on the button.

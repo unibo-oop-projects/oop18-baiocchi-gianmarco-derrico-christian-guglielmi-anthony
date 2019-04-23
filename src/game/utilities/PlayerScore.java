@@ -18,7 +18,7 @@ public interface PlayerScore extends Serializable {
     int getScore();
 
     /**
-     * An adder to increase or decrease the score.
+     * Increases or decreases the score.
      * 
      * @param score the score to be added.
      */

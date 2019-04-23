@@ -9,19 +9,19 @@ import game.utilities.Position;
 public interface PlayerInputComponent extends InputComponent {
 
     /**
-     * It moves the player in a specific {@link Direction}.
+     * Moves the player in a specific {@link Direction}.
      *
      * @param way to take in the next movement
      */
     void move(Direction way);
 
     /**
-     * It stops player's movement.
+     * Stops player's movement.
      */
     void stop();
 
     /**
-     * It drops the bomb in a specific {@link Position}.
+     * Drops the bomb in a specific {@link Position}.
      *
      * @param position where to drop the bomb
      */

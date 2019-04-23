@@ -20,7 +20,7 @@ public abstract class AbstractGamePanel extends JPanel {
     private static final Color BACKGROUND_COLOR = Color.BLACK;
 
     /**
-     * Constructor of {@code AbstractGamePanel} with a double buffer, a flowLayout
+     * Creates {@code AbstractGamePanel} with a double buffer, a flowLayout
      * manager and default settings.
      */
     public AbstractGamePanel() {
@@ -30,7 +30,7 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Constructor of {@code AbstractGamePanel} with the specified
+     * Creates {@code AbstractGamePanel} with the specified
      * {@link LayoutManager}.
      * 
      * @param manager the {@link LayoutManager} to use
@@ -41,7 +41,7 @@ public abstract class AbstractGamePanel extends JPanel {
     }
 
     /**
-     * Constructor of {@code AbstractGamePanel} with the specified background
+     * Creates {@code AbstractGamePanel} with the specified background
      * {@link Icon}.
      * 
      * @param icon the {@link Icon} image to be load

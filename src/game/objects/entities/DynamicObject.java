@@ -15,12 +15,14 @@ public interface DynamicObject extends AliveObject {
 
     /**
      * Gets the entity's physics.
+     * 
      * @return a physics component.
      */
     DynamicPhysicsComponent getPhysics();
 
     /**
      * Gets the world.
+     * 
      * @return world that contains {@code AbstractEntity}
      */
     World getWorld();

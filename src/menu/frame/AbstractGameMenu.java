@@ -27,7 +27,7 @@ public abstract class AbstractGameMenu extends AbstractGameFrame {
     private static final int DISTANCE_BUTTON = 20;
 
     /**
-     * Constructor of {@code AbstractGameMenu} with default settings and specified
+     * Creates {@code AbstractGameMenu} with default settings and specified
      * background image.
      * 
      * @param backgroundImage the background image to be load.

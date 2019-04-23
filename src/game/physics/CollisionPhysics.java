@@ -10,7 +10,7 @@ import game.object.GameObject;
 public interface CollisionPhysics {
 
     /**
-     * Check a generic collision with this entity.
+     * Checks a generic collision with this entity.
      *
      * @param tile object which to check the collision
      * @return true/false if an entity collide with the {@link GameObject} passed
@@ -18,7 +18,7 @@ public interface CollisionPhysics {
     boolean checkGenericCollision(GameObject tile);
 
     /**
-     * It checks the collisions with a set of game objects.
+     * Checks the collisions with a set of game objects.
      *
      * @param objects to check a collision on
      */

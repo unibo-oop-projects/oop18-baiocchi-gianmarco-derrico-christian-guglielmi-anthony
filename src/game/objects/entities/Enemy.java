@@ -7,13 +7,15 @@ package game.objects.entities;
  */
 public interface Enemy extends DynamicObject {
 
-    /**Gets the score of enemy, after its elimination.
+    /**
+     * Gets the score of enemy, after its elimination.
      *
      * @return score of enemy
      */
     int getEnemyScore();
 
-    /**Gets velocity of enemy.
+    /**
+     * Gets velocity of enemy.
      *
      * @return velocity of enemy
      */

@@ -12,12 +12,11 @@ import game.utilities.FrameSizeUtils;
  */
 public class SpriteSheet {
 
-    private static final int REAL_SPRITE_SIZE = 50;
     /**
      * It sets the sprite size used in game.
      */
     public static final int SPRITE_SIZE_IN_GAME = FrameSizeUtils.getEdgeLength() / FrameSizeUtils.NUM_TILES;
-
+    private static final int REAL_SPRITE_SIZE = 50;
     private final BufferedImage sheet;
 
     /**

@@ -6,12 +6,12 @@ package sounds;
 public interface Sound {
 
     /**
-     * It plays a sound if it's stopped.
+     * Plays a sound if it's stopped.
      */
     void play();
 
     /**
-     * It stops a sound.
+     * Stops a sound.
      */
     void stop();
 

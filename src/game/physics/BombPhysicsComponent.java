@@ -42,7 +42,7 @@ public class BombPhysicsComponent extends AbstractPhysicsComponent {
     }
 
     /**
-     * Generate the {@link Bomb} explosion.
+     * Generates the {@link Bomb} explosion.
      *
      * @param world the game {@link World}
      */

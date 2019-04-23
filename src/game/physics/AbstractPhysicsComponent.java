@@ -10,6 +10,7 @@ import game.object.GameObject;
 public abstract class AbstractPhysicsComponent implements CollisionPhysics {
 
     private final GameObject entity;
+
     /**
      * Creates {@code AbstractPhysicsComponent}.
      *

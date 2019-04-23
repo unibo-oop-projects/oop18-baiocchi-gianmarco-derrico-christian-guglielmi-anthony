@@ -20,7 +20,7 @@ public abstract class AbstractGameLabel extends JLabel {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructor of {@code AbstractGameLabel} with no image and with an empty
+     * Creates {@code AbstractGameLabel} with no image and with an empty
      * string for the title.
      */
     public AbstractGameLabel() {
@@ -30,7 +30,7 @@ public abstract class AbstractGameLabel extends JLabel {
     }
 
     /**
-     * Constructor of {@code AbstractGameLabel} with string for the title.
+     * Creates {@code AbstractGameLabel} with string for the title.
      * 
      * @param title the text to be load
      */
@@ -40,7 +40,7 @@ public abstract class AbstractGameLabel extends JLabel {
     }
 
     /**
-     * Constructor of {@code AbstractGameLabel} with {@link Icon}.
+     * Creates {@code AbstractGameLabel} with {@link Icon}.
      * 
      * @param icon the {@link Icon} image to be load.
      */
@@ -50,7 +50,7 @@ public abstract class AbstractGameLabel extends JLabel {
     }
 
     /**
-     * Constructor of {@code AbstractGameLabel} with {@link GameImgIcon} loaded from
+     * Creates {@code AbstractGameLabel} with {@link GameImgIcon} loaded from
      * the specified {@link URL} and resized using a specified real scalar.
      * 
      * @param imgURL the {@link URL} pointer to get image "resource"

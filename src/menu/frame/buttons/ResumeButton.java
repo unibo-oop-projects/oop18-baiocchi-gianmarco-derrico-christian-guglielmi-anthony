@@ -17,7 +17,7 @@ public class ResumeButton extends AbstractGameButton {
     private static final String TEXT_BUTTON = "RESUME";
 
     /**
-     * Builds Resume button.
+     * Creates Resume button.
      *
      * @param context game-state controller
      */

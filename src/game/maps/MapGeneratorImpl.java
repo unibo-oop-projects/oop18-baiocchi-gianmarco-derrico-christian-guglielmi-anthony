@@ -9,6 +9,8 @@ import game.world.GameObjectFactory;
  */
 public class MapGeneratorImpl implements MapGenerator {
 
+    private static final int VERTICAL_MAP = 0;
+    private static final int HORIZONTAL_MAP = 1;
     private final GameObjectFactory factory;
     private GameMap map;
 
@@ -32,14 +34,16 @@ public class MapGeneratorImpl implements MapGenerator {
 
     private void initializeRandomMap() {
         final int numMap = new Random().nextInt(3);
-        if (numMap == 0) {
-            this.map = new NormalMap(this.factory);
-        } else if (numMap == 1) {
-            this.map = new VerticalMap(this.factory);
-        } else if (numMap == 2) {
-            this.map = new HorizontalMap(this.factory);
-        } else {
-            this.map = new NormalMap(this.factory);
+        switch (numMap) {
+            case VERTICAL_MAP:
+                this.map = new VerticalMap(this.factory);
+                break;
+            case HORIZONTAL_MAP:
+                this.map = new HorizontalMap(this.factory);
+                break;
+            default:
+                this.map = new NormalMap(this.factory);
+                break;
         }
     }
 

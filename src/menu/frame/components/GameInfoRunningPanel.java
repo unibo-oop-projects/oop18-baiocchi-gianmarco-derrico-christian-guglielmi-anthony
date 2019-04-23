@@ -14,6 +14,10 @@ import game.world.World;
 public class GameInfoRunningPanel extends AbstractGamePanel {
 
     /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
+    /**
      * Panel's height.
      */
     public static final int PANEL_HEIGHT = SpriteSheet.SPRITE_SIZE_IN_GAME; 
@@ -21,7 +25,6 @@ public class GameInfoRunningPanel extends AbstractGamePanel {
      * Panel's width.
      */
     public static final int PANEL_WIDTH = WorldCanvasImpl.CANVAS_SIZE;
-    private static final long serialVersionUID = 1L;
     private final World world;
     private final JLabel timer;
     private final JLabel points;

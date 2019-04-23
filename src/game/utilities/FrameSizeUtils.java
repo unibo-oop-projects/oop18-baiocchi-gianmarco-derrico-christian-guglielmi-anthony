@@ -11,7 +11,7 @@ public final class FrameSizeUtils {
     private static final int EDGE_LENGTH = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 2
                                          - (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 10);
     /**
-     * It's the number of tiles for any edge.
+     * Number of tiles for any edge.
      */
     public static final int NUM_TILES = 15;
 

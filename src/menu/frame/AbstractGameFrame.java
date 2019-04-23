@@ -35,7 +35,7 @@ public abstract class AbstractGameFrame extends JFrame {
     private static final double SCALE = 2;
 
     /**
-     * Constructor of {@code AbstractGameFrame} with default settings.
+     * Creates {@code AbstractGameFrame} with default settings.
      */
     public AbstractGameFrame() {
         super();
@@ -52,7 +52,7 @@ public abstract class AbstractGameFrame extends JFrame {
     }
 
     /**
-     * Constructor of {@code AbstractGameFrame} with default settings and
+     * Creates {@code AbstractGameFrame} with default settings and
      * {@link LayoutManager}.
      * 
      * @param manager the {@link LayoutManager}
@@ -63,7 +63,7 @@ public abstract class AbstractGameFrame extends JFrame {
     }
 
     /**
-     * It draws a {@link Component} in a {@link JPanel} with {@link GridBagLayout}
+     * Draws a {@link Component} in a {@link JPanel} with {@link GridBagLayout}
      * manager, specifying the distance that be implemented to setting same external
      * distance out of all {@link Component} borders. This method set the panel with
      * {@link GridBagLayout} manager.

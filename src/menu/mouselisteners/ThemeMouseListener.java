@@ -35,7 +35,7 @@ public class ThemeMouseListener extends AbstractMouseListener {
     }
 
     /**
-     * It plays the sound and changes the image when mouse is on the button.
+     * Plays the sound and changes the image when mouse is on the button.
      */
     @Override
     public void mouseEntered(final MouseEvent e) {

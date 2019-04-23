@@ -13,7 +13,7 @@ public abstract class AbstractMouseListener implements MouseListener {
     private final Sound selectSound;
 
     /**
-     * Constructor.
+     * Creates {@code AbstractMouseListener}.
      * @param sound to play when the mouse pass over a button
      */
     public AbstractMouseListener(final Sound sound) {
@@ -21,7 +21,7 @@ public abstract class AbstractMouseListener implements MouseListener {
     }
 
     /**
-     * Method to play the selection sound.
+     * Plays the selection sound.
      */
     protected void playSound() {
         this.selectSound.play();

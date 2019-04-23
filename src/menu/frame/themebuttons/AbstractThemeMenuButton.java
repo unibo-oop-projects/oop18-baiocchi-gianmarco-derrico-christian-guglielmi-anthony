@@ -32,7 +32,7 @@ public abstract class AbstractThemeMenuButton extends AbstractGameButton {
     }
 
     /**
-     * It adds a new mouseListener to the button.
+     * Adds a new mouseListener to the button.
      *
      * @param select image is shown when mouse is over the button
      */
@@ -45,7 +45,7 @@ public abstract class AbstractThemeMenuButton extends AbstractGameButton {
     }
 
     /**
-     * It selects the theme to load in a new game.
+     * Selects the theme to load in a new game.
      */
     public abstract void chooseTheme();
 

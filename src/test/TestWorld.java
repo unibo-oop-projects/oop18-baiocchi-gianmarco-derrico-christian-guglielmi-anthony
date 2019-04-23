@@ -43,6 +43,7 @@ public class TestWorld {
 
     /**
      * Tests the correct implementation of tiles in the world.
+     * 
      * @throws LineUnavailableException 
      * @throws IOException 
      * @throws UnsupportedAudioFileException 
@@ -131,6 +132,7 @@ public class TestWorld {
 
     /**
      * Tests the timer used in the world.
+     * 
      * @throws InterruptedException 
      */
     @Test
@@ -160,6 +162,7 @@ public class TestWorld {
 
     /**
      * Tests to remove all kind of object in the world.
+     * 
      * @throws LineUnavailableException 
      * @throws IOException 
      * @throws UnsupportedAudioFileException 

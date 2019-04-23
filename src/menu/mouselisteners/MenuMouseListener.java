@@ -29,7 +29,7 @@ public class MenuMouseListener extends AbstractMouseListener {
     }
 
     /**
-     * It plays the sound and changes the button text color.
+     * Plays the sound and changes the button text color.
      */
     @Override
     public void mouseEntered(final MouseEvent e) {
@@ -39,7 +39,7 @@ public class MenuMouseListener extends AbstractMouseListener {
     }
 
     /**
-     * It restore the button text default color.
+     * Restores the button text default color.
      */
     @Override
     public void mouseExited(final MouseEvent e) {

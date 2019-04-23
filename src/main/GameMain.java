@@ -10,7 +10,6 @@ public final class GameMain {
 
     /**
      */
-
     private GameMain() {
     }
 
