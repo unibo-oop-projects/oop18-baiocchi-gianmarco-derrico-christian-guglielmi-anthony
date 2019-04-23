@@ -38,7 +38,7 @@ public class TestBomb {
     private static final int X_POSITION_ROUNDED_UP = GAME_TILE_TEST;
     private static final int Y_POSITION_ROUNDED_UP = GAME_TILE_TEST;
     private static final int BOMB_LIFETIME = 3000;
-    private static final int BOMB_LIFETIME_UPPER_BOUND = 3050;
+    private static final int BOMB_LIFETIME_UPPER_BOUND = 3100;
     private static final int BOMB_LIFETIME_LOWER_TIME = BOMB_LIFETIME - 1;
     private static final long MIN_GAMELOOP_ELAPSED_TIME = 10;
     private static final String GAME_THEME = "/ZeldaTheme";
@@ -86,7 +86,7 @@ public class TestBomb {
                 Assert.assertFalse(world.getBombs().isEmpty());
             }
         }
-        // Max Acceptable limit to extinguishes is 3050 milliseconds.
+        // Max Acceptable limit to extinguishes is 3100 milliseconds.
         Assert.assertTrue(totalElapsedTime <= BOMB_LIFETIME_UPPER_BOUND);
         // at about 3000 milliseconds more, bomb explodes and his relative queue is empty.
         Assert.assertTrue(world.getBombs().isEmpty());
