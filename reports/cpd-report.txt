@@ -1,0 +1,164 @@
+Found a 8 line (92 tokens) duplication in the following files: 
+Starting at line 108 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+Starting at line 118 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+
+        IntStream.of(0)
+                 .mapToObj(y -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                                         .mapToObj(x -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+=====================================================================
+Found a 12 line (83 tokens) duplication in the following files: 
+Starting at line 128 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+Starting at line 141 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+
+                               .map(i -> this.factory.createGhostEnemy(
+                                                 freeTiles.stream()
+                                                          .filter(p ->
+                                                                !this.getSafeZone().stream()
+                                                                                   .filter(q -> q.equals(p))
+                                                                                   .findFirst().isPresent())
+                                                               .collect(Collectors.toList())
+                                                               .get(i), world))
+                              .collect(Collectors.toSet()));
+        enemies.addAll(
+                      positions.stream()
+                               .skip(N_GHOST_ENEMY)
+=====================================================================
+Found a 9 line (79 tokens) duplication in the following files: 
+Starting at line 89 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+Starting at line 99 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+
+                 .mapToObj(x -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+
+    private void rightBound(final Graphics2D g) {
+=====================================================================
+Found a 8 line (74 tokens) duplication in the following files: 
+Starting at line 90 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+Starting at line 100 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+Starting at line 110 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+
+    private void rightBound(final Graphics2D g) {
+=====================================================================
+Found a 6 line (72 tokens) duplication in the following files: 
+Starting at line 90 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+Starting at line 100 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+Starting at line 120 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.unbreakableBlock.getImage(),
+                                                 AffineTransform.getTranslateInstance(p.getX(), p.getY()), null)));
+    }
+=====================================================================
+Found a 9 line (70 tokens) duplication in the following files: 
+Starting at line 128 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+Starting at line 141 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+Starting at line 153 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+
+                               .map(i -> this.factory.createGhostEnemy(
+                                                 freeTiles.stream()
+                                                          .filter(p ->
+                                                                !this.getSafeZone().stream()
+                                                                                   .filter(q -> q.equals(p))
+                                                                                   .findFirst().isPresent())
+                                                               .collect(Collectors.toList())
+                                                               .get(i), world))
+                              .collect(Collectors.toSet()));
+=====================================================================
+Found a 6 line (64 tokens) duplication in the following files: 
+Starting at line 71 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+Starting at line 88 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/menu/frame/components/WorldCanvasImpl.java
+
+        IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                 .mapToObj(x -> IntStream.range(0, FrameSizeUtils.NUM_TILES)
+                                         .mapToObj(y -> new Position(x * SpriteSheet.SPRITE_SIZE_IN_GAME,
+                                                                     y * SpriteSheet.SPRITE_SIZE_IN_GAME))
+                                         .collect(Collectors.toSet()))
+                 .forEach(s -> s.forEach(p -> g.drawImage(this.grassSprite.getImage(),
+=====================================================================
+Found a 5 line (58 tokens) duplication in the following files: 
+Starting at line 30 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/theme/EnemySprites.java
+Starting at line 29 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/theme/PlayerSprites.java
+
+        IntStream.range(0, SPRITES_TO_STAY).mapToObj(a -> new Sprite(sheet, a + 1, Y_LOCATION_STOP + coordinateY))
+                                           .collect(Collectors.toList())
+                                           .forEach(a -> super.getStopSprites().add(a));
+        for (int i = 0; i < SPRITES_TO_MOVE; i++) {
+            super.getRightSprites().add(new Sprite(sheet, i + 1, Y_LOCATION_MOVE_RIGHT + coordinateY));
+=====================================================================
+Found a 6 line (58 tokens) duplication in the following files: 
+Starting at line 60 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/test/TestFlame.java
+Starting at line 92 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/test/TestFlame.java
+
+        final Bomb bomb = new Bomb(bombPosition, this.world.getTheme().getSprites().getBomb(), this.world);
+        bomb.getPhysicsComponent().explosion(this.world);
+        // Check if the flames have been generated.
+        Set<GameObject> flameCheckSet = this.world.getAllGameObjects().stream().filter(f -> f instanceof Flame)
+                .collect(Collectors.toSet());
+        Assert.assertFalse(flameCheckSet.isEmpty());
+=====================================================================
+Found a 3 line (56 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+Starting at line 128 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+Starting at line 141 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+Starting at line 153 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/world/WorldInitializerImpl.java
+
+                .map(i -> factory.createBreakableBlock(freeTiles.stream()
+                        .filter(p -> !this.getSafeZone().stream().filter(q -> q.equals(p)).findFirst().isPresent())
+                        .collect(Collectors.toList()).get(i)))
+=====================================================================
+Found a 5 line (52 tokens) duplication in the following files: 
+Starting at line 86 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/test/TestWorld.java
+Starting at line 96 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/test/TestWorld.java
+
+                                  .filter(b -> b.getPosition().equals(key.get().getPosition()))
+                                  .findAny().isPresent());
+        Assert.assertFalse(blockSet.stream()
+                                   .filter(b -> b.isBreakable() == Solidity.UNBREAKABLE)
+                                   .filter(b -> b.getPosition().equals(key.get().getPosition()))
+=====================================================================
+Found a 23 line (51 tokens) duplication in the following files: 
+Starting at line 36 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/objects/entities/BalloomEnemy.java
+Starting at line 37 of /home/danysk/git/oop18-baiocchi-gianmarco-derrico-christian-guglielmi-anthony/src/game/objects/entities/GhostEnemy.java
+
+        this.gfxBalloomComponent = new DynamicEntityGraphicsComponent(this, sprite);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void processInput() {
+        this.generateCommand();
+        this.randomInputComponent.processInput();
+    }
+
+    private void generateCommand() {
+        if (super.clockCommand()) {
+            this.randomInputComponent.generateCommand();
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     **/
+     @Override
+     public void update(final long elapsedTime) {
